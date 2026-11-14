@@ -2,7 +2,7 @@
   .select-disabled {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px;
     width: 100%;
     max-width: 360px;
 
@@ -49,7 +49,7 @@
     flex: none;
   }
   .select-disabled .icon {
-    color: {{iconColorDark}};
+    color: var(--icon-color);
   }
 
   /* Sem texto: o campo encolhe para o ícone e a seta */
@@ -59,7 +59,7 @@
 
   /* Light mode */
   [data-theme="light"] .select-disabled .icon {
-    color: {{iconColorLight}};
+    color: var(--icon-color-light);
   }
   [data-theme="light"] .select-disabled .top-left,
   [data-theme="light"] .select-disabled .top-right {
@@ -78,7 +78,10 @@
     background: rgba(0, 0, 0, 0.02);
   }
 </style>
-<div class="select-disabled{{^showText}} compact{{/showText}}">
+<div
+  class="select-disabled{{^showText}} compact{{/showText}}"
+  style="--icon-color: {{iconColorDark}}; --icon-color-light: {{iconColorLight}}"
+>
   {{#topLeft}}<span class="top-left">{{topLeftText}}</span>{{/topLeft}}
   {{#topRight}}<span class="top-right">{{topRightText}}</span>{{/topRight}}
   {{#bottomLeft}}<span class="bottom-left">{{bottomLeftText}}</span
@@ -106,8 +109,7 @@
       <path d="m13 12 4-4" />
       <path d="M10.9 7.25A3.99 3.99 0 0 0 4 10c0 .73.2 1.41.54 2" />
     </svg>
-    {{/icon}}
-    {{#showText}}<span class="value">{{label}}</span>{{/showText}}
+    {{/icon}} {{#showText}}<span class="value">{{label}}</span>{{/showText}}
     <svg
       class="arrow"
       width="16"

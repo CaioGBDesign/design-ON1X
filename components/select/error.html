@@ -2,7 +2,7 @@
   .select-error {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px;
     width: 100%;
     max-width: 360px;
 
@@ -46,7 +46,7 @@
   }
   .select-error .icon {
     flex: none;
-    color: {{iconColorDark}};
+    color: var(--icon-color);
   }
   .select-error .arrow {
     flex: none;
@@ -149,7 +149,7 @@
 
   /* Light mode */
   [data-theme="light"] .select-error .icon {
-    color: {{iconColorLight}};
+    color: var(--icon-color-light);
   }
   [data-theme="light"] .select-error .top-left,
   [data-theme="light"] .select-error .top-right,
@@ -182,7 +182,10 @@
     background: rgba(0, 0, 0, 0.08);
   }
 </style>
-<div class="select-error{{^showText}} compact{{/showText}}">
+<div
+  class="select-error{{^showText}} compact{{/showText}}"
+  style="--icon-color: {{iconColorDark}}; --icon-color-light: {{iconColorLight}}"
+>
   {{#topLeft}}<span class="top-left">{{topLeftText}}</span>{{/topLeft}}
   {{#topRight}}<span class="top-right">{{topRightText}}</span>{{/topRight}}
   {{#bottomLeft}}<span class="bottom-left">{{bottomLeftText}}</span
@@ -213,8 +216,7 @@
     <button class="field" type="button">
       {{#icon}}<svg class="icon" width="16" height="16">
         <use href="#select-error-icon" /></svg
-      >{{/icon}}
-      {{#showText}}<span class="value">{{label}}</span>{{/showText}}
+      >{{/icon}} {{#showText}}<span class="value">{{label}}</span>{{/showText}}
       <svg
         class="arrow"
         width="16"

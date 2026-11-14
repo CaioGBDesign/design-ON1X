@@ -2919,5 +2919,82 @@
       "group": "Navegação",
       "wide": true
     }
+  },
+  {
+    "id": "scrollbar-vertical",
+    "name": "Vertical",
+    "category": "Scrollbar",
+    "file": "components/scrollbar/vertical.html",
+    "description": "Área com rolagem vertical usando a scrollbar do site: fina, arredondada, sem trilho e afastada 8px das bordas. Fica mais clara ao passar o mouse. No Firefox, usa a versão fina na mesma cor.",
+    "knobs": [
+      {
+        "name": "height",
+        "label": "Altura",
+        "type": "range",
+        "min": 120,
+        "max": 400,
+        "step": 1,
+        "unit": "px",
+        "liveVar": "--height",
+        "default": 200
+      }
+    ],
+    "grid": {
+      "title": "Scrollbar",
+      "group": "Exibição",
+      "options": [
+        {
+          "id": "scrollbar-vertical",
+          "label": "Vertical"
+        },
+        {
+          "id": "scrollbar-horizontal",
+          "label": "Horizontal"
+        },
+        {
+          "id": "scrollbar-empty",
+          "label": "Vazio"
+        }
+      ]
+    }
+  },
+  {
+    "id": "scrollbar-horizontal",
+    "name": "Horizontal",
+    "category": "Scrollbar",
+    "file": "components/scrollbar/horizontal.html",
+    "description": "Área com rolagem horizontal usando a scrollbar do site: fina, arredondada, sem trilho e afastada 8px das bordas. Fica mais clara ao passar o mouse. No Firefox, usa a versão fina na mesma cor.",
+    "knobs": [
+      {
+        "name": "width",
+        "label": "Largura",
+        "type": "range",
+        "min": 160,
+        "max": 400,
+        "step": 1,
+        "unit": "px",
+        "liveVar": "--width",
+        "default": 240
+      }
+    ]
+  },
+  {
+    "id": "scrollbar-empty",
+    "name": "Vazio",
+    "category": "Scrollbar",
+    "file": "components/scrollbar/empty.html",
+    "description": "Só a scrollbar do site, sem caixa nem conteúdo: aplique a classe .scrollbar-empty em qualquer elemento que role, na vertical ou na horizontal. Fina, arredondada, sem trilho e afastada 8px das bordas. Na prévia, um espaço vazio força a rolagem para a barra aparecer.",
+    "knobs": [
+      {
+        "name": "height",
+        "label": "Altura",
+        "type": "range",
+        "min": 120,
+        "max": 400,
+        "step": 1,
+        "unit": "px",
+        "default": 200
+      }
+    ]
   }
 ]

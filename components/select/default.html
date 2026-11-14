@@ -2,7 +2,7 @@
   .select-default {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px;
     width: 100%;
     max-width: 360px;
 
@@ -46,7 +46,7 @@
   }
   .select-default .icon {
     flex: none;
-    color: {{iconColorDark}};
+    color: var(--icon-color);
   }
   .select-default .arrow {
     flex: none;
@@ -140,7 +140,7 @@
 
   /* Light mode */
   [data-theme="light"] .select-default .icon {
-    color: {{iconColorLight}};
+    color: var(--icon-color-light);
   }
   [data-theme="light"] .select-default .top-left,
   [data-theme="light"] .select-default .top-right,
@@ -178,7 +178,10 @@
     background: rgba(0, 0, 0, 0.08);
   }
 </style>
-<div class="select-default{{^showText}} compact{{/showText}}">
+<div
+  class="select-default{{^showText}} compact{{/showText}}"
+  style="--icon-color: {{iconColorDark}}; --icon-color-light: {{iconColorLight}}"
+>
   {{#topLeft}}<span class="top-left">{{topLeftText}}</span>{{/topLeft}}
   {{#topRight}}<span class="top-right">{{topRightText}}</span>{{/topRight}}
   {{#bottomLeft}}<span class="bottom-left">{{bottomLeftText}}</span
@@ -209,8 +212,7 @@
     <button class="field" type="button">
       {{#icon}}<svg class="icon" width="16" height="16">
         <use href="#select-default-icon" /></svg
-      >{{/icon}}
-      {{#showText}}<span class="value">{{label}}</span>{{/showText}}
+      >{{/icon}} {{#showText}}<span class="value">{{label}}</span>{{/showText}}
       <svg
         class="arrow"
         width="16"
