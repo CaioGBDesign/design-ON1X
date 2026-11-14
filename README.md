@@ -35,6 +35,7 @@ Os componentes aparecem em uma grade. Clique em **editar** em um deles, ajuste o
    Um knob `"type": "color"` mostra as cores do `colors.json` no tema atual e guarda o nome da cor escolhida; no template, use `{{nomeDark}}` e `{{nomeLight}}` para o valor dela em cada tema.
    Um knob `"type": "list"` repete o trecho `{{@nome}}...{{/nome}}` para cada item, com `{{text}}` e o toggle `{{#show}}` de cada um. Dentro dele, `{{#first}}` marca o primeiro item ligado, e fora dele `{{#nomeAny}}` diz se algum item está ligado.
    Um knob `"type": "table"` edita uma tabela `{ "series": [nomes], "rows": [{ "label", "values": [um por série] }] }`: a primeira linha do painel tem os nomes das séries e cada linha seguinte, os valores daquele rótulo. O botão `addLabel` acrescenta uma série, até `maxSeries` (padrão 4). No template, `{{nome}}` recebe a tabela em JSON, para usar num atributo como `data-chart="{{nome}}"`.
+   Um knob `"type": "select"` com `"optionsFrom": "nome"` lista os nomes das séries desse knob `table`, depois da opção `allLabel`; renomear a série escolhida mantém a seleção.
    Um knob com `"when": "nome"` só aparece no painel enquanto esse toggle estiver ligado.
    Um campo com `"hideLabel": true` logo depois de um toggle aparece na mesma linha dele.
 3. Faça o commit. O site se atualiza sozinho em cerca de 1 minuto.

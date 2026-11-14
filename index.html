@@ -2124,13 +2124,27 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
 
       // Knob "select": "dots" opcional liga cada opção a uma cor do colors.json,
       // mostrada como um quadrado ao lado do nome.
+      // "optionsFrom": as opções são os nomes das séries do knob "table" indicado,
+      // depois da opção "allLabel" (que vale para todas).
+      const selectOptions = (k, store) =>
+        k.optionsFrom
+          ? [
+              k.allLabel,
+              ...store[k.optionsFrom].series
+                .map((s) => String(s).trim())
+                .filter(Boolean),
+            ]
+          : k.options;
+
       function makeOptionsField(k, store) {
-        const items = k.options.map((o) => ({
+        const items = selectOptions(k, store).map((o) => ({
           value: o,
           label: o,
           dot: k.dots?.[o] && roleCss(k.dots[o]),
         }));
-        return makeSelectBox(k, store, [{ items }], items.length > 10);
+        const box = makeSelectBox(k, store, [{ items }], items.length > 10);
+        box.dataset.knob = k.name;
+        return box;
       }
 
       function makeField(k, store = state.values) {
@@ -2233,7 +2247,20 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
         line(
           k.label,
           data.series.map((name, j) =>
-            cell(name, `Nome da série ${j + 1}`, "Nome", (v) => (data.series[j] = v)),
+            cell(name, `Nome da série ${j + 1}`, "Nome", (v) => {
+              const old = String(data.series[j]).trim();
+              data.series[j] = v;
+              // Selects que listam as séries acompanham o novo nome
+              state.current.knobs
+                .filter((q) => q.optionsFrom === k.name)
+                .forEach((q) => {
+                  if (state.values[q.name] === old)
+                    state.values[q.name] = v.trim() || q.allLabel;
+                  box
+                    .querySelector(`[data-knob="${q.name}"]`)
+                    ?.replaceWith(makeOptionsField(q, state.values));
+                });
+            }),
           ),
         );
         data.rows.forEach((row) =>

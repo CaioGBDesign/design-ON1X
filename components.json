@@ -2999,10 +2999,10 @@
   },
   {
     "id": "chart-line",
-    "name": "Linha",
+    "name": "Um cartão",
     "category": "Gráfico",
     "file": "components/chart/line.html",
-    "description": "Card com gráfico de linha da evolução mensal. A linha mostra o total de cada mês (a soma das séries). Ao passar o mouse, o mês fica em destaque e o tooltip mostra o valor de cada série; sem hover, o tooltip some. Com o gráfico em foco, as setas do teclado também navegam pelos meses. Edite os nomes das séries e os valores de cada mês na tabela.",
+    "description": "Card com gráfico de linha da evolução mensal de um cartão, na cor primária. Ao passar o mouse, o mês fica em destaque e o tooltip mostra o valor; ele desliza de um mês para o outro e só some ao sair do gráfico. Com o gráfico em foco, as setas do teclado também navegam pelos meses. Escolha o cartão em Cartão (\"Todos\" mostra um por linha) e edite os valores de cada mês na tabela.",
     "knobs": [
       {
         "name": "title",
@@ -3050,6 +3050,20 @@
         "when": "footer"
       },
       {
+        "name": "card",
+        "label": "Cartão",
+        "type": "select",
+        "optionsFrom": "data",
+        "allLabel": "Todos",
+        "default": "Bradesco"
+      },
+      {
+        "name": "cardName",
+        "label": "Nome do cartão no tooltip",
+        "type": "toggle",
+        "default": false
+      },
+      {
         "name": "data",
         "label": "Séries",
         "type": "table",
@@ -3064,85 +3078,85 @@
             {
               "label": "Jan/24",
               "values": [
-                "4000",
-                "3000"
+                "7500",
+                "7500"
               ]
             },
             {
               "label": "Fev/24",
               "values": [
-                "3000",
-                "2000"
+                "4000",
+                "5000"
               ]
             },
             {
               "label": "Mar/24",
               "values": [
-                "5000",
-                "4000"
+                "8000",
+                "9000"
               ]
             },
             {
               "label": "Abr/24",
               "values": [
-                "7000",
-                "5000"
+                "11000",
+                "12000"
               ]
             },
             {
               "label": "Mai/24",
               "values": [
-                "3500",
-                "2500"
+                "6000",
+                "4500"
               ]
             },
             {
               "label": "Jun/24",
               "values": [
-                "2000",
-                "2000"
+                "3000",
+                "8000"
               ]
             },
             {
               "label": "Jul/24",
               "values": [
-                "6000",
-                "5000"
+                "2500",
+                "12000"
               ]
             },
             {
               "label": "Ago/24",
               "values": [
-                "3500",
-                "2500"
+                "3000",
+                "6000"
               ]
             },
             {
               "label": "Set/24",
               "values": [
-                "2000",
-                "1500"
+                "3500",
+                "4500"
               ]
             },
             {
               "label": "Out/24",
               "values": [
-                "4500",
-                "3500"
+                "3000",
+                "9000"
               ]
             },
             {
               "label": "Nov/24",
               "values": [
-                "5000",
-                "4500"
+                "6500",
+                "11000"
               ]
             },
             {
               "label": "Dez/24",
               "values": [
-                "5500",
-                "4000"
+                "10000",
+                "10500"
               ]
             }
           ]
@@ -3152,7 +3166,184 @@
     "grid": {
       "title": "Gráfico",
       "group": "Exibição",
-      "wide": true
+      "wide": true,
+      "options": [
+        {
+          "id": "chart-line",
+          "label": "Um cartão"
+        },
+        {
+          "id": "chart-line-multi",
+          "label": "Dois cartões"
+        }
+      ]
     }
+  },
+  {
+    "id": "chart-line-multi",
+    "name": "Dois cartões",
+    "category": "Gráfico",
+    "file": "components/chart/line.html",
+    "description": "Card com gráfico de linha comparando cartões: cada um tem sua linha e sua cor (turquesa e amarelo; a 3ª e a 4ª série usam azul e verde), e o tooltip mostra uma bolinha com a cor de cada cartão ao lado do nome e do valor. Ao passar o mouse, o tooltip desliza de um mês para o outro e só some ao sair do gráfico. Edite os nomes dos cartões e os valores de cada mês na tabela.",
+    "knobs": [
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "text",
+        "default": "Evolução das faturas"
+      },
+      {
+        "name": "badge",
+        "label": "Badge",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "badgeText",
+        "label": "Texto da badge",
+        "type": "text",
+        "default": "9999",
+        "hideLabel": true
+      },
+      {
+        "name": "arrows",
+        "label": "Setas de período",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "footer",
+        "label": "Rodapé",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "footerLeft",
+        "label": "Rodapé esquerda",
+        "type": "text",
+        "default": "Vencimento em 10 de jun",
+        "when": "footer"
+      },
+      {
+        "name": "footerRight",
+        "label": "Rodapé direita",
+        "type": "text",
+        "default": "de 10/06 até 09/07",
+        "when": "footer"
+      },
+      {
+        "name": "card",
+        "label": "Cartão",
+        "type": "select",
+        "optionsFrom": "data",
+        "allLabel": "Todos",
+        "default": "Todos"
+      },
+      {
+        "name": "cardName",
+        "label": "Nome do cartão no tooltip",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "data",
+        "label": "Séries",
+        "type": "table",
+        "addLabel": "Adicionar série",
+        "maxSeries": 4,
+        "default": {
+          "series": [
+            "Bradesco",
+            "Mercado Pago"
+          ],
+          "rows": [
+            {
+              "label": "Jan/24",
+              "values": [
+                "7500",
+                "7500"
+              ]
+            },
+            {
+              "label": "Fev/24",
+              "values": [
+                "4000",
+                "5000"
+              ]
+            },
+            {
+              "label": "Mar/24",
+              "values": [
+                "8000",
+                "9000"
+              ]
+            },
+            {
+              "label": "Abr/24",
+              "values": [
+                "11000",
+                "12000"
+              ]
+            },
+            {
+              "label": "Mai/24",
+              "values": [
+                "6000",
+                "4500"
+              ]
+            },
+            {
+              "label": "Jun/24",
+              "values": [
+                "3000",
+                "8000"
+              ]
+            },
+            {
+              "label": "Jul/24",
+              "values": [
+                "2500",
+                "12000"
+              ]
+            },
+            {
+              "label": "Ago/24",
+              "values": [
+                "3000",
+                "6000"
+              ]
+            },
+            {
+              "label": "Set/24",
+              "values": [
+                "3500",
+                "4500"
+              ]
+            },
+            {
+              "label": "Out/24",
+              "values": [
+                "3000",
+                "9000"
+              ]
+            },
+            {
+              "label": "Nov/24",
+              "values": [
+                "6500",
+                "11000"
+              ]
+            },
+            {
+              "label": "Dez/24",
+              "values": [
+                "10000",
+                "10500"
+              ]
+            }
+          ]
+        }
+      }
+    ]
   }
 ]

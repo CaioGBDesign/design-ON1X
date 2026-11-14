@@ -2,7 +2,6 @@
   .chart-line {
     display: flex;
     width: 100%;
-    max-width: 862px;
     flex-direction: column;
     overflow: hidden;
     box-sizing: border-box;
@@ -106,9 +105,9 @@
     height: 100%;
     overflow: visible;
   }
+  /* A cor de cada linha vem do script: uma por cartão quando há mais de um */
   .chart-line .line {
     fill: none;
-    stroke: #5fddd3;
     stroke-width: 1;
   }
   .chart-line .area {
@@ -131,12 +130,35 @@
   }
 
   /* Hover: mês em destaque, linha vertical e ponto na base */
-  .chart-line .cursor {
+  /* Ao trocar de mês, o destaque e o tooltip deslizam até a nova posição */
+  .chart-line .cursor,
+  .chart-line .tip {
     position: absolute;
-    top: -7px;
-    display: none;
-    transform: translateX(-50%);
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
     pointer-events: none;
+    transition:
+      transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.15s,
+      visibility 0.15s;
+  }
+  .chart-line .cursor {
+    top: -7px;
+    transform: translateX(calc(var(--x, 0px) - 50%));
+  }
+  .chart-line .tip {
+    transform: translateX(var(--tip-x, 0px));
+  }
+  .chart-line .plot.hover .cursor,
+  .chart-line .plot.hover .tip {
+    opacity: 1;
+    visibility: visible;
+  }
+  /* Ao entrar no gráfico, aparece já no lugar, sem deslizar desde a borda */
+  .chart-line .plot.jump .cursor,
+  .chart-line .plot.jump .tip {
+    transition: none;
   }
   .chart-line .month {
     position: relative;
@@ -168,9 +190,8 @@
     background: #2b6460;
   }
   .chart-line .tip {
-    position: absolute;
     top: 24px;
-    display: none;
+    display: flex;
     width: 200px;
     padding: 16px;
     flex-direction: column;
@@ -183,7 +204,6 @@
     -webkit-backdrop-filter: blur(5px);
     line-height: normal;
     white-space: nowrap;
-    pointer-events: none;
   }
   .chart-line .tip p {
     margin: 0;
@@ -191,11 +211,22 @@
   .chart-line .tip-title {
     font-weight: 600;
   }
-  .chart-line .plot.hover .cursor {
-    display: block;
-  }
-  .chart-line .plot.hover .tip {
+  .chart-line .tip-items {
     display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chart-line .tip-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  /* Bolinha com a cor da linha do cartão (só com mais de um cartão) */
+  .chart-line .tip-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
   }
 
   .chart-line .foot {
@@ -231,7 +262,11 @@
     box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.08);
   }
 </style>
-<div class="chart-line" data-chart="{{data}}">
+<div
+  class="chart-line{{^cardName}} no-names{{/cardName}}"
+  data-chart="{{data}}"
+  data-card="{{card}}"
+>
   <div class="head">
     <div class="title-group">
       <p class="title">{{title}}</p>
@@ -300,17 +335,12 @@
     {{/arrows}}
   </div>
   <div class="body">
-    <div class="plot" tabindex="0" aria-label="{{title}}: passe o mouse ou use as setas para ver cada mês">
-      <svg aria-hidden="true">
-        <defs>
-          <linearGradient id="chart-line-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#5FDDD3" />
-            <stop offset="1" stop-color="#5FDDD3" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <path class="area" fill="url(#chart-line-fill)" />
-        <path class="line" />
-      </svg>
+    <div
+      class="plot"
+      tabindex="0"
+      aria-label="{{title}}: passe o mouse ou use as setas para ver cada mês"
+    >
+      <svg aria-hidden="true"></svg>
       <div class="cursor">
         <span class="rule"></span>
         <span class="month"></span>
@@ -318,6 +348,7 @@
       </div>
       <div class="tip">
         <p class="tip-title"></p>
+        <div class="tip-items"></div>
       </div>
     </div>
     {{#footer}}
@@ -329,8 +360,9 @@
   </div>
 </div>
 <script>
-  // Desenha a linha com os totais de cada mês (soma das séries) e mostra o
-  // tooltip só no hover, com o valor de cada série. Os dados vêm de data-chart:
+  // Desenha uma linha por cartão (cada um com sua cor) ou, com um cartão só, uma
+  // linha na cor primária. O tooltip aparece no hover, com o valor de cada cartão.
+  // Os dados vêm de data-chart:
   // { "series": ["Bradesco", ...], "rows": [{ "label": "Jan/24", "values": [2000, ...] }] }
   document.querySelectorAll(".chart-line:not([data-ready])").forEach((root) => {
     root.dataset.ready = "";
@@ -338,11 +370,16 @@
     const plot = root.querySelector(".plot");
     const cursor = plot.querySelector(".cursor");
     const tip = plot.querySelector(".tip");
+    const svg = plot.querySelector("svg");
+    // Ids próprios dos degradês: vários gráficos na mesma página não se misturam
+    const uid = `chart-fill-${Math.random().toString(36).slice(2, 8)}`;
 
     // Aceita "2000", "2.000,50" ou "2000.50"
     const num = (v) => {
       const s = String(v ?? "").trim();
-      const n = Number(/,/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s);
+      const n = Number(
+        /,/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s,
+      );
       return Number.isFinite(n) ? n : 0;
     };
     const money = (n) =>
@@ -350,47 +387,83 @@
     const short = (n) =>
       n >= 1000 ? `${(n / 1000).toLocaleString("pt-BR")}k` : String(n);
 
-    const series = data.series
+    // data-card com o nome de uma série mostra só ela; qualquer outro valor, todas
+    const named = data.series
       .map((name, j) => ({ name: String(name).trim(), j }))
       .filter((s) => s.name);
+    const only = named.filter((s) => s.name === root.dataset.card);
+    const series = only.length ? only : named;
+    // .no-names: o tooltip mostra só o valor, sem o nome da série
+    const names = !root.classList.contains("no-names");
+    // Mais de um cartão: cada coluna da tabela tem sua cor. Um cartão: cor primária.
+    const COLORS = ["#5FDDD3", "#EED646", "#00A5E4", "#8DD56F"];
+    const multi = series.length > 1;
+    series.forEach(
+      (s) => (s.color = multi ? COLORS[s.j % COLORS.length] : COLORS[0]),
+    );
     const months = data.rows.map((r) => ({
       label: r.label,
-      items: series.map((s) => ({ name: s.name, value: num(r.values[s.j]) })),
+      items: series.map((s) => ({
+        name: s.name,
+        color: s.color,
+        value: num(r.values[s.j]),
+      })),
     }));
-    months.forEach((m) => (m.total = m.items.reduce((a, b) => a + b.value, 0)));
 
-    // Escala: 5 marcas redondas de 0 até acima do maior total
-    const max = Math.max(...months.map((m) => m.total), 1);
+    // Escala: 5 marcas redondas de 0 até acima do maior valor
+    const max = Math.max(
+      ...months.flatMap((m) => m.items.map((it) => it.value)),
+      1,
+    );
     const raw = max / 4;
     const pow = 10 ** Math.floor(Math.log10(raw));
     const step = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]
       .map((f) => f * pow)
       .find((s) => s >= raw);
     const ticks = [0, 1, 2, 3, 4].map((i) => i * step);
-    const TOP = 35, BASE = 138, LEFT = 41;
+    const TOP = 35,
+      BASE = 138,
+      LEFT = 41;
     const y = (v) => BASE - (v / ticks[4]) * (BASE - TOP);
 
-    // Curva suave sem passar dos pontos (monotone, como no Recharts/shadcn)
+    // Curva "natural" (spline cúbica, como o type="natural" do Recharts/shadcn):
+    // a curvatura se espalha pela linha toda e as ondas ficam redondas.
+    // Passa exatamente por cada ponto; entre eles pode passar um pouco do valor.
+    function controls(v) {
+      const n = v.length - 1,
+        a = [],
+        b = [],
+        r = [];
+      a[0] = 0;
+      b[0] = 2;
+      r[0] = v[0] + 2 * v[1];
+      for (let i = 1; i < n - 1; i++) {
+        a[i] = 1;
+        b[i] = 4;
+        r[i] = 4 * v[i] + 2 * v[i + 1];
+      }
+      a[n - 1] = 2;
+      b[n - 1] = 7;
+      r[n - 1] = 8 * v[n - 1] + v[n];
+      for (let i = 1; i < n; i++) {
+        const m = a[i] / b[i - 1];
+        b[i] -= m;
+        r[i] -= m * r[i - 1];
+      }
+      a[n - 1] = r[n - 1] / b[n - 1];
+      for (let i = n - 2; i >= 0; i--) a[i] = (r[i] - a[i + 1]) / b[i];
+      b[n - 1] = (v[n] + a[n - 1]) / 2;
+      for (let i = 0; i < n - 1; i++) b[i] = 2 * v[i + 1] - a[i + 1];
+      return [a, b];
+    }
     function curve(p) {
-      const n = p.length, d = [], m = [], t = [];
-      for (let i = 0; i < n - 1; i++) {
-        d[i] = p[i + 1][0] - p[i][0];
-        m[i] = (p[i + 1][1] - p[i][1]) / d[i];
-      }
-      t[0] = m[0];
-      t[n - 1] = m[n - 2];
-      for (let i = 1; i < n - 1; i++)
-        t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
-      for (let i = 0; i < n - 1; i++) {
-        if (!m[i]) { t[i] = t[i + 1] = 0; continue; }
-        const a = t[i] / m[i], b = t[i + 1] / m[i], s = a * a + b * b;
-        if (s > 9) { const k = 3 / Math.sqrt(s); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
-      }
+      if (p.length < 3)
+        return `M${p.map((q) => q.join(",")).join("L")}`;
+      const [x1, x2] = controls(p.map((q) => q[0]));
+      const [y1, y2] = controls(p.map((q) => q[1]));
       let path = `M${p[0][0]},${p[0][1]}`;
-      for (let i = 0; i < n - 1; i++) {
-        const h = d[i] / 3;
-        path += `C${p[i][0] + h},${p[i][1] + t[i] * h},${p[i + 1][0] - h},${p[i + 1][1] - t[i + 1] * h},${p[i + 1][0]},${p[i + 1][1]}`;
-      }
+      for (let i = 0; i < p.length - 1; i++)
+        path += `C${x1[i]},${y1[i]},${x2[i]},${y2[i]},${p[i + 1][0]},${p[i + 1][1]}`;
       return path;
     }
 
@@ -398,14 +471,58 @@
     function draw() {
       const w = plot.clientWidth;
       if (!w || !months.length) return;
-      const first = LEFT + 20, last = w - 22;
+      const first = LEFT + 20,
+        last = w - 22;
       const gap = months.length > 1 ? (last - first) / (months.length - 1) : 0;
       xs = months.map((_, i) => first + i * gap);
-      const pts = months.map((m, i) => [xs[i], y(m.total)]);
-      // A linha continua até as bordas do gráfico
-      const line = curve([[LEFT, pts[0][1]], ...pts, [w, pts[pts.length - 1][1]]]);
-      plot.querySelector(".line").setAttribute("d", line);
-      plot.querySelector(".area").setAttribute("d", `${line}L${w},145L${LEFT},145Z`);
+      // Primeiro as áreas, depois as linhas; o primeiro cartão fica por cima
+      const paths = series.map((s, k) => {
+        const pts = months.map((m, i) => [xs[i], y(m.items[k].value)]);
+        // A linha continua até as bordas seguindo a tendência das pontas, com
+        // um ponto extra fora do gráfico de cada lado (cortado pelo clip)
+        const n = pts.length;
+        const edge = (a, b) =>
+          Math.min(Math.max(2 * a - b, TOP - 20), BASE);
+        const d =
+          n > 1
+            ? curve([
+                [xs[0] - gap, edge(pts[0][1], pts[1][1])],
+                ...pts,
+                [xs[n - 1] + gap, edge(pts[n - 1][1], pts[n - 2][1])],
+              ])
+            : `M${LEFT},${pts[0][1]}L${w},${pts[0][1]}`;
+        return { d, color: s.color, fill: `${uid}-${k}` };
+      });
+      const NS = "http://www.w3.org/2000/svg";
+      svg.innerHTML = `<defs>${paths
+        .map(
+          (p) =>
+            `<linearGradient id="${p.fill}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.color}"/><stop offset="1" stop-color="${p.color}" stop-opacity="0"/></linearGradient>`,
+        )
+        .join(
+          "",
+        )}<clipPath id="${uid}-line"><rect x="${LEFT}" y="-16" width="${w - LEFT}" height="${BASE + 17}"/></clipPath><clipPath id="${uid}-area"><rect x="${LEFT}" y="-16" width="${w - LEFT}" height="161"/></clipPath></defs>`;
+      const add = (cls, attrs) => {
+        const el = document.createElementNS(NS, "path");
+        el.setAttribute("class", cls);
+        Object.entries(attrs).forEach(([a, v]) => el.setAttribute(a, v));
+        svg.appendChild(el);
+      };
+      [...paths].reverse().forEach((p) =>
+        add("area", {
+          d: `${p.d}L${xs[xs.length - 1] + gap},145L${xs[0] - gap},145Z`,
+          fill: `url(#${p.fill})`,
+          "clip-path": `url(#${uid}-area)`,
+        }),
+      );
+      // A linha nunca desce abaixo do 0 nem sobe até o cabeçalho
+      [...paths].reverse().forEach((p) =>
+        add("line", {
+          d: p.d,
+          stroke: p.color,
+          "clip-path": `url(#${uid}-line)`,
+        }),
+      );
 
       plot.querySelectorAll(".y-label, .x-label").forEach((el) => el.remove());
       ticks.forEach((v) => {
@@ -427,27 +544,42 @@
       const widest = Math.max(...labels.map((el) => el.offsetWidth));
       const every = gap ? Math.ceil((widest + 12) / gap) : 1;
       labels.forEach((el, i) => (el.hidden = i % every !== 0));
-      if (current >= 0) show(current);
+      if (current >= 0) show(current, true);
     }
 
     let current = -1;
-    function show(i) {
+    // Enquanto o mouse está no gráfico, o tooltip não some: troca o conteúdo e
+    // desliza até o novo mês. Só ao entrar ele aparece direto no lugar.
+    function show(i, jump = !plot.classList.contains("hover")) {
       current = i;
-      const m = months[i], x = xs[i];
-      cursor.style.left = `${x}px`;
+      const m = months[i],
+        x = xs[i];
       cursor.querySelector(".month").textContent = m.label;
       tip.querySelector(".tip-title").textContent = m.label;
-      tip.querySelectorAll(".tip-item").forEach((el) => el.remove());
+      const list = tip.querySelector(".tip-items");
+      list.innerHTML = "";
       m.items.forEach((it) => {
         const p = document.createElement("p");
         p.className = "tip-item";
-        p.textContent = `${it.name}: ${money(it.value)}`;
-        tip.appendChild(p);
+        if (multi) {
+          const dot = document.createElement("span");
+          dot.className = "tip-dot";
+          dot.style.background = it.color;
+          p.appendChild(dot);
+        }
+        p.append(names ? `${it.name}: ${money(it.value)}` : money(it.value));
+        list.appendChild(p);
       });
-      plot.classList.add("hover");
+      plot.classList.toggle("jump", jump);
+      cursor.style.setProperty("--x", `${x}px`);
       // O card fica à esquerda da linha; sem espaço, passa para a direita
       const left = x - 6 - tip.offsetWidth;
-      tip.style.left = `${left >= LEFT ? left : x + 6}px`;
+      tip.style.setProperty("--tip-x", `${left >= LEFT ? left : x + 6}px`);
+      plot.classList.add("hover");
+      if (jump) {
+        plot.offsetWidth; // aplica a posição antes de religar a transição
+        plot.classList.remove("jump");
+      }
     }
     function hide() {
       current = -1;
@@ -457,7 +589,9 @@
     plot.addEventListener("mousemove", (e) => {
       const x = e.clientX - plot.getBoundingClientRect().left;
       let best = 0;
-      xs.forEach((v, i) => Math.abs(v - x) < Math.abs(xs[best] - x) && (best = i));
+      xs.forEach(
+        (v, i) => Math.abs(v - x) < Math.abs(xs[best] - x) && (best = i),
+      );
       if (best !== current) show(best);
     });
     plot.addEventListener("mouseleave", hide);
@@ -466,7 +600,15 @@
       const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (d) {
         e.preventDefault();
-        show(Math.min(Math.max((current < 0 ? (d > 0 ? -1 : months.length) : current) + d, 0), months.length - 1));
+        show(
+          Math.min(
+            Math.max(
+              (current < 0 ? (d > 0 ? -1 : months.length) : current) + d,
+              0,
+            ),
+            months.length - 1,
+          ),
+        );
       } else if (e.key === "Escape") hide();
     });
 
