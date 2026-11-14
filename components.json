@@ -2996,5 +2996,163 @@
         "default": 200
       }
     ]
+  },
+  {
+    "id": "chart-line",
+    "name": "Linha",
+    "category": "Gráfico",
+    "file": "components/chart/line.html",
+    "description": "Card com gráfico de linha da evolução mensal. A linha mostra o total de cada mês (a soma das séries). Ao passar o mouse, o mês fica em destaque e o tooltip mostra o valor de cada série; sem hover, o tooltip some. Com o gráfico em foco, as setas do teclado também navegam pelos meses. Edite os nomes das séries e os valores de cada mês na tabela.",
+    "knobs": [
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "text",
+        "default": "Evolução das faturas"
+      },
+      {
+        "name": "badge",
+        "label": "Badge",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "badgeText",
+        "label": "Texto da badge",
+        "type": "text",
+        "default": "9999",
+        "hideLabel": true
+      },
+      {
+        "name": "arrows",
+        "label": "Setas de período",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "footer",
+        "label": "Rodapé",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "footerLeft",
+        "label": "Rodapé esquerda",
+        "type": "text",
+        "default": "Vencimento em 10 de jun",
+        "when": "footer"
+      },
+      {
+        "name": "footerRight",
+        "label": "Rodapé direita",
+        "type": "text",
+        "default": "de 10/06 até 09/07",
+        "when": "footer"
+      },
+      {
+        "name": "data",
+        "label": "Séries",
+        "type": "table",
+        "addLabel": "Adicionar série",
+        "maxSeries": 4,
+        "default": {
+          "series": [
+            "Bradesco",
+            "Mercado Pago"
+          ],
+          "rows": [
+            {
+              "label": "Jan/24",
+              "values": [
+                "4000",
+                "3000"
+              ]
+            },
+            {
+              "label": "Fev/24",
+              "values": [
+                "3000",
+                "2000"
+              ]
+            },
+            {
+              "label": "Mar/24",
+              "values": [
+                "5000",
+                "4000"
+              ]
+            },
+            {
+              "label": "Abr/24",
+              "values": [
+                "7000",
+                "5000"
+              ]
+            },
+            {
+              "label": "Mai/24",
+              "values": [
+                "3500",
+                "2500"
+              ]
+            },
+            {
+              "label": "Jun/24",
+              "values": [
+                "2000",
+                "2000"
+              ]
+            },
+            {
+              "label": "Jul/24",
+              "values": [
+                "6000",
+                "5000"
+              ]
+            },
+            {
+              "label": "Ago/24",
+              "values": [
+                "3500",
+                "2500"
+              ]
+            },
+            {
+              "label": "Set/24",
+              "values": [
+                "2000",
+                "1500"
+              ]
+            },
+            {
+              "label": "Out/24",
+              "values": [
+                "4500",
+                "3500"
+              ]
+            },
+            {
+              "label": "Nov/24",
+              "values": [
+                "5000",
+                "4500"
+              ]
+            },
+            {
+              "label": "Dez/24",
+              "values": [
+                "5500",
+                "4000"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "grid": {
+      "title": "Gráfico",
+      "group": "Exibição",
+      "wide": true
+    }
   }
 ]

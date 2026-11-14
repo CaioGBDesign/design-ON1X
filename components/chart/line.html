@@ -1,0 +1,476 @@
+<style>
+  .chart-line {
+    display: flex;
+    width: 100%;
+    max-width: 862px;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.03);
+
+    color: #fff;
+    font-family: "Public Sans";
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .chart-line * {
+    box-sizing: border-box;
+  }
+
+  /* Cabeçalho: título, badge do cartão e setas de período */
+  .chart-line .head {
+    display: flex;
+    padding: 16px;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .chart-line .title-group {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+  }
+  .chart-line .title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    white-space: nowrap;
+  }
+  .chart-line .badge {
+    display: inline-flex;
+    padding: 4px 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border-radius: 8px;
+    background: #262626;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .chart-line .badge svg {
+    display: block;
+    flex: none;
+  }
+  .chart-line .badge-close {
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .chart-line .arrows {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .chart-line .arrow {
+    display: flex;
+    padding: 8px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.02);
+    color: #fff;
+    cursor: pointer;
+  }
+  .chart-line .arrow:disabled {
+    color: #717171;
+    cursor: default;
+  }
+
+  /* Corpo: gráfico e rodapé */
+  .chart-line .body {
+    display: flex;
+    padding: 16px;
+    flex-direction: column;
+    gap: 24px;
+  }
+  /* O gráfico vai até a borda direita do card, como no layout */
+  .chart-line .plot {
+    position: relative;
+    height: 173px;
+    margin-right: -16px;
+    outline: none;
+  }
+  .chart-line .plot svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .chart-line .line {
+    fill: none;
+    stroke: #5fddd3;
+    stroke-width: 1;
+  }
+  .chart-line .area {
+    fill-opacity: 0.05;
+  }
+  .chart-line .y-label,
+  .chart-line .x-label {
+    position: absolute;
+    color: #717171;
+    white-space: nowrap;
+  }
+  .chart-line .y-label {
+    left: 0;
+    font-weight: 500;
+    transform: translateY(-50%);
+  }
+  .chart-line .x-label {
+    top: 154px;
+    transform: translateX(-50%);
+  }
+
+  /* Hover: mês em destaque, linha vertical e ponto na base */
+  .chart-line .cursor {
+    position: absolute;
+    top: -7px;
+    display: none;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .chart-line .month {
+    position: relative;
+    z-index: 1;
+    display: block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #2b6460;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chart-line .rule {
+    position: absolute;
+    top: 4px;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 138px;
+    border-radius: 1px;
+    background: #2b6460;
+  }
+  .chart-line .dot {
+    position: absolute;
+    top: 139px;
+    left: calc(50% - 3px);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2b6460;
+  }
+  .chart-line .tip {
+    position: absolute;
+    top: 24px;
+    display: none;
+    width: 200px;
+    padding: 16px;
+    flex-direction: column;
+    gap: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(43, 100, 96, 0.15);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    line-height: normal;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .chart-line .tip p {
+    margin: 0;
+  }
+  .chart-line .tip-title {
+    font-weight: 600;
+  }
+  .chart-line .plot.hover .cursor {
+    display: block;
+  }
+  .chart-line .plot.hover .tip {
+    display: flex;
+  }
+
+  .chart-line .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    white-space: nowrap;
+  }
+
+  /* Light mode */
+  [data-theme="light"] .chart-line {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.03);
+    color: #000;
+  }
+  [data-theme="light"] .chart-line .head {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  }
+  [data-theme="light"] .chart-line .badge {
+    background: #e5e5e5;
+  }
+  [data-theme="light"] .chart-line .arrow {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.02);
+    color: #000;
+  }
+  [data-theme="light"] .chart-line .arrow:disabled {
+    color: #717171;
+  }
+  [data-theme="light"] .chart-line .tip {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.08);
+  }
+</style>
+<div class="chart-line" data-chart="{{data}}">
+  <div class="head">
+    <div class="title-group">
+      <p class="title">{{title}}</p>
+      {{#badge}}
+      <span class="badge">
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M4.05129 7.09003C4.26094 6.90651 4.39757 6.66533 4.46197 6.36676H6.53154C6.43669 7.22018 6.0931 7.91112 5.50107 8.4401C4.90876 8.96908 4.17956 9.2337 3.31401 9.2337C2.68263 9.2337 2.1143 9.09492 1.60877 8.81763C1.10323 8.54034 0.70872 8.15499 0.425232 7.66158C0.141744 7.16817 0 6.6144 0 6C0 5.3856 0.141744 4.83182 0.425232 4.33842C0.70872 3.84501 1.10323 3.45966 1.60877 3.18237C2.1143 2.90481 2.68263 2.7663 3.31401 2.7663C4.16582 2.7663 4.88505 3.02149 5.47169 3.53215C6.05807 4.04253 6.40462 4.71164 6.51052 5.5392H4.47059C4.38409 5.26622 4.23615 5.0466 4.0265 4.88006C3.81712 4.71379 3.5824 4.63053 3.32263 4.63053C2.96504 4.63053 2.6767 4.75637 2.45761 5.00806C2.23799 5.25975 2.12858 5.5904 2.12858 5.99973C2.12858 6.40664 2.23907 6.73594 2.4595 6.98763C2.68047 7.23932 2.96773 7.36489 3.32263 7.36489C3.59911 7.36489 3.84191 7.27327 4.05129 7.09003ZM11.3972 5.4085C11.799 5.79385 12 6.29238 12 6.90328C12 7.60176 11.7688 8.16496 11.3061 8.59235C10.8431 9.02001 10.2336 9.2337 9.47637 9.2337C8.7283 9.2337 8.1201 9.0192 7.65148 8.5902C7.18259 8.16092 6.94842 7.60499 6.94842 6.92134C6.94842 6.54811 7.01282 6.17246 7.14136 5.79466C7.2699 5.41686 7.46878 5.00348 7.73798 4.55507L8.68923 2.97325L10.6995 2.97298L9.57392 4.83937C9.68629 4.83344 9.77494 4.83048 9.84016 4.83048C10.4758 4.83048 10.9949 5.02315 11.3972 5.4085ZM10.0398 7.47672C10.1845 7.32932 10.257 7.13826 10.257 6.90328C10.257 6.66857 10.1845 6.47589 10.0398 6.32526C9.89486 6.17462 9.70704 6.09944 9.47664 6.09944C9.24596 6.09944 9.05787 6.17489 8.91343 6.32526C8.76818 6.47589 8.69597 6.66857 8.69597 6.90328C8.69597 7.13826 8.76818 7.32932 8.91316 7.47672C9.05787 7.6244 9.24596 7.69823 9.47637 7.69823C9.70704 7.69823 9.89513 7.6244 10.0398 7.47672Z"
+          />
+        </svg>
+        {{badgeText}}
+        <button class="badge-close" type="button" aria-label="Remover filtro">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 3L3 9" />
+            <path d="M3 3L9 9" />
+          </svg>
+        </button>
+      </span>
+      {{/badge}}
+    </div>
+    {{#arrows}}
+    <div class="arrows">
+      <button class="arrow" type="button" aria-label="Período anterior">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M8 12.6667L3.33333 8L8 3.33333" />
+          <path d="M12.6667 8H3.33333" />
+        </svg>
+      </button>
+      <button class="arrow" type="button" aria-label="Próximo período" disabled>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3.33333 8H12.6667" />
+          <path d="M8 3.33333L12.6667 8L8 12.6667" />
+        </svg>
+      </button>
+    </div>
+    {{/arrows}}
+  </div>
+  <div class="body">
+    <div class="plot" tabindex="0" aria-label="{{title}}: passe o mouse ou use as setas para ver cada mês">
+      <svg aria-hidden="true">
+        <defs>
+          <linearGradient id="chart-line-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5FDDD3" />
+            <stop offset="1" stop-color="#5FDDD3" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path class="area" fill="url(#chart-line-fill)" />
+        <path class="line" />
+      </svg>
+      <div class="cursor">
+        <span class="rule"></span>
+        <span class="month"></span>
+        <span class="dot"></span>
+      </div>
+      <div class="tip">
+        <p class="tip-title"></p>
+      </div>
+    </div>
+    {{#footer}}
+    <div class="foot">
+      <span>{{footerLeft}}</span>
+      <span>{{footerRight}}</span>
+    </div>
+    {{/footer}}
+  </div>
+</div>
+<script>
+  // Desenha a linha com os totais de cada mês (soma das séries) e mostra o
+  // tooltip só no hover, com o valor de cada série. Os dados vêm de data-chart:
+  // { "series": ["Bradesco", ...], "rows": [{ "label": "Jan/24", "values": [2000, ...] }] }
+  document.querySelectorAll(".chart-line:not([data-ready])").forEach((root) => {
+    root.dataset.ready = "";
+    const data = JSON.parse(root.dataset.chart);
+    const plot = root.querySelector(".plot");
+    const cursor = plot.querySelector(".cursor");
+    const tip = plot.querySelector(".tip");
+
+    // Aceita "2000", "2.000,50" ou "2000.50"
+    const num = (v) => {
+      const s = String(v ?? "").trim();
+      const n = Number(/,/.test(s) ? s.replace(/\./g, "").replace(",", ".") : s);
+      return Number.isFinite(n) ? n : 0;
+    };
+    const money = (n) =>
+      n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const short = (n) =>
+      n >= 1000 ? `${(n / 1000).toLocaleString("pt-BR")}k` : String(n);
+
+    const series = data.series
+      .map((name, j) => ({ name: String(name).trim(), j }))
+      .filter((s) => s.name);
+    const months = data.rows.map((r) => ({
+      label: r.label,
+      items: series.map((s) => ({ name: s.name, value: num(r.values[s.j]) })),
+    }));
+    months.forEach((m) => (m.total = m.items.reduce((a, b) => a + b.value, 0)));
+
+    // Escala: 5 marcas redondas de 0 até acima do maior total
+    const max = Math.max(...months.map((m) => m.total), 1);
+    const raw = max / 4;
+    const pow = 10 ** Math.floor(Math.log10(raw));
+    const step = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]
+      .map((f) => f * pow)
+      .find((s) => s >= raw);
+    const ticks = [0, 1, 2, 3, 4].map((i) => i * step);
+    const TOP = 35, BASE = 138, LEFT = 41;
+    const y = (v) => BASE - (v / ticks[4]) * (BASE - TOP);
+
+    // Curva suave sem passar dos pontos (monotone, como no Recharts/shadcn)
+    function curve(p) {
+      const n = p.length, d = [], m = [], t = [];
+      for (let i = 0; i < n - 1; i++) {
+        d[i] = p[i + 1][0] - p[i][0];
+        m[i] = (p[i + 1][1] - p[i][1]) / d[i];
+      }
+      t[0] = m[0];
+      t[n - 1] = m[n - 2];
+      for (let i = 1; i < n - 1; i++)
+        t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+      for (let i = 0; i < n - 1; i++) {
+        if (!m[i]) { t[i] = t[i + 1] = 0; continue; }
+        const a = t[i] / m[i], b = t[i + 1] / m[i], s = a * a + b * b;
+        if (s > 9) { const k = 3 / Math.sqrt(s); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
+      }
+      let path = `M${p[0][0]},${p[0][1]}`;
+      for (let i = 0; i < n - 1; i++) {
+        const h = d[i] / 3;
+        path += `C${p[i][0] + h},${p[i][1] + t[i] * h},${p[i + 1][0] - h},${p[i + 1][1] - t[i + 1] * h},${p[i + 1][0]},${p[i + 1][1]}`;
+      }
+      return path;
+    }
+
+    let xs = [];
+    function draw() {
+      const w = plot.clientWidth;
+      if (!w || !months.length) return;
+      const first = LEFT + 20, last = w - 22;
+      const gap = months.length > 1 ? (last - first) / (months.length - 1) : 0;
+      xs = months.map((_, i) => first + i * gap);
+      const pts = months.map((m, i) => [xs[i], y(m.total)]);
+      // A linha continua até as bordas do gráfico
+      const line = curve([[LEFT, pts[0][1]], ...pts, [w, pts[pts.length - 1][1]]]);
+      plot.querySelector(".line").setAttribute("d", line);
+      plot.querySelector(".area").setAttribute("d", `${line}L${w},145L${LEFT},145Z`);
+
+      plot.querySelectorAll(".y-label, .x-label").forEach((el) => el.remove());
+      ticks.forEach((v) => {
+        const el = document.createElement("span");
+        el.className = "y-label";
+        el.style.top = `${y(v)}px`;
+        el.textContent = short(v);
+        plot.appendChild(el);
+      });
+      const labels = months.map((m, i) => {
+        const el = document.createElement("span");
+        el.className = "x-label";
+        el.style.left = `${xs[i]}px`;
+        el.textContent = m.label;
+        plot.appendChild(el);
+        return el;
+      });
+      // Card estreito: mostra um mês sim, outro não (ou menos), sem sobrepor
+      const widest = Math.max(...labels.map((el) => el.offsetWidth));
+      const every = gap ? Math.ceil((widest + 12) / gap) : 1;
+      labels.forEach((el, i) => (el.hidden = i % every !== 0));
+      if (current >= 0) show(current);
+    }
+
+    let current = -1;
+    function show(i) {
+      current = i;
+      const m = months[i], x = xs[i];
+      cursor.style.left = `${x}px`;
+      cursor.querySelector(".month").textContent = m.label;
+      tip.querySelector(".tip-title").textContent = m.label;
+      tip.querySelectorAll(".tip-item").forEach((el) => el.remove());
+      m.items.forEach((it) => {
+        const p = document.createElement("p");
+        p.className = "tip-item";
+        p.textContent = `${it.name}: ${money(it.value)}`;
+        tip.appendChild(p);
+      });
+      plot.classList.add("hover");
+      // O card fica à esquerda da linha; sem espaço, passa para a direita
+      const left = x - 6 - tip.offsetWidth;
+      tip.style.left = `${left >= LEFT ? left : x + 6}px`;
+    }
+    function hide() {
+      current = -1;
+      plot.classList.remove("hover");
+    }
+
+    plot.addEventListener("mousemove", (e) => {
+      const x = e.clientX - plot.getBoundingClientRect().left;
+      let best = 0;
+      xs.forEach((v, i) => Math.abs(v - x) < Math.abs(xs[best] - x) && (best = i));
+      if (best !== current) show(best);
+    });
+    plot.addEventListener("mouseleave", hide);
+    plot.addEventListener("blur", hide);
+    plot.addEventListener("keydown", (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) {
+        e.preventDefault();
+        show(Math.min(Math.max((current < 0 ? (d > 0 ? -1 : months.length) : current) + d, 0), months.length - 1));
+      } else if (e.key === "Escape") hide();
+    });
+
+    new ResizeObserver(draw).observe(plot);
+    draw();
+  });
+</script>

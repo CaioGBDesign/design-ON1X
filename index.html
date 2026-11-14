@@ -939,6 +939,13 @@
       .knob-row > .knob-select {
         grid-column: 2;
       }
+      /* Knob "table": uma coluna de campos por série, alinhadas em todas as linhas */
+      .knob-cells {
+        display: grid;
+        grid-column: 2 / 4;
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+        gap: 8px;
+      }
       /* Knobs "select" e "color": mesmo estilo do componente Select (components/select/default.html) */
       .knob-select {
         position: relative;
@@ -1880,6 +1887,10 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
             out[k.name] = items.map((it, i) => ({ ...it, first: i === first }));
             out[`${k.name}Any`] = first >= 0;
           });
+        // Knob "table": o template recebe a tabela em JSON, em {{nome}}.
+        (c.knobs || [])
+          .filter((k) => k.type === "table")
+          .forEach((k) => (out[k.name] = JSON.stringify(values[k.name])));
         (c.knobs || [])
           .filter((k) => k.type === "color")
           .forEach((k) => {
@@ -2191,6 +2202,63 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
         box.appendChild(add);
       }
 
+      // Knob "table": { series: [nomes], rows: [{ label, values: [um por série] }] }.
+      // A primeira linha edita os nomes das séries; cada linha seguinte, os valores dela.
+      // O botão acrescenta uma série; série sem nome não aparece no componente.
+      function renderTable(k, box) {
+        const data = state.values[k.name];
+        const line = (title, cells) => {
+          const wrap = document.createElement("div");
+          wrap.className = "knob";
+          wrap.innerHTML = `<span>${esc(title)}</span>`;
+          const grid = document.createElement("div");
+          grid.className = "knob-cells";
+          grid.style.setProperty("--cols", data.series.length);
+          grid.append(...cells);
+          wrap.appendChild(grid);
+          box.appendChild(wrap);
+        };
+        const cell = (value, label, placeholder, set) => {
+          const input = document.createElement("input");
+          input.type = "text";
+          input.value = value;
+          input.placeholder = placeholder;
+          input.setAttribute("aria-label", label);
+          input.oninput = () => {
+            set(input.value);
+            update();
+          };
+          return input;
+        };
+        line(
+          k.label,
+          data.series.map((name, j) =>
+            cell(name, `Nome da série ${j + 1}`, "Nome", (v) => (data.series[j] = v)),
+          ),
+        );
+        data.rows.forEach((row) =>
+          line(
+            row.label,
+            data.series.map((name, j) =>
+              cell(row.values[j] ?? "", `${row.label}: ${name || `série ${j + 1}`}`, "0", (v) => (row.values[j] = v)),
+            ),
+          ),
+        );
+        if (data.series.length >= (k.maxSeries ?? 4)) return;
+        const add = document.createElement("button");
+        add.type = "button";
+        add.className = "add-item";
+        add.innerHTML = `${PLUS_ICON}${esc(k.addLabel ?? "Adicionar série")}`;
+        add.onclick = () => {
+          data.series.push("");
+          data.rows.forEach((row) => row.values.push(""));
+          renderKnobs();
+          update();
+          box.querySelector(".add-item")?.focus();
+        };
+        box.appendChild(add);
+      }
+
       function renderKnobs() {
         const box = $("knobs");
         box.innerHTML = "";
@@ -2204,6 +2272,7 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
         }
         knobs.forEach((k, i) => {
           if (k.type === "list") return renderList(k, box);
+          if (k.type === "table") return renderTable(k, box);
           const title = `<span>${esc(k.label || k.name)}</span>`;
           // "hideLabel" logo depois de um toggle vai para a mesma linha dele.
           if (k.hideLabel && knobs[i - 1]?.type === "toggle") return;
