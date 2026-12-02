@@ -13,7 +13,7 @@
     />
     <style>
       :root {
-        --bg: #111414;
+        --bg: radial-gradient(66.4% 141.42% at 0% 0%, #0d1312 0%, #090909 100%);
         --surface: rgba(255, 255, 255, 0.03);
         --line: rgba(255, 255, 255, 0.15);
         --hover: rgba(255, 255, 255, 0.06);
@@ -442,7 +442,8 @@
       .swatch {
         overflow: hidden;
         border-radius: 8px;
-        background: #111414;
+        /* SurfaceContainer (colors.json) */
+        background: rgba(255, 255, 255, 0.02);
         color: #fff;
       }
       .swatch.light {
@@ -566,7 +567,8 @@
         transform: translate(-50%, calc(-100% - 8px));
 
         border-radius: 10px;
-        background: #000;
+        /* Mesmo fundo do componente Tooltip: SurfaceContainerHighest */
+        background: #262626;
 
         color: #fff;
         font-family: "Public Sans";
@@ -603,7 +605,7 @@
         opacity: 1;
       }
       body[data-theme="light"] .tooltip {
-        background: #fff;
+        background: #e5e5e5;
         color: #000;
       }
       .cell-head {
