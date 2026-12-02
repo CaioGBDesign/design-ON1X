@@ -46,8 +46,23 @@
     border-color: rgba(0, 0, 0, 0.3);
     background: rgba(0, 0, 0, 0.06);
   }
+
+  /* Desabilitado: base SurfaceContainerHighest, texto e ícone OnSurfaceVariant (colors.json); o hover não muda nada */
+  .glass-sm:disabled,
+  .glass-sm:disabled:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: #262626;
+    color: #717171;
+    cursor: default;
+  }
+  [data-theme="light"] .glass-sm:disabled,
+  [data-theme="light"] .glass-sm:disabled:hover {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: #e5e5e5;
+    color: #717171;
+  }
 </style>
-<button class="glass-sm"{{^showText}} aria-label="{{label}}"{{/showText}}>
+<button class="glass-sm"{{#disabled}} disabled{{/disabled}}{{^showText}} aria-label="{{label}}"{{/showText}}>
   {{#icon}}
   <svg
     width="16"

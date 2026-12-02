@@ -38,8 +38,23 @@
     border-color: rgba(0, 0, 0, 0.3);
     background: rgba(0, 0, 0, 0.06);
   }
+
+  /* Desabilitado: stroke OutlineVariant, texto e ícone SurfaceContainerHighest (colors.json); o hover não muda nada */
+  .outline-sm:disabled,
+  .outline-sm:disabled:hover {
+    background: none;
+    border-color: rgba(255, 255, 255, 0.04);
+    color: #262626;
+    cursor: default;
+  }
+  [data-theme="light"] .outline-sm:disabled,
+  [data-theme="light"] .outline-sm:disabled:hover {
+    background: none;
+    border-color: rgba(0, 0, 0, 0.04);
+    color: #e5e5e5;
+  }
 </style>
-<button class="outline-sm"{{^showText}} aria-label="{{label}}"{{/showText}}>
+<button class="outline-sm"{{#disabled}} disabled{{/disabled}}{{^showText}} aria-label="{{label}}"{{/showText}}>
   {{#icon}}
   <svg
     width="16"

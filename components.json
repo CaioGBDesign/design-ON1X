@@ -24,6 +24,12 @@
         "type": "text",
         "default": "Continuar",
         "hideLabel": true
+      },
+      {
+        "name": "disabled",
+        "label": "Desabilitado",
+        "type": "toggle",
+        "default": false
       }
     ],
     "grid": {
@@ -50,7 +56,21 @@
           "id": "ghost-small",
           "label": "Ghost"
         }
-      ]
+      ],
+      "state": {
+        "knob": "disabled",
+        "label": "Estado",
+        "options": [
+          {
+            "value": false,
+            "label": "Habilitado"
+          },
+          {
+            "value": true,
+            "label": "Desabilitado"
+          }
+        ]
+      }
     }
   },
   {
@@ -78,6 +98,12 @@
         "type": "text",
         "default": "Continuar",
         "hideLabel": true
+      },
+      {
+        "name": "disabled",
+        "label": "Desabilitado",
+        "type": "toggle",
+        "default": false
       }
     ]
   },
@@ -106,6 +132,12 @@
         "type": "text",
         "default": "Continuar",
         "hideLabel": true
+      },
+      {
+        "name": "disabled",
+        "label": "Desabilitado",
+        "type": "toggle",
+        "default": false
       }
     ]
   },
@@ -134,6 +166,12 @@
         "type": "text",
         "default": "Continuar",
         "hideLabel": true
+      },
+      {
+        "name": "disabled",
+        "label": "Desabilitado",
+        "type": "toggle",
+        "default": false
       }
     ]
   },
@@ -162,6 +200,12 @@
         "type": "text",
         "default": "Continuar",
         "hideLabel": true
+      },
+      {
+        "name": "disabled",
+        "label": "Desabilitado",
+        "type": "toggle",
+        "default": false
       }
     ]
   },

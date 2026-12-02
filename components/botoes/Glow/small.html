@@ -26,8 +26,21 @@
     background: #7fe6de;
     cursor: pointer;
   }
+
+  /* Desabilitado: base PrimaryContainer, texto e ícone SurfaceContainerLowest (colors.json); o hover não muda nada */
+  .glow-sm:disabled,
+  .glow-sm:disabled:hover {
+    background: rgba(43, 100, 96, 0.15);
+    color: #000000;
+    cursor: default;
+  }
+  [data-theme="light"] .glow-sm:disabled,
+  [data-theme="light"] .glow-sm:disabled:hover {
+    background: rgba(10, 24, 28, 0.05);
+    color: #ffffff;
+  }
 </style>
-<button class="glow-sm"{{^showText}} aria-label="{{label}}"{{/showText}}>
+<button class="glow-sm"{{#disabled}} disabled{{/disabled}}{{^showText}} aria-label="{{label}}"{{/showText}}>
   {{#icon}}
   <svg
     width="16"
@@ -40,13 +53,13 @@
       d="M3.33334 8H12.6667"
       stroke-linecap="round"
       stroke-linejoin="round"
-      stroke="#0A181C"
+      stroke="currentColor"
     />
     <path
       d="M8 3.33333V12.6667"
       stroke-linecap="round"
       stroke-linejoin="round"
-      stroke="#0A181C"
+      stroke="currentColor"
     />
   </svg>
   {{/icon}}

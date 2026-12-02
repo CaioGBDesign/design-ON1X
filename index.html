@@ -743,6 +743,73 @@
       body[data-theme="light"] .cell-select-menu button[aria-current="true"] {
         background: rgba(0, 0, 0, 0.08);
       }
+      /* Modelo com estado ("grid.state"): cada modelo abre um submenu com os estados,
+         como o item "Invite users" do Dropdown (components/dropdown/basic.html) */
+      .cell-sub {
+        position: relative;
+      }
+      .cell-select-menu .cell-sub > button {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .cell-sub > button span {
+        flex: 1;
+      }
+      .cell-sub > button svg {
+        flex: none;
+      }
+      .cell-select-menu .cell-sub:hover > button,
+      .cell-select-menu .cell-sub:focus-within > button {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .cell-submenu {
+        display: none;
+        position: absolute;
+        top: -5px;
+        left: calc(100% + 9px);
+        z-index: 1;
+        min-width: 100%;
+        width: max-content;
+        margin: 0;
+        padding: 4px;
+        list-style: none;
+
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: #000;
+        box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.15);
+      }
+      /* Sem espaço à direita, o submenu abre do lado esquerdo */
+      .cell-sub.left .cell-submenu {
+        left: auto;
+        right: calc(100% + 9px);
+      }
+      /* Ponte sobre o vão: o mouse passa de um menu ao outro sem fechar */
+      .cell-submenu::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -10px;
+        width: 10px;
+      }
+      .cell-sub.left .cell-submenu::before {
+        left: auto;
+        right: -10px;
+      }
+      .cell-sub:hover > .cell-submenu,
+      .cell-sub:focus-within > .cell-submenu {
+        display: block;
+      }
+      body[data-theme="light"] .cell-submenu {
+        border-color: rgba(0, 0, 0, 0.15);
+        background: #fff;
+      }
+      body[data-theme="light"] .cell-select-menu .cell-sub:hover > button,
+      body[data-theme="light"] .cell-select-menu .cell-sub:focus-within > button {
+        background: rgba(0, 0, 0, 0.08);
+      }
       /* No drawer, o select ocupa a largura toda */
       #variant .cell-select {
         width: 100%;
@@ -1731,17 +1798,43 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
       const optionsOf = (c) =>
         [...(c.grid.options || [])].sort((a, b) => byName(a.label, b.label));
 
-      function cellSelect(c, shown) {
+      // Com "grid.state" (só na grade, withState), cada modelo abre um submenu com os
+      // estados, por exemplo Habilitado/Desabilitado nos botões. O estado vale para
+      // todos os modelos da célula.
+      const SUB_ICON =
+        '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 12L10 8L6 4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>';
+
+      function cellSelect(c, shown, withState = false) {
         const options = optionsOf(c);
         if (!options.length) return "";
+        const s = withState && c.grid.state;
+        const value = s && !!state.applied[shown.id][s.knob];
         const items = options
-          .map(
-            (o) =>
-              `<li><button type="button" data-variant="${esc(o.id)}" aria-current="${o.id === shown.id}">${esc(o.label)}</button></li>`,
-          )
+          .map((o) => {
+            if (!s)
+              return `<li><button type="button" data-variant="${esc(o.id)}" aria-current="${o.id === shown.id}">${esc(o.label)}</button></li>`;
+            const states = s.options
+              .map(
+                (st) =>
+                  `<li><button type="button" data-variant="${esc(o.id)}" data-state="${st.value}" aria-current="${o.id === shown.id && st.value === value}">${esc(st.label)}</button></li>`,
+              )
+              .join("");
+            return `<li class="cell-sub"><button type="button" aria-haspopup="menu" aria-current="${o.id === shown.id}"><span>${esc(o.label)}</span>${SUB_ICON}</button><ul class="cell-submenu">${states}</ul></li>`;
+          })
           .join("");
         const current = options.find((o) => o.id === shown.id);
-        return `<div class="cell-select"><button class="cell-select-btn" type="button" aria-expanded="false" aria-label="Modelo de ${esc(c.grid.title)}"><span>${esc(current.label)}</span>${ARROW_ICON}</button><ul class="cell-select-menu">${items}</ul></div>`;
+        const stateLabel =
+          s && value ? ` · ${s.options.find((st) => st.value === value).label}` : "";
+        return `<div class="cell-select"><button class="cell-select-btn" type="button" aria-expanded="false" aria-label="Modelo de ${esc(c.grid.title)}"><span>${esc(current.label + stateLabel)}</span>${ARROW_ICON}</button><ul class="cell-select-menu">${items}</ul></div>`;
+      }
+
+      const cellIds = (c) => [
+        c.id,
+        ...(c.grid.options || []).map((o) => o.id).filter((id) => id !== c.id),
+      ];
+
+      function setState(c, value) {
+        cellIds(c).forEach((id) => (state.applied[id][c.grid.state.knob] = value));
       }
 
       function setCellSelect(box, open) {
@@ -1755,7 +1848,20 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
         box.querySelector(".cell-select-btn").onclick = () =>
           setCellSelect(box, !box.classList.contains("open"));
         box.querySelectorAll("[data-variant]").forEach((b) => {
-          b.onclick = () => pick(b.dataset.variant);
+          b.onclick = () => pick(b.dataset.variant, b.dataset.state);
+        });
+        // Submenu abre à direita; sem espaço na tela, abre à esquerda
+        box.querySelectorAll(".cell-sub").forEach((sub) => {
+          const place = () => {
+            sub.classList.remove("left");
+            const r = sub.querySelector(".cell-submenu").getBoundingClientRect();
+            sub.classList.toggle(
+              "left",
+              r.right > document.documentElement.clientWidth - 16,
+            );
+          };
+          sub.addEventListener("mouseenter", place);
+          sub.addEventListener("focusin", place);
         });
       }
 
@@ -1777,7 +1883,7 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
           cell.className = c.grid.wide ? "cell wide" : "cell";
           cell.id = `cell-${c.id}`;
           cell.dataset.cell = c.id;
-          cell.innerHTML = `<header class="cell-head"><span class="cell-title">${esc(c.grid.title)}</span>${cellSelect(c, shown)}<button class="icon-btn" type="button" data-edit="${esc(shown.id)}" aria-label="Editar ${esc(c.grid.title)}" data-tip="Editar">${EDIT_ICON}</button></header><div class="cell-body">${renderComponent(shown, state.applied[shown.id])}</div><button class="copy" type="button" aria-label="Copiar HTML de ${esc(c.grid.title)}" data-tip="Copiar HTML">${COPY_ICON}</button>`;
+          cell.innerHTML = `<header class="cell-head"><span class="cell-title">${esc(c.grid.title)}</span>${cellSelect(c, shown, true)}<button class="icon-btn" type="button" data-edit="${esc(shown.id)}" aria-label="Editar ${esc(c.grid.title)}" data-tip="Editar">${EDIT_ICON}</button></header><div class="cell-body">${renderComponent(shown, state.applied[shown.id])}</div><button class="copy" type="button" aria-label="Copiar HTML de ${esc(c.grid.title)}" data-tip="Copiar HTML">${COPY_ICON}</button>`;
           cell.querySelector("[data-edit]").onclick = (e) =>
             openDrawer(c, shown, e.currentTarget);
           cell.querySelector(".copy").onclick = (e) => copyCell(shown, e);
@@ -1794,7 +1900,8 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
           };
           const box = cell.querySelector(".cell-select");
           if (box) {
-            bindCellSelect(box, (id) => {
+            bindCellSelect(box, (id, st) => {
+              if (st !== undefined) setState(c, st === "true");
               state.variant[c.id] = id;
               renderGrid();
               document
@@ -2383,6 +2490,9 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
         const { id } = state.current;
         state.applied[id] = { ...state.values };
         state.variant[state.cell.id] = id;
+        // O estado do select da célula (ex.: Desabilitado) vale para todos os modelos
+        if (state.cell.grid.state)
+          setState(state.cell, !!state.values[state.cell.grid.state.knob]);
         renderGrid();
         state.opener = document.querySelector(`[data-edit="${id}"]`);
         closeDrawer();

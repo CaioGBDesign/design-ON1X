@@ -26,8 +26,21 @@
   .ember-sm:hover {
     background: #357a75;
   }
+
+  /* Desabilitado: base PrimaryContainer, texto e ícone SurfaceContainerLowest (colors.json); o hover não muda nada */
+  .ember-sm:disabled,
+  .ember-sm:disabled:hover {
+    background: rgba(43, 100, 96, 0.15);
+    color: #000000;
+    cursor: default;
+  }
+  [data-theme="light"] .ember-sm:disabled,
+  [data-theme="light"] .ember-sm:disabled:hover {
+    background: rgba(10, 24, 28, 0.05);
+    color: #ffffff;
+  }
 </style>
-<button class="ember-sm"{{^showText}} aria-label="{{label}}"{{/showText}}>
+<button class="ember-sm"{{#disabled}} disabled{{/disabled}}{{^showText}} aria-label="{{label}}"{{/showText}}>
   {{#icon}}
   <svg
     width="16"

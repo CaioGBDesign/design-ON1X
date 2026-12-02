@@ -34,8 +34,21 @@
   [data-theme="light"] .ghost-sm:hover {
     background: rgba(0, 0, 0, 0.06);
   }
+
+  /* Desabilitado: texto e ícone SurfaceContainerHighest (colors.json); o hover não muda nada */
+  .ghost-sm:disabled,
+  .ghost-sm:disabled:hover {
+    background: transparent;
+    color: #262626;
+    cursor: default;
+  }
+  [data-theme="light"] .ghost-sm:disabled,
+  [data-theme="light"] .ghost-sm:disabled:hover {
+    background: transparent;
+    color: #e5e5e5;
+  }
 </style>
-<button class="ghost-sm"{{^showText}} aria-label="{{label}}"{{/showText}}>
+<button class="ghost-sm"{{#disabled}} disabled{{/disabled}}{{^showText}} aria-label="{{label}}"{{/showText}}>
   {{#icon}}
   <svg
     width="16"
