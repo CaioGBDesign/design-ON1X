@@ -1280,6 +1280,14 @@
         {
           "id": "input-text-large-disabled",
           "label": "Large disabled"
+        },
+        {
+          "id": "input-text-error",
+          "label": "Error"
+        },
+        {
+          "id": "input-text-large-error",
+          "label": "Large error"
         }
       ]
     }
@@ -1436,6 +1444,152 @@
     "category": "Inputs / Input text",
     "file": "components/inputs/input-text/large-disabled.html",
     "description": "Campo de texto grande bloqueado: label do topo, ícone e texto apagados.",
+    "knobs": [
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "placeholder",
+        "label": "Texto",
+        "type": "text",
+        "default": "Digite"
+      },
+      {
+        "name": "topLeft",
+        "label": "Label topo esquerda",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "topLeftText",
+        "label": "Texto topo esquerda",
+        "type": "text",
+        "default": "Label",
+        "hideLabel": true
+      },
+      {
+        "name": "topRight",
+        "label": "Label topo direita",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "topRightText",
+        "label": "Texto topo direita",
+        "type": "text",
+        "default": "Top Right label",
+        "hideLabel": true
+      },
+      {
+        "name": "bottomLeft",
+        "label": "Label base esquerda",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "bottomLeftText",
+        "label": "Texto base esquerda",
+        "type": "text",
+        "default": "Bottom Left label",
+        "hideLabel": true
+      },
+      {
+        "name": "bottomRight",
+        "label": "Label base direita",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "bottomRightText",
+        "label": "Texto base direita",
+        "type": "text",
+        "default": "Bottom Right label",
+        "hideLabel": true
+      }
+    ]
+  },
+  {
+    "id": "input-text-error",
+    "name": "Error",
+    "category": "Inputs / Input text",
+    "file": "components/inputs/input-text/error.html",
+    "description": "Campo de texto com erro de validação: a borda e os textos inferiores ficam na cor Error. Use os textos inferiores para explicar o erro.",
+    "knobs": [
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "placeholder",
+        "label": "Texto",
+        "type": "text",
+        "default": "Digite"
+      },
+      {
+        "name": "topLeft",
+        "label": "Label topo esquerda",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "topLeftText",
+        "label": "Texto topo esquerda",
+        "type": "text",
+        "default": "Label",
+        "hideLabel": true
+      },
+      {
+        "name": "topRight",
+        "label": "Label topo direita",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "topRightText",
+        "label": "Texto topo direita",
+        "type": "text",
+        "default": "Top Right label",
+        "hideLabel": true
+      },
+      {
+        "name": "bottomLeft",
+        "label": "Label base esquerda",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "bottomLeftText",
+        "label": "Texto base esquerda",
+        "type": "text",
+        "default": "Bottom Left label",
+        "hideLabel": true
+      },
+      {
+        "name": "bottomRight",
+        "label": "Label base direita",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "bottomRightText",
+        "label": "Texto base direita",
+        "type": "text",
+        "default": "Bottom Right label",
+        "hideLabel": true
+      }
+    ]
+  },
+  {
+    "id": "input-text-large-error",
+    "name": "Large error",
+    "category": "Inputs / Input text",
+    "file": "components/inputs/input-text/large-error.html",
+    "description": "Campo de texto grande (várias linhas) com erro de validação: a borda e os textos inferiores ficam na cor Error. Use os textos inferiores para explicar o erro.",
     "knobs": [
       {
         "name": "icon",
