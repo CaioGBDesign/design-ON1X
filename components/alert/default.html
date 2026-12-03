@@ -1,0 +1,171 @@
+<style>
+  /* Alert: fundo e ícone na cor do tipo (classe tone-*) */
+  .alert-box {
+    display: flex;
+    width: 576px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    align-items: center;
+    gap: 16px;
+    border-radius: 12px;
+
+    color: #fff;
+    font-family: "Public Sans";
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+  .alert-box * {
+    box-sizing: border-box;
+  }
+  /* Título e ícone na primeira linha; a descrição embaixo, na largura toda */
+  .alert-box .content {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .alert-box .head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .alert-box .icon-box {
+    display: flex;
+    flex: none;
+    padding: 8px;
+    border-radius: 8px;
+  }
+  .alert-box .title {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+  }
+  .alert-box .description {
+    margin: 0;
+    color: #717171;
+    font-size: 12px;
+    opacity: 0.8;
+  }
+  /* Fechar: botão Outline só com ícone (components/botoes/Outline/small.html) */
+  .alert-box .close {
+    display: inline-flex;
+    flex: none;
+    padding: 8px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+  }
+  .alert-box .close:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .alert-box .close:focus-visible {
+    outline: 2px solid #5fddd3;
+    outline-offset: 2px;
+  }
+
+  /* Cores por tipo */
+  .alert-box.tone-default,
+  .alert-box.tone-default .icon-box {
+    background: rgba(43, 100, 96, 0.15);
+  }
+  .alert-box.tone-default .icon-box {
+    color: #5fddd3;
+  }
+  .alert-box.tone-success,
+  .alert-box.tone-success .icon-box {
+    background: rgba(141, 213, 111, 0.15);
+  }
+  .alert-box.tone-success .icon-box {
+    color: #8dd56f;
+  }
+  .alert-box.tone-warning,
+  .alert-box.tone-warning .icon-box {
+    background: rgba(255, 167, 28, 0.15);
+  }
+  .alert-box.tone-warning .icon-box {
+    color: #ffa71c;
+  }
+  .alert-box.tone-info,
+  .alert-box.tone-info .icon-box {
+    background: rgba(0, 165, 228, 0.15);
+  }
+  .alert-box.tone-info .icon-box {
+    color: #00a5e4;
+  }
+  .alert-box.tone-error,
+  .alert-box.tone-error .icon-box {
+    background: rgba(196, 69, 69, 0.15);
+  }
+  .alert-box.tone-error .icon-box {
+    color: #c44545;
+  }
+
+  /* Light mode (provisório) */
+  [data-theme="light"] .alert-box {
+    color: #000;
+  }
+  [data-theme="light"] .alert-box .close {
+    border-color: rgba(0, 0, 0, 0.15);
+    color: #000;
+  }
+  [data-theme="light"] .alert-box .close:hover {
+    border-color: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.06);
+  }
+  [data-theme="light"] .alert-box.tone-default,
+  [data-theme="light"] .alert-box.tone-default .icon-box {
+    background: rgba(10, 24, 28, 0.05);
+  }
+  [data-theme="light"] .alert-box.tone-default .icon-box {
+    color: #2b6460;
+  }
+  [data-theme="light"] .alert-box.tone-success,
+  [data-theme="light"] .alert-box.tone-success .icon-box {
+    background: #e8f7e2;
+  }
+  [data-theme="light"] .alert-box.tone-success .icon-box {
+    color: #63954d;
+  }
+  [data-theme="light"] .alert-box.tone-warning,
+  [data-theme="light"] .alert-box.tone-warning .icon-box {
+    background: #ffeed2;
+  }
+  [data-theme="light"] .alert-box.tone-warning .icon-box {
+    color: #b27515;
+  }
+  [data-theme="light"] .alert-box.tone-info,
+  [data-theme="light"] .alert-box.tone-info .icon-box {
+    background: #ccedfa;
+  }
+  [data-theme="light"] .alert-box.tone-info .icon-box {
+    color: #0074a0;
+  }
+  [data-theme="light"] .alert-box.tone-error,
+  [data-theme="light"] .alert-box.tone-error .icon-box {
+    background: #fadcdd;
+  }
+  [data-theme="light"] .alert-box.tone-error .icon-box {
+    color: #a13939;
+  }
+</style>
+<div class="alert-box{{#type_Padro}} tone-default{{/type_Padro}}{{#type_Sucesso}} tone-success{{/type_Sucesso}}{{#type_Alerta}} tone-warning{{/type_Alerta}}{{#type_Info}} tone-info{{/type_Info}}{{#type_Error}} tone-error{{/type_Error}}" role="alert">
+  <div class="content">
+    <div class="head">
+      {{#icon}}<span class="icon-box"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3.33333 14H12.6667M7.708 2.17733C7.73677 2.12507 7.77905 2.08149 7.83041 2.05114C7.88177 2.02078 7.94034 2.00477 8 2.00477C8.05966 2.00477 8.11823 2.02078 8.16959 2.05114C8.22095 2.08149 8.26322 2.12507 8.292 2.17733L10.26 5.91333C10.3069 5.99984 10.3724 6.07489 10.4518 6.13308C10.5312 6.19127 10.6224 6.23117 10.7191 6.24991C10.8157 6.26864 10.9153 6.26576 11.0106 6.24145C11.106 6.21715 11.1948 6.17203 11.2707 6.10933L14.122 3.66667C14.1767 3.62215 14.2442 3.59614 14.3146 3.5924C14.3851 3.58866 14.4549 3.60736 14.5141 3.64583C14.5732 3.6843 14.6186 3.74054 14.6438 3.80646C14.6689 3.87238 14.6725 3.94458 14.654 4.01267L12.7647 10.8433C12.7261 10.9831 12.643 11.1065 12.528 11.1948C12.413 11.2831 12.2723 11.3315 12.1273 11.3327H3.87333C3.72822 11.3317 3.58741 11.2833 3.47226 11.195C3.35712 11.1067 3.27393 10.9832 3.23533 10.8433L1.34667 4.01333C1.32817 3.94525 1.33175 3.87305 1.35689 3.80713C1.38204 3.74121 1.42745 3.68496 1.4866 3.6465C1.54575 3.60803 1.61557 3.58932 1.68603 3.59307C1.75648 3.59681 1.82393 3.62281 1.87867 3.66733L4.72933 6.11C4.8052 6.17269 4.89401 6.21781 4.98938 6.24212C5.08475 6.26642 5.18431 6.26931 5.28093 6.25057C5.37755 6.23184 5.46882 6.19194 5.54819 6.13375C5.62757 6.07555 5.69307 6.00051 5.74 5.914L7.708 2.17733Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>{{/icon}}
+      {{#showTitle}}<span class="title">{{title}}</span>{{/showTitle}}
+    </div>
+    {{#showDescription}}<p class="description">{{description}}</p>{{/showDescription}}
+  </div>
+  {{#close}}<button class="close" type="button" aria-label="Fechar" onclick="this.closest('.alert-box').remove()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 4L4 12" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M4 4L12 12" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button>{{/close}}
+</div>

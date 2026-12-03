@@ -583,61 +583,6 @@
     ]
   },
   {
-    "id": "alert-warning",
-    "name": "Warning",
-    "category": "Alert",
-    "file": "components/alert/warning.html",
-    "description": "Alerta de aviso, em laranja. Use para avisos importantes que não bloqueiam o usuário. O botão de fechar remove o alerta.",
-    "knobs": [
-      {
-        "name": "icon",
-        "label": "Ícone",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "showTitle",
-        "label": "Título",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "title",
-        "label": "Texto do título",
-        "type": "text",
-        "default": "Atenção",
-        "hideLabel": true
-      },
-      {
-        "name": "showDescription",
-        "label": "Descrição",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "description",
-        "label": "Texto da descrição",
-        "type": "text",
-        "default": "Sua assinatura vence em 3 dias. Renove para não perder o acesso.",
-        "hideLabel": true
-      },
-      {
-        "name": "close",
-        "label": "Botão fechar",
-        "type": "toggle",
-        "default": true
-      }
-    ],
-    "grid": {
-      "title": "Alert",
-      "group": "Feedback",
-      "values": {
-        "showDescription": false,
-        "title": "Título do alerta"
-      }
-    }
-  },
-  {
     "id": "alert-dialog-basic",
     "name": "Basic",
     "category": "Alert dialog / Popover",
@@ -731,6 +676,367 @@
         "label": "Botão principal",
         "type": "text",
         "default": "Excluir"
+      }
+    ]
+  },
+  {
+    "id": "alert-default",
+    "name": "Padrão",
+    "category": "Alert",
+    "file": "components/alert/default.html",
+    "description": "Alert Padrão: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone.",
+    "knobs": [
+      {
+        "name": "type",
+        "label": "Tipo",
+        "type": "select",
+        "options": [
+          "Padrão",
+          "Sucesso",
+          "Alerta",
+          "Info",
+          "Error"
+        ],
+        "default": "Padrão",
+        "dots": {
+          "Padrão": "Primary",
+          "Sucesso": "Success",
+          "Alerta": "Tertiary",
+          "Info": "Info",
+          "Error": "Error"
+        }
+      },
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "showTitle",
+        "label": "Título",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "text",
+        "default": "Título do alerta",
+        "hideLabel": true
+      },
+      {
+        "name": "showDescription",
+        "label": "Descrição",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "description",
+        "label": "Descrição",
+        "type": "text",
+        "default": "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit",
+        "hideLabel": true
+      },
+      {
+        "name": "close",
+        "label": "Botão fechar",
+        "type": "toggle",
+        "default": true
+      }
+    ],
+    "grid": {
+      "title": "Alert",
+      "group": "Feedback",
+      "options": [
+        {
+          "id": "alert-default",
+          "label": "Padrão"
+        },
+        {
+          "id": "alert-success",
+          "label": "Sucesso"
+        },
+        {
+          "id": "alert-warning",
+          "label": "Alerta"
+        },
+        {
+          "id": "alert-info",
+          "label": "Info"
+        },
+        {
+          "id": "alert-error",
+          "label": "Error"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alert-success",
+    "name": "Sucesso",
+    "category": "Alert",
+    "file": "components/alert/default.html",
+    "description": "Alert Sucesso: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone.",
+    "knobs": [
+      {
+        "name": "type",
+        "label": "Tipo",
+        "type": "select",
+        "options": [
+          "Padrão",
+          "Sucesso",
+          "Alerta",
+          "Info",
+          "Error"
+        ],
+        "default": "Sucesso",
+        "dots": {
+          "Padrão": "Primary",
+          "Sucesso": "Success",
+          "Alerta": "Tertiary",
+          "Info": "Info",
+          "Error": "Error"
+        }
+      },
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "showTitle",
+        "label": "Título",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "text",
+        "default": "Título do alerta",
+        "hideLabel": true
+      },
+      {
+        "name": "showDescription",
+        "label": "Descrição",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "description",
+        "label": "Descrição",
+        "type": "text",
+        "default": "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit",
+        "hideLabel": true
+      },
+      {
+        "name": "close",
+        "label": "Botão fechar",
+        "type": "toggle",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "alert-warning",
+    "name": "Alerta",
+    "category": "Alert",
+    "file": "components/alert/default.html",
+    "description": "Alert Alerta: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone.",
+    "knobs": [
+      {
+        "name": "type",
+        "label": "Tipo",
+        "type": "select",
+        "options": [
+          "Padrão",
+          "Sucesso",
+          "Alerta",
+          "Info",
+          "Error"
+        ],
+        "default": "Alerta",
+        "dots": {
+          "Padrão": "Primary",
+          "Sucesso": "Success",
+          "Alerta": "Tertiary",
+          "Info": "Info",
+          "Error": "Error"
+        }
+      },
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "showTitle",
+        "label": "Título",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "text",
+        "default": "Título do alerta",
+        "hideLabel": true
+      },
+      {
+        "name": "showDescription",
+        "label": "Descrição",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "description",
+        "label": "Descrição",
+        "type": "text",
+        "default": "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit",
+        "hideLabel": true
+      },
+      {
+        "name": "close",
+        "label": "Botão fechar",
+        "type": "toggle",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "alert-info",
+    "name": "Info",
+    "category": "Alert",
+    "file": "components/alert/default.html",
+    "description": "Alert Info: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone.",
+    "knobs": [
+      {
+        "name": "type",
+        "label": "Tipo",
+        "type": "select",
+        "options": [
+          "Padrão",
+          "Sucesso",
+          "Alerta",
+          "Info",
+          "Error"
+        ],
+        "default": "Info",
+        "dots": {
+          "Padrão": "Primary",
+          "Sucesso": "Success",
+          "Alerta": "Tertiary",
+          "Info": "Info",
+          "Error": "Error"
+        }
+      },
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "showTitle",
+        "label": "Título",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "text",
+        "default": "Título do alerta",
+        "hideLabel": true
+      },
+      {
+        "name": "showDescription",
+        "label": "Descrição",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "description",
+        "label": "Descrição",
+        "type": "text",
+        "default": "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit",
+        "hideLabel": true
+      },
+      {
+        "name": "close",
+        "label": "Botão fechar",
+        "type": "toggle",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "alert-error",
+    "name": "Error",
+    "category": "Alert",
+    "file": "components/alert/default.html",
+    "description": "Alert Error: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone.",
+    "knobs": [
+      {
+        "name": "type",
+        "label": "Tipo",
+        "type": "select",
+        "options": [
+          "Padrão",
+          "Sucesso",
+          "Alerta",
+          "Info",
+          "Error"
+        ],
+        "default": "Error",
+        "dots": {
+          "Padrão": "Primary",
+          "Sucesso": "Success",
+          "Alerta": "Tertiary",
+          "Info": "Info",
+          "Error": "Error"
+        }
+      },
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "showTitle",
+        "label": "Título",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "text",
+        "default": "Título do alerta",
+        "hideLabel": true
+      },
+      {
+        "name": "showDescription",
+        "label": "Descrição",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "description",
+        "label": "Descrição",
+        "type": "text",
+        "default": "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit",
+        "hideLabel": true
+      },
+      {
+        "name": "close",
+        "label": "Botão fechar",
+        "type": "toggle",
+        "default": true
       }
     ]
   },
@@ -4350,5 +4656,371 @@
       "group": "Exibição",
       "wide": true
     }
+  },
+  {
+    "id": "upload-horizontal",
+    "name": "Horizontal",
+    "category": "Upload",
+    "file": "components/upload/horizontal.html",
+    "description": "Upload horizontal: área tracejada com ícone, textos e o botão Buscar arquivo. Clique ou arraste um arquivo: PNG e JPG viram o arquivo enviado; outro formato mostra o erro.",
+    "knobs": [
+      {
+        "name": "title",
+        "label": "Texto principal",
+        "type": "text",
+        "default": "Clique para enviar"
+      },
+      {
+        "name": "subtitle",
+        "label": "Complemento",
+        "type": "text",
+        "default": "ou arraste o arquivo."
+      },
+      {
+        "name": "hint",
+        "label": "Formatos aceitos",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "hintText",
+        "label": "Formatos aceitos",
+        "type": "text",
+        "default": "Apenas arquivos em PNG e JPG",
+        "hideLabel": true
+      },
+      {
+        "name": "button",
+        "label": "Botão",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "buttonText",
+        "label": "Botão",
+        "type": "text",
+        "default": "Buscar arquivo",
+        "hideLabel": true
+      },
+      {
+        "name": "error",
+        "label": "Erro",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "errorText",
+        "label": "Erro",
+        "type": "text",
+        "default": "Formato não aceito. Envie uma imagem PNG ou JPG.",
+        "hideLabel": true
+      },
+      {
+        "name": "fileName",
+        "label": "Nome do arquivo enviado",
+        "type": "text",
+        "default": "print-autorizacao.png"
+      },
+      {
+        "name": "open",
+        "label": "Botão abrir",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "remove",
+        "label": "Botão excluir",
+        "type": "toggle",
+        "default": true
+      }
+    ],
+    "grid": {
+      "title": "Upload",
+      "group": "Formulários",
+      "wide": true,
+      "options": [
+        {
+          "id": "upload-horizontal",
+          "label": "Horizontal"
+        },
+        {
+          "id": "upload-horizontal-error",
+          "label": "Horizontal erro"
+        },
+        {
+          "id": "upload-vertical",
+          "label": "Vertical"
+        },
+        {
+          "id": "upload-vertical-error",
+          "label": "Vertical erro"
+        },
+        {
+          "id": "upload-file",
+          "label": "Arquivo enviado"
+        }
+      ]
+    }
+  },
+  {
+    "id": "upload-horizontal-error",
+    "name": "Horizontal erro",
+    "category": "Upload",
+    "file": "components/upload/horizontal.html",
+    "description": "Upload horizontal: área tracejada com ícone, textos e o botão Buscar arquivo. Clique ou arraste um arquivo: PNG e JPG viram o arquivo enviado; outro formato mostra o erro. Estado de erro: borda tracejada e mensagem na cor Error.",
+    "knobs": [
+      {
+        "name": "title",
+        "label": "Texto principal",
+        "type": "text",
+        "default": "Clique para enviar"
+      },
+      {
+        "name": "subtitle",
+        "label": "Complemento",
+        "type": "text",
+        "default": "ou arraste o arquivo."
+      },
+      {
+        "name": "hint",
+        "label": "Formatos aceitos",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "hintText",
+        "label": "Formatos aceitos",
+        "type": "text",
+        "default": "Apenas arquivos em PNG e JPG",
+        "hideLabel": true
+      },
+      {
+        "name": "button",
+        "label": "Botão",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "buttonText",
+        "label": "Botão",
+        "type": "text",
+        "default": "Buscar arquivo",
+        "hideLabel": true
+      },
+      {
+        "name": "error",
+        "label": "Erro",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "errorText",
+        "label": "Erro",
+        "type": "text",
+        "default": "Formato não aceito. Envie uma imagem PNG ou JPG.",
+        "hideLabel": true
+      },
+      {
+        "name": "fileName",
+        "label": "Nome do arquivo enviado",
+        "type": "text",
+        "default": "print-autorizacao.png"
+      },
+      {
+        "name": "open",
+        "label": "Botão abrir",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "remove",
+        "label": "Botão excluir",
+        "type": "toggle",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "upload-vertical",
+    "name": "Vertical",
+    "category": "Upload",
+    "file": "components/upload/vertical.html",
+    "description": "Upload vertical: área tracejada com ícone, textos e o botão Buscar arquivo. Clique ou arraste um arquivo: PNG e JPG viram o arquivo enviado; outro formato mostra o erro.",
+    "knobs": [
+      {
+        "name": "title",
+        "label": "Texto principal",
+        "type": "text",
+        "default": "Clique para enviar"
+      },
+      {
+        "name": "subtitle",
+        "label": "Complemento",
+        "type": "text",
+        "default": "ou arraste o arquivo."
+      },
+      {
+        "name": "hint",
+        "label": "Formatos aceitos",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "hintText",
+        "label": "Formatos aceitos",
+        "type": "text",
+        "default": "Apenas arquivos em PNG e JPG",
+        "hideLabel": true
+      },
+      {
+        "name": "button",
+        "label": "Botão",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "buttonText",
+        "label": "Botão",
+        "type": "text",
+        "default": "Buscar arquivo",
+        "hideLabel": true
+      },
+      {
+        "name": "error",
+        "label": "Erro",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "errorText",
+        "label": "Erro",
+        "type": "text",
+        "default": "Formato não aceito. Envie uma imagem PNG ou JPG.",
+        "hideLabel": true
+      },
+      {
+        "name": "fileName",
+        "label": "Nome do arquivo enviado",
+        "type": "text",
+        "default": "print-autorizacao.png"
+      },
+      {
+        "name": "open",
+        "label": "Botão abrir",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "remove",
+        "label": "Botão excluir",
+        "type": "toggle",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "upload-vertical-error",
+    "name": "Vertical erro",
+    "category": "Upload",
+    "file": "components/upload/vertical.html",
+    "description": "Upload vertical: área tracejada com ícone, textos e o botão Buscar arquivo. Clique ou arraste um arquivo: PNG e JPG viram o arquivo enviado; outro formato mostra o erro. Estado de erro: borda tracejada e mensagem na cor Error.",
+    "knobs": [
+      {
+        "name": "title",
+        "label": "Texto principal",
+        "type": "text",
+        "default": "Clique para enviar"
+      },
+      {
+        "name": "subtitle",
+        "label": "Complemento",
+        "type": "text",
+        "default": "ou arraste o arquivo."
+      },
+      {
+        "name": "hint",
+        "label": "Formatos aceitos",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "hintText",
+        "label": "Formatos aceitos",
+        "type": "text",
+        "default": "Apenas arquivos em PNG e JPG",
+        "hideLabel": true
+      },
+      {
+        "name": "button",
+        "label": "Botão",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "buttonText",
+        "label": "Botão",
+        "type": "text",
+        "default": "Buscar arquivo",
+        "hideLabel": true
+      },
+      {
+        "name": "error",
+        "label": "Erro",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "errorText",
+        "label": "Erro",
+        "type": "text",
+        "default": "Formato não aceito. Envie uma imagem PNG ou JPG.",
+        "hideLabel": true
+      },
+      {
+        "name": "fileName",
+        "label": "Nome do arquivo enviado",
+        "type": "text",
+        "default": "print-autorizacao.png"
+      },
+      {
+        "name": "open",
+        "label": "Botão abrir",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "remove",
+        "label": "Botão excluir",
+        "type": "toggle",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "upload-file",
+    "name": "Arquivo enviado",
+    "category": "Upload",
+    "file": "components/upload/file.html",
+    "description": "Arquivo já enviado: ícone de documento, nome do arquivo e os botões abrir e excluir (Ghost) à direita.",
+    "knobs": [
+      {
+        "name": "fileName",
+        "label": "Nome do arquivo",
+        "type": "text",
+        "default": "print-autorizacao.png"
+      },
+      {
+        "name": "open",
+        "label": "Botão abrir",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "remove",
+        "label": "Botão excluir",
+        "type": "toggle",
+        "default": true
+      }
+    ]
   }
 ]

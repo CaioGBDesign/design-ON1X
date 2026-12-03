@@ -1,0 +1,241 @@
+<style>
+  .upload-vertical {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 4px;
+    box-sizing: border-box;
+
+    color: #fff;
+    font-family: "Public Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+  .upload-vertical * {
+    box-sizing: border-box;
+  }
+  /* Área de envio: fundo PrimaryContainer e borda tracejada Outline */
+  .upload-vertical .zone {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+    align-items: center;
+    gap: 16px;
+    border-radius: 8px;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    background: rgba(43, 100, 96, 0.15);
+    cursor: pointer;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
+  }
+  /* Arrastando um arquivo por cima: a borda fica na cor Primary */
+  .upload-vertical .zone.dragging {
+    border-color: #5fddd3;
+  }
+  .upload-vertical .zone:focus-within {
+    outline: 2px solid #5fddd3;
+    outline-offset: 2px;
+  }
+  .upload-vertical .zone input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .upload-vertical .icon-box {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(43, 100, 96, 0.15);
+  }
+  .upload-vertical .texts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .upload-vertical .muted {
+    color: #717171;
+  }
+  /* Botão Glass Small (components/botoes/Glass/small.html) */
+  .upload-vertical .glass-sm {
+    display: inline-flex;
+    flex: none;
+    padding: 8px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.02);
+    line-height: 16px;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+  }
+  .upload-vertical .zone:hover .glass-sm {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  /* Erro: borda tracejada e mensagem na cor Error */
+  .upload-vertical.is-error .zone {
+    border-color: #c44545;
+  }
+  .upload-vertical .msg {
+    margin: 0;
+    color: #c44545;
+  }
+  .upload-vertical:not(.is-error) .msg {
+    display: none;
+  }
+
+  /* Arquivo enviado: fundo Surface e borda Outline */
+  .upload-vertical .done {
+    display: flex;
+    padding: 16px;
+    align-items: center;
+    gap: 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .upload-vertical .done[hidden] {
+    display: none;
+  }
+  .upload-vertical .done .icon-box {
+    border-color: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .upload-vertical .file-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Botões só com ícone (estilo Ghost) */
+  .upload-vertical .ghost {
+    display: flex;
+    flex: none;
+    padding: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .upload-vertical .ghost:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .upload-vertical .ghost:focus-visible {
+    outline: 2px solid #5fddd3;
+    outline-offset: 2px;
+  }
+  /* Light mode (provisório) */
+  [data-theme="light"] .upload-vertical {
+    color: #000;
+  }
+  [data-theme="light"] .upload-vertical .zone {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba(10, 24, 28, 0.05);
+  }
+  [data-theme="light"] .upload-vertical.is-error .zone {
+    border-color: #a13939;
+  }
+  [data-theme="light"] .upload-vertical .msg {
+    color: #a13939;
+  }
+  [data-theme="light"] .upload-vertical .icon-box {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba(10, 24, 28, 0.05);
+  }
+  [data-theme="light"] .upload-vertical .glass-sm {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.02);
+  }
+  [data-theme="light"] .upload-vertical .zone:hover .glass-sm {
+    border-color: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.06);
+  }
+  [data-theme="light"] .upload-vertical .done {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.03);
+  }
+  [data-theme="light"] .upload-vertical .done .icon-box {
+    border-color: rgba(0, 0, 0, 0.04);
+    background: rgba(0, 0, 0, 0.02);
+  }
+  [data-theme="light"] .upload-vertical .ghost:hover {
+    background: rgba(0, 0, 0, 0.06);
+  }
+  .upload-vertical .zone[hidden] {
+    display: none;
+  }
+</style>
+<div class="upload-vertical{{#error}} is-error{{/error}}">
+  <label class="zone">
+    <input type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" />
+    <span class="icon-box"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 10.8333V17.5" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M3.33333 12.4158C2.7142 11.7833 2.24714 11.0181 1.96753 10.1783C1.68792 9.33847 1.60309 8.44604 1.71947 7.56859C1.83585 6.69113 2.15038 5.85167 2.63925 5.11378C3.12811 4.37589 3.77849 3.75893 4.54111 3.30963C5.30373 2.86032 6.15861 2.59046 7.04097 2.52048C7.92334 2.4505 8.81006 2.58224 9.63397 2.90572C10.4579 3.22919 11.1974 3.73593 11.7964 4.38753C12.3955 5.03914 12.8384 5.81853 13.0917 6.66667H14.5833C15.3879 6.66658 16.1712 6.92527 16.8175 7.40453C17.4638 7.8838 17.9388 8.55822 18.1723 9.32817C18.4059 10.0981 18.3856 10.9228 18.1144 11.6803C17.8433 12.4378 17.3357 13.0881 16.6667 13.535" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M6.66667 14.1667L10 10.8333L13.3333 14.1667" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
+    <span class="texts">
+      <span>{{title}} <span class="muted">{{subtitle}}</span></span>
+      {{#hint}}<span class="muted">{{hintText}}</span>{{/hint}}
+    </span>
+    {{#button}}<span class="glass-sm">{{buttonText}}</span>{{/button}}
+  </label>
+  <p class="msg" role="alert">{{errorText}}</p>
+  <div class="done" hidden>
+    <span class="icon-box"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 18.3333C4.55797 18.3333 4.13405 18.1577 3.82149 17.8452C3.50893 17.5326 3.33333 17.1087 3.33333 16.6667V3.33333C3.33333 2.89131 3.50893 2.46738 3.82149 2.15482C4.13405 1.84226 4.55797 1.66667 5 1.66667H11.6667C11.9305 1.66624 12.1917 1.718 12.4354 1.81897C12.6791 1.91995 12.9005 2.06813 13.0867 2.255L16.0767 5.245C16.264 5.43126 16.4126 5.65279 16.5139 5.8968C16.6152 6.14081 16.6671 6.40247 16.6667 6.66667V16.6667C16.6667 17.1087 16.4911 17.5326 16.1785 17.8452C15.866 18.1577 15.442 18.3333 15 18.3333H5Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M11.6667 1.66667V5.83333C11.6667 6.05435 11.7545 6.26631 11.9107 6.42259C12.067 6.57887 12.279 6.66667 12.5 6.66667H16.6667" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M7.5 12.5H12.5" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span>
+    <span class="file-name">{{fileName}}</span>
+    {{#open}}<button class="ghost open" type="button" aria-label="Abrir arquivo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 8.66667V12.6667C14 13.0203 13.8595 13.3594 13.6095 13.6095C13.3594 13.8595 13.0203 14 12.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V3.33333C2 2.97971 2.14048 2.64057 2.39052 2.39052C2.64057 2.14048 2.97971 2 3.33333 2H7.33333" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M14 2L8 8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 2H14V6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button>{{/open}}
+    {{#remove}}<button class="ghost remove" type="button" aria-label="Excluir arquivo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.66667 7.33333V11.3333" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M9.33333 7.33333V11.3333" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12.6667 4V13.3333C12.6667 13.687 12.5262 14.0261 12.2761 14.2761C12.0261 14.5262 11.687 14.6667 11.3333 14.6667H4.66667C4.31304 14.6667 3.97391 14.5262 3.72386 14.2761C3.47381 14.0261 3.33333 13.687 3.33333 13.3333V4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M2 4H14" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M5.33333 4V2.66667C5.33333 2.31304 5.47381 1.97391 5.72386 1.72386C5.97391 1.47381 6.31304 1.33333 6.66667 1.33333H9.33333C9.68696 1.33333 10.0261 1.47381 10.2761 1.72386C10.5262 1.97391 10.6667 2.31304 10.6667 2.66667V4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button>{{/remove}}
+  </div>
+</div>
+<script>
+  document.querySelectorAll(".upload-vertical:not([data-ready])").forEach(function (root) {
+    root.dataset.ready = "";
+    var zone = root.querySelector(".zone");
+    var input = root.querySelector(".zone input");
+    var done = root.querySelector(".done");
+    var ok = function (f) { return /\.(png|jpe?g)$/i.test(f.name) || /^image\/(png|jpeg)$/.test(f.type); };
+    var url = null;
+    function take(f) {
+      if (!f) return;
+      if (!ok(f)) { root.classList.add("is-error"); return; }
+      root.classList.remove("is-error");
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(f);
+      done.querySelector(".file-name").textContent = f.name;
+      zone.hidden = true;
+      done.hidden = false;
+    }
+    if (zone) {
+      input.addEventListener("change", function () { take(input.files[0]); input.value = ""; });
+      ["dragenter", "dragover"].forEach(function (t) {
+        zone.addEventListener(t, function (e) { e.preventDefault(); zone.classList.add("dragging"); });
+      });
+      ["dragleave", "drop"].forEach(function (t) {
+        zone.addEventListener(t, function () { zone.classList.remove("dragging"); });
+      });
+      zone.addEventListener("drop", function (e) { e.preventDefault(); take(e.dataTransfer.files[0]); });
+    }
+    var open = done.querySelector(".open");
+    if (open) open.addEventListener("click", function () { if (url) window.open(url, "_blank"); });
+    var remove = done.querySelector(".remove");
+    if (remove) remove.addEventListener("click", function () {
+      if (!zone) return;
+      done.hidden = true;
+      zone.hidden = false;
+      input.focus();
+    });
+  });
+</script>
