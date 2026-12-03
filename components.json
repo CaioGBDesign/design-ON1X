@@ -4096,5 +4096,259 @@
         "when": "footer"
       }
     ]
+  },
+  {
+    "id": "drawer-default",
+    "name": "Default",
+    "category": "Drawer",
+    "file": "components/drawer/default.html",
+    "description": "Drawer lateral com cabeçalho (título e fechar), corpo com seções de campos e rodapé com os botões à direita. As linhas seguem ícone, rótulo e campo de 190px (Input text ou Select); campos obrigatórios levam * na cor Error. Também tem toggle, anotações e o card de aviso da Tabela Informações. Sem funções por enquanto; na tela, fixe-o a 8px das bordas.",
+    "knobs": [
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "text",
+        "default": "Iniciar cadastro de novo contato"
+      },
+      {
+        "name": "close",
+        "label": "Botão fechar",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "section1",
+        "label": "Título da seção 1",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "section1Text",
+        "label": "Título da seção 1",
+        "type": "text",
+        "default": "Dados do contato",
+        "hideLabel": true
+      },
+      {
+        "name": "rowName",
+        "label": "Nome",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowNameLabel",
+        "label": "Nome",
+        "type": "text",
+        "default": "Nome",
+        "hideLabel": true
+      },
+      {
+        "name": "rowCpf",
+        "label": "CPF",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowCpfLabel",
+        "label": "CPF",
+        "type": "text",
+        "default": "CPF",
+        "hideLabel": true
+      },
+      {
+        "name": "rowGender",
+        "label": "Gênero",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowGenderLabel",
+        "label": "Gênero",
+        "type": "text",
+        "default": "Gênero",
+        "hideLabel": true
+      },
+      {
+        "name": "rowConsultant",
+        "label": "Consultor",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowConsultantLabel",
+        "label": "Consultor",
+        "type": "text",
+        "default": "Consultor",
+        "hideLabel": true
+      },
+      {
+        "name": "rowPhone",
+        "label": "Celular",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowPhoneLabel",
+        "label": "Celular",
+        "type": "text",
+        "default": "Celular",
+        "hideLabel": true
+      },
+      {
+        "name": "rowEmail",
+        "label": "E-mail",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowEmailLabel",
+        "label": "E-mail",
+        "type": "text",
+        "default": "E-mail",
+        "hideLabel": true
+      },
+      {
+        "name": "rowStatus",
+        "label": "Status Quente/Frio",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowStatusLabel",
+        "label": "Status Quente/Frio",
+        "type": "text",
+        "default": "Status Quente/Frio",
+        "hideLabel": true
+      },
+      {
+        "name": "section2",
+        "label": "Seção 2",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "section2Title",
+        "label": "Título da seção 2",
+        "type": "toggle",
+        "default": true,
+        "when": "section2"
+      },
+      {
+        "name": "section2Text",
+        "label": "Título da seção 2",
+        "type": "text",
+        "default": "Preferências",
+        "hideLabel": true,
+        "when": "section2"
+      },
+      {
+        "name": "favoriteLabel",
+        "label": "Rótulo do toggle",
+        "type": "text",
+        "default": "Favoritar contato",
+        "when": "section2"
+      },
+      {
+        "name": "favoriteOn",
+        "label": "Toggle ligado",
+        "type": "toggle",
+        "default": true,
+        "when": "section2"
+      },
+      {
+        "name": "navRow",
+        "label": "Botão de etapa",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "navLabel",
+        "label": "Botão de etapa",
+        "type": "text",
+        "default": "Categorias",
+        "hideLabel": true
+      },
+      {
+        "name": "startCategories",
+        "label": "Abrir na etapa 2",
+        "type": "toggle",
+        "default": false,
+        "when": "navRow"
+      },
+      {
+        "name": "notes",
+        "label": "Anotações",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "notesLabel",
+        "label": "Anotações",
+        "type": "text",
+        "default": "Anotações",
+        "hideLabel": true
+      },
+      {
+        "name": "notesPlaceholder",
+        "label": "Placeholder das anotações",
+        "type": "text",
+        "default": "Anotações sobre o contato",
+        "when": "notes"
+      },
+      {
+        "name": "alert",
+        "label": "Card de aviso",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "alertTitle",
+        "label": "Card de aviso",
+        "type": "text",
+        "default": "Esse celular já consta em nossa lista",
+        "hideLabel": true
+      },
+      {
+        "name": "footer",
+        "label": "Rodapé",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "cancel",
+        "label": "Botão cancelar",
+        "type": "toggle",
+        "default": true,
+        "when": "footer"
+      },
+      {
+        "name": "cancelText",
+        "label": "Botão cancelar",
+        "type": "text",
+        "default": "Cancelar",
+        "hideLabel": true,
+        "when": "footer"
+      },
+      {
+        "name": "confirm",
+        "label": "Botão confirmar",
+        "type": "toggle",
+        "default": true,
+        "when": "footer"
+      },
+      {
+        "name": "confirmText",
+        "label": "Botão confirmar",
+        "type": "text",
+        "default": "Confirmar",
+        "hideLabel": true,
+        "when": "footer"
+      }
+    ],
+    "grid": {
+      "title": "Drawer",
+      "group": "Exibição",
+      "wide": true
+    }
   }
 ]
