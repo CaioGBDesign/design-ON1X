@@ -1,0 +1,395 @@
+<style>
+  /* Célula da tabela: 56px de altura, padding de 8px e divisória OutlineVariant */
+  .table-cell {
+    display: flex;
+    width: 100%;
+    max-width: 320px;
+    height: 56px;
+    padding: 8px;
+    align-items: center;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .table-cell.center {
+    justify-content: center;
+  }
+  [data-theme="light"] .table-cell {
+    border-bottom-color: rgba(0, 0, 0, 0.04);
+  }
+  .table-cell {
+    color: #fff;
+    font-family: "Public Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+  }
+  .table-cell * {
+    box-sizing: border-box;
+  }
+  /* Checkbox: mesmo estilo do componente Checkbox (components/checkboxes) */
+  .table-cell .chk {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    appearance: none;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: #262626;
+    cursor: pointer;
+  }
+  .table-cell .chk:checked {
+    background: #5fddd3 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M10 3L4.5 8.5L2 6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.2%27 stroke=%27%230A181C%27/%3E%3C/svg%3E") no-repeat center;
+  }
+  /* Algumas linhas marcadas: o checkbox do cabeçalho fica com o traço (Checkbox minus) */
+  .table-cell .chk:indeterminate {
+    background: #5fddd3 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M2.5 6H9.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.2%27 stroke=%27%230A181C%27/%3E%3C/svg%3E") no-repeat center;
+  }
+  .table-cell .chk:focus-visible,
+  .table-cell button:focus-visible,
+  .table-cell .badge:focus-visible {
+    outline: 2px solid #5fddd3;
+    outline-offset: 2px;
+  }
+
+  /* Cabeçalho: texto OnSurfaceVariant e ícone de ordenar */
+  .table-cell .head,
+  .table-cell .sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #717171;
+    white-space: nowrap;
+  }
+  .table-cell .sort {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+  .table-cell .sort-icon {
+    flex: none;
+  }
+  /* Coluna ordenada: o triângulo da direção fica em destaque */
+  .table-cell [aria-sort="ascending"] .sort .up,
+  .table-cell [aria-sort="descending"] .sort .down {
+    fill: #fff;
+  }
+
+  /* Informação: ícone, texto e badge */
+  .table-cell .info {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+  }
+  .table-cell .info > svg {
+    flex: none;
+  }
+  .table-cell .txt {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .table-cell .tone-info {
+    color: #00a5e4;
+  }
+  .table-cell .tone-success {
+    color: #8dd56f;
+  }
+  /* Badge Outline Neutral (components/badge/outline.html) */
+  .table-cell .badge {
+    display: inline-flex;
+    flex: none;
+    padding: 3px 7px;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border-radius: 8px;
+    border: 1px solid #262626;
+    color: #717171;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .table-cell .badge[data-tip] {
+    cursor: default;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
+  }
+  .table-cell .badge[data-tip]:hover,
+  .table-cell .badge[data-tip]:focus-visible {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* Tooltip da badge: mesmo estilo do componente Tooltip (components/tooltip) */
+  .table-cell .tip {
+    position: fixed;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: #262626;
+    color: #fff;
+    line-height: normal;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .table-cell .tip-arrow {
+    position: absolute;
+    top: 100%;
+    left: var(--arrow-x, 50%);
+    display: block;
+    transform: translateX(-50%);
+    fill: #262626;
+  }
+
+  /* Select de categoria: mesmo estilo do componente Select (components/select) */
+  .table-cell .cat {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+  }
+  .table-cell .cat-trigger {
+    display: flex;
+    width: 100%;
+    padding: 8px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.02);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
+  }
+  .table-cell .cat-trigger:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  .table-cell .cat.open .cat-trigger {
+    background: #000;
+  }
+  .table-cell .cat-icon-slot {
+    display: flex;
+    flex: none;
+  }
+  .table-cell .cat-icon-slot:empty {
+    display: none;
+  }
+  .table-cell .cat-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .table-cell .cat-subname {
+    color: #717171;
+  }
+  .table-cell .cat-arrow {
+    flex: none;
+    transition: transform 0.15s;
+  }
+  .table-cell .cat.open .cat-arrow {
+    transform: rotate(180deg);
+  }
+  .table-cell .cat-menu,
+  .table-cell .cat-sub {
+    position: fixed;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #000;
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.15);
+    color: #fff;
+  }
+  .table-cell .cat-search {
+    display: flex;
+    padding: 8px;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    cursor: text;
+  }
+  .table-cell .cat-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    outline: none;
+    color: inherit;
+    font: inherit;
+  }
+  .table-cell .cat-search input::placeholder {
+    color: #717171;
+  }
+  .table-cell .cat-list,
+  .table-cell .cat-sub {
+    max-height: 168px;
+    padding: 4px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .table-cell .cat-item,
+  .table-cell .cat-sub button {
+    display: flex;
+    width: 100%;
+    height: 32px;
+    padding: 8px;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .table-cell .cat-item > span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .table-cell .cat-item > svg {
+    flex: none;
+  }
+  .table-cell .cat-item:hover,
+  .table-cell .cat-item:focus-visible,
+  .table-cell .cat-item.active,
+  .table-cell .cat-sub button:hover,
+  .table-cell .cat-sub button:focus-visible {
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+  }
+  .table-cell .cat-empty {
+    padding: 8px;
+    color: #717171;
+  }
+  /* Scrollbar do acervo (components/scrollbar) */
+  .table-cell .cat-list::-webkit-scrollbar,
+  .table-cell .cat-sub::-webkit-scrollbar {
+    width: 14px;
+  }
+  .table-cell .cat-list::-webkit-scrollbar-track,
+  .table-cell .cat-sub::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 8px 0;
+  }
+  .table-cell .cat-list::-webkit-scrollbar-thumb,
+  .table-cell .cat-sub::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.6);
+    background-clip: padding-box;
+    border: 4px solid transparent;
+    border-radius: 999px;
+  }
+
+  /* Ações: botões só com ícone (estilo Ghost) */
+  .table-cell .actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  .table-cell .act {
+    display: flex;
+    margin: -4px;
+    padding: 4px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .table-cell .act:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* Light mode (provisório) */
+  [data-theme="light"] .table-cell,
+  [data-theme="light"] .table-cell .cat-menu,
+  [data-theme="light"] .table-cell .cat-sub,
+  [data-theme="light"] .table-cell .act {
+    color: #000;
+  }
+  [data-theme="light"] .table-cell .chk {
+    border-color: rgba(0, 0, 0, 0.04);
+  }
+  [data-theme="light"] .table-cell .chk:not(:checked):not(:indeterminate) {
+    background: #e5e5e5;
+  }
+  [data-theme="light"] .table-cell [aria-sort="ascending"] .sort .up,
+  [data-theme="light"] .table-cell [aria-sort="descending"] .sort .down {
+    fill: #000;
+  }
+  [data-theme="light"] .table-cell .tone-info {
+    color: #0074a0;
+  }
+  [data-theme="light"] .table-cell .tone-success {
+    color: #63954d;
+  }
+  [data-theme="light"] .table-cell .badge {
+    border-color: #e5e5e5;
+  }
+  [data-theme="light"] .table-cell .badge[data-tip]:hover,
+  [data-theme="light"] .table-cell .badge[data-tip]:focus-visible {
+    border-color: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.06);
+  }
+  [data-theme="light"] .table-cell .tip {
+    background: #e5e5e5;
+    color: #000;
+  }
+  [data-theme="light"] .table-cell .tip-arrow {
+    fill: #e5e5e5;
+  }
+  [data-theme="light"] .table-cell .cat-trigger {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.02);
+  }
+  [data-theme="light"] .table-cell .cat-trigger:hover {
+    border-color: rgba(0, 0, 0, 0.3);
+  }
+  [data-theme="light"] .table-cell .cat.open .cat-trigger,
+  [data-theme="light"] .table-cell .cat-menu,
+  [data-theme="light"] .table-cell .cat-sub {
+    background: #fff;
+  }
+  [data-theme="light"] .table-cell .cat-menu,
+  [data-theme="light"] .table-cell .cat-sub {
+    border-color: rgba(0, 0, 0, 0.15);
+  }
+  [data-theme="light"] .table-cell .cat-search {
+    border-bottom-color: rgba(0, 0, 0, 0.15);
+  }
+  [data-theme="light"] .table-cell .cat-item:hover,
+  [data-theme="light"] .table-cell .cat-item:focus-visible,
+  [data-theme="light"] .table-cell .cat-item.active,
+  [data-theme="light"] .table-cell .cat-sub button:hover,
+  [data-theme="light"] .table-cell .cat-sub button:focus-visible,
+  [data-theme="light"] .table-cell .act:hover {
+    background: rgba(0, 0, 0, 0.06);
+  }
+  [data-theme="light"] .table-cell .cat-list::-webkit-scrollbar-thumb,
+  [data-theme="light"] .table-cell .cat-sub::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+</style>
+<div class="table-cell center">
+  <input class="chk" type="checkbox"{{#checked}} checked{{/checked}} aria-label="{{label}}" />
+</div>

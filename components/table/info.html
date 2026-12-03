@@ -1,0 +1,145 @@
+<style>
+  /* Tabela de informações: contêiner com borda Outline, raio de 16px e fundo Surface */
+  .info-table {
+    width: 100%;
+    max-width: 400px;
+    overflow: hidden;
+    box-sizing: border-box;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.03);
+
+    color: #fff;
+    font-family: "Public Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+  }
+  .info-table * {
+    box-sizing: border-box;
+  }
+  /* Cada linha: 56px de altura e divisória OutlineVariant */
+  .info-table .row {
+    display: flex;
+    min-height: 56px;
+    padding: 8px 16px;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .info-table .row:last-child {
+    border-bottom: 0;
+  }
+  /* Título e rótulos em OnSurfaceVariant */
+  .info-table .title,
+  .info-table .label {
+    color: #717171;
+  }
+  .info-table .label {
+    flex: none;
+    width: 140px;
+  }
+  .info-table .value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Badge Ghost Success (components/badge/ghost.html) */
+  .info-table .badge {
+    display: inline-flex;
+    flex: none;
+    padding: 3px 7px;
+    align-items: center;
+    gap: 4px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    color: #8dd56f;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  /* Rodapé: texto à esquerda e botão à direita */
+  .info-table .foot {
+    justify-content: space-between;
+    padding: 16px;
+  }
+  /* Botão Glass Small (components/botoes/Glass/small.html) */
+  .info-table .glass-sm {
+    display: inline-flex;
+    flex: none;
+    padding: 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.02);
+
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+  }
+  .info-table .glass-sm:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .info-table .glass-sm:focus-visible {
+    outline: 2px solid #5fddd3;
+    outline-offset: 2px;
+  }
+
+  /* Light mode (provisório) */
+  [data-theme="light"] .info-table {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.03);
+    color: #000;
+  }
+  [data-theme="light"] .info-table .row {
+    border-bottom-color: rgba(0, 0, 0, 0.04);
+  }
+  [data-theme="light"] .info-table .row:last-child {
+    border-bottom: 0;
+  }
+  [data-theme="light"] .info-table .badge {
+    color: #63954d;
+  }
+  [data-theme="light"] .info-table .glass-sm {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.02);
+    color: #000;
+  }
+  [data-theme="light"] .info-table .glass-sm:hover {
+    border-color: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.06);
+  }
+</style>
+<div class="info-table">
+  {{#title}}<div class="row"><span class="title">{{titleText}}</span></div>{{/title}}
+  {{#row1}}<div class="row">
+    <span class="label">{{row1Label}}</span>
+    <span class="value">{{row1Value}}</span>
+    {{#badge}}<span class="badge">{{badgeText}}</span>{{/badge}}
+  </div>{{/row1}}
+  {{#row2}}<div class="row">
+    <span class="label">{{row2Label}}</span>
+    <span class="value">{{row2Value}}</span>
+  </div>{{/row2}}
+  {{#row3}}<div class="row">
+    <span class="label">{{row3Label}}</span>
+    <span class="value">{{row3Value}}</span>
+  </div>{{/row3}}
+  {{#row4}}<div class="row">
+    <span class="label">{{row4Label}}</span>
+    <span class="value">{{row4Value}}</span>
+  </div>{{/row4}}
+  {{#footer}}<div class="row foot">
+    {{#footerText}}<span>{{footerTextValue}}</span>{{/footerText}}
+    {{#button}}<button class="glass-sm" type="button">{{buttonText}}</button>{{/button}}
+  </div>{{/footer}}
+</div>

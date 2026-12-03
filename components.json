@@ -3599,5 +3599,502 @@
         }
       }
     ]
+  },
+  {
+    "id": "table-cell-info",
+    "name": "Informação",
+    "category": "Célula da tabela",
+    "file": "components/table/cell-info.html",
+    "description": "Célula de informação: ícone, texto e badge, cada um com seu toggle. Sem ícone e sem badge, é a célula de texto simples (Transação, Data). O texto pode ter cor (Info para Débito, Success para Crédito). A badge é a Outline Neutral, com ícone (ⓘ) ou texto (parcela 1/3), e pode mostrar um tooltip.",
+    "knobs": [
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "iconName",
+        "label": "Ícone",
+        "type": "select",
+        "hideLabel": true,
+        "when": "icon",
+        "options": [
+          "Mastercard",
+          "Visa",
+          "Pix",
+          "Banco",
+          "Supermercado",
+          "Bem-estar",
+          "Compras",
+          "Delivery"
+        ],
+        "default": "Mastercard"
+      },
+      {
+        "name": "text",
+        "label": "Texto",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "textValue",
+        "label": "Texto",
+        "type": "text",
+        "default": "Nubank",
+        "hideLabel": true
+      },
+      {
+        "name": "textColor",
+        "label": "Cor do texto",
+        "type": "select",
+        "when": "text",
+        "options": [
+          "Padrão",
+          "Info",
+          "Success"
+        ],
+        "default": "Padrão",
+        "dots": {
+          "Info": "Info",
+          "Success": "Success"
+        }
+      },
+      {
+        "name": "badge",
+        "label": "Badge",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "badgeIcon",
+        "label": "Ícone na badge",
+        "type": "toggle",
+        "default": false,
+        "when": "badge"
+      },
+      {
+        "name": "badgeLabel",
+        "label": "Texto na badge",
+        "type": "toggle",
+        "default": true,
+        "when": "badge"
+      },
+      {
+        "name": "badgeText",
+        "label": "Texto na badge",
+        "type": "text",
+        "default": "2/10",
+        "hideLabel": true,
+        "when": "badge"
+      },
+      {
+        "name": "tooltip",
+        "label": "Tooltip na badge",
+        "type": "toggle",
+        "default": true,
+        "when": "badge"
+      },
+      {
+        "name": "tooltipText",
+        "label": "Tooltip na badge",
+        "type": "text",
+        "default": "Parcela 2 de 10 de R$ 109,80",
+        "hideLabel": true,
+        "when": "badge"
+      }
+    ],
+    "grid": {
+      "title": "Célula da tabela",
+      "group": "Exibição",
+      "options": [
+        {
+          "id": "table-cell-info",
+          "label": "Informação"
+        },
+        {
+          "id": "table-cell-head",
+          "label": "Cabeçalho"
+        },
+        {
+          "id": "table-cell-check",
+          "label": "Checkbox"
+        },
+        {
+          "id": "table-cell-select",
+          "label": "Select"
+        },
+        {
+          "id": "table-cell-actions",
+          "label": "Ações"
+        }
+      ]
+    }
+  },
+  {
+    "id": "table-cell-head",
+    "name": "Cabeçalho",
+    "category": "Célula da tabela",
+    "file": "components/table/cell-head.html",
+    "description": "Célula do cabeçalho: texto em OnSurfaceVariant e ícone de ordenar. Clicar alterna a ordem crescente e decrescente; na tabela, ordena as linhas de verdade.",
+    "knobs": [
+      {
+        "name": "text",
+        "label": "Texto",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "label",
+        "label": "Texto",
+        "type": "text",
+        "default": "Transação",
+        "hideLabel": true
+      },
+      {
+        "name": "sort",
+        "label": "Ordenar",
+        "type": "toggle",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "table-cell-check",
+    "name": "Checkbox",
+    "category": "Célula da tabela",
+    "file": "components/table/cell-check.html",
+    "description": "Célula com o checkbox de seleção da linha (estilo do componente Checkbox). No cabeçalho da tabela, ele marca todas as linhas.",
+    "knobs": [
+      {
+        "name": "checked",
+        "label": "Marcado",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "label",
+        "label": "Descrição para leitores de tela",
+        "type": "text",
+        "default": "Selecionar transação"
+      }
+    ]
+  },
+  {
+    "id": "table-cell-select",
+    "name": "Select",
+    "category": "Célula da tabela",
+    "file": "components/table/cell-select.html",
+    "description": "Célula com o select de categoria: ícone colorido, nome cortado com reticências e subcategoria opcional em cinza (Categoria • Subcategoria). A lista tem busca, e as categorias com subcategorias abrem um submenu no ›.",
+    "knobs": [
+      {
+        "name": "category",
+        "label": "Categoria",
+        "type": "select",
+        "options": [
+          "Alimentação",
+          "Aposentadoria",
+          "Bem-estar",
+          "Compras",
+          "Contas residenciais",
+          "Delivery",
+          "Dívidas",
+          "Doação",
+          "Educação",
+          "Família e filhos",
+          "Habitação",
+          "Impostos",
+          "Investimentos",
+          "Lazer",
+          "Outros",
+          "Pet",
+          "Recebimento Aluguel",
+          "Retorno investimentos",
+          "Salário/pro-labore",
+          "Saúde",
+          "Seguros",
+          "Serviços de terceiros",
+          "Streaming",
+          "Supermercado",
+          "Taxas",
+          "Transferência",
+          "Transferência mesma titularidade",
+          "Transporte",
+          "Viagens"
+        ],
+        "default": "Supermercado"
+      },
+      {
+        "name": "sub",
+        "label": "Subcategoria",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "subText",
+        "label": "Subcategoria",
+        "type": "text",
+        "default": "Academia",
+        "hideLabel": true
+      }
+    ]
+  },
+  {
+    "id": "table-cell-actions",
+    "name": "Ações",
+    "category": "Célula da tabela",
+    "file": "components/table/cell-actions.html",
+    "description": "Célula de ações com botões só de ícone: comprovante, visualizar e mais ações, cada um com seu toggle. Na tabela, o comprovante fica na coluna Descrição.",
+    "knobs": [
+      {
+        "name": "doc",
+        "label": "Comprovante",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "view",
+        "label": "Visualizar",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "more",
+        "label": "Mais ações",
+        "type": "toggle",
+        "default": true
+      }
+    ]
+  },
+  {
+    "id": "table-default",
+    "name": "Transações",
+    "category": "Tabela",
+    "file": "components/table/table.html",
+    "description": "Tabela de transações montada com as células: checkbox, informação, select de categoria e ações. Clique no cabeçalho para ordenar (de novo inverte), use o checkbox do cabeçalho para marcar todas as linhas, troque a categoria no select e passe o mouse na parcela para ver o valor. Cada coluna tem seu toggle.",
+    "knobs": [
+      {
+        "name": "colCheck",
+        "label": "Checkbox",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "colName",
+        "label": "Transação",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "colDate",
+        "label": "Data",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "colCat",
+        "label": "Categoria",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "colOrigin",
+        "label": "Origem",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "colType",
+        "label": "Tipo",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "colValue",
+        "label": "Valor",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "colDesc",
+        "label": "Descrição",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "colActions",
+        "label": "Ações",
+        "type": "toggle",
+        "default": true
+      }
+    ],
+    "grid": {
+      "title": "Tabela",
+      "group": "Exibição",
+      "full": true,
+      "options": [
+        {
+          "id": "table-default",
+          "label": "Transações"
+        },
+        {
+          "id": "table-info",
+          "label": "Informações"
+        }
+      ]
+    }
+  },
+  {
+    "id": "table-info",
+    "name": "Informações",
+    "category": "Tabela",
+    "file": "components/table/info.html",
+    "description": "Tabela de informações: um título, linhas de rótulo e valor e um rodapé com texto e botão (Glass Small, à direita). A primeira linha pode ter uma badge Ghost Success, como \"Consultor ativo\". Cada elemento tem seu toggle.",
+    "knobs": [
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "titleText",
+        "label": "Título",
+        "type": "text",
+        "default": "Esse celular já consta em nossa lista",
+        "hideLabel": true
+      },
+      {
+        "name": "row1",
+        "label": "Linha 1",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "row1Label",
+        "label": "Rótulo da linha 1",
+        "type": "text",
+        "default": "Consultor",
+        "hideLabel": true
+      },
+      {
+        "name": "row1Value",
+        "label": "Valor da linha 1",
+        "type": "text",
+        "default": "Camila Duarte",
+        "when": "row1"
+      },
+      {
+        "name": "badge",
+        "label": "Badge",
+        "type": "toggle",
+        "default": true,
+        "when": "row1"
+      },
+      {
+        "name": "badgeText",
+        "label": "Badge",
+        "type": "text",
+        "default": "Consultor ativo",
+        "hideLabel": true,
+        "when": "row1"
+      },
+      {
+        "name": "row2",
+        "label": "Linha 2",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "row2Label",
+        "label": "Rótulo da linha 2",
+        "type": "text",
+        "default": "Líder direto",
+        "hideLabel": true
+      },
+      {
+        "name": "row2Value",
+        "label": "Valor da linha 2",
+        "type": "text",
+        "default": "Diego Martins",
+        "when": "row2"
+      },
+      {
+        "name": "row3",
+        "label": "Linha 3",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "row3Label",
+        "label": "Rótulo da linha 3",
+        "type": "text",
+        "default": "Partner",
+        "hideLabel": true
+      },
+      {
+        "name": "row3Value",
+        "label": "Valor da linha 3",
+        "type": "text",
+        "default": "Rafael Costa",
+        "when": "row3"
+      },
+      {
+        "name": "row4",
+        "label": "Linha 4",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "row4Label",
+        "label": "Rótulo da linha 4",
+        "type": "text",
+        "default": "Contato do consultor",
+        "hideLabel": true
+      },
+      {
+        "name": "row4Value",
+        "label": "Valor da linha 4",
+        "type": "text",
+        "default": "(11) 96906-0902",
+        "when": "row4"
+      },
+      {
+        "name": "footer",
+        "label": "Rodapé",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "footerText",
+        "label": "Texto do rodapé",
+        "type": "toggle",
+        "default": true,
+        "when": "footer"
+      },
+      {
+        "name": "footerTextValue",
+        "label": "Texto do rodapé",
+        "type": "text",
+        "default": "Quer este contato na sua base?",
+        "hideLabel": true,
+        "when": "footer"
+      },
+      {
+        "name": "button",
+        "label": "Botão",
+        "type": "toggle",
+        "default": true,
+        "when": "footer"
+      },
+      {
+        "name": "buttonText",
+        "label": "Botão",
+        "type": "text",
+        "default": "Solicitar realocação",
+        "hideLabel": true,
+        "when": "footer"
+      }
+    ]
   }
 ]

@@ -1,0 +1,775 @@
+<style>
+  /* Contêiner: borda Outline, raio de 16px e fundo Surface; rola na horizontal */
+  .data-table {
+    width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .data-table table {
+    width: 100%;
+    min-width: 1100px;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  /* Célula: 56px de altura, padding de 8px e divisória OutlineVariant */
+  .data-table th,
+  .data-table td {
+    height: 56px;
+    padding: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+    text-align: left;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .data-table td.wide {
+    padding: 8px 16px;
+  }
+  .data-table .center > * {
+    margin: 0 auto;
+  }
+  .data-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .data-table tbody tr {
+    transition: background 0.15s;
+  }
+  .data-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  /* Scrollbar do acervo (components/scrollbar) */
+  .data-table::-webkit-scrollbar {
+    height: 14px;
+  }
+  .data-table::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 0 16px;
+  }
+  .data-table::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.6);
+    background-clip: padding-box;
+    border: 4px solid transparent;
+    border-radius: 999px;
+  }
+  [data-theme="light"] .data-table {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.03);
+  }
+  [data-theme="light"] .data-table th,
+  [data-theme="light"] .data-table td {
+    border-bottom-color: rgba(0, 0, 0, 0.04);
+  }
+  [data-theme="light"] .data-table tbody tr:hover {
+    background: rgba(0, 0, 0, 0.02);
+  }
+  [data-theme="light"] .data-table::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+  .data-table {
+    color: #fff;
+    font-family: "Public Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+  }
+  .data-table * {
+    box-sizing: border-box;
+  }
+  /* Checkbox: mesmo estilo do componente Checkbox (components/checkboxes) */
+  .data-table .chk {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    appearance: none;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: #262626;
+    cursor: pointer;
+  }
+  .data-table .chk:checked {
+    background: #5fddd3 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M10 3L4.5 8.5L2 6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.2%27 stroke=%27%230A181C%27/%3E%3C/svg%3E") no-repeat center;
+  }
+  /* Algumas linhas marcadas: o checkbox do cabeçalho fica com o traço (Checkbox minus) */
+  .data-table .chk:indeterminate {
+    background: #5fddd3 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M2.5 6H9.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.2%27 stroke=%27%230A181C%27/%3E%3C/svg%3E") no-repeat center;
+  }
+  .data-table .chk:focus-visible,
+  .data-table button:focus-visible,
+  .data-table .badge:focus-visible {
+    outline: 2px solid #5fddd3;
+    outline-offset: 2px;
+  }
+
+  /* Cabeçalho: texto OnSurfaceVariant e ícone de ordenar */
+  .data-table .head,
+  .data-table .sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #717171;
+    white-space: nowrap;
+  }
+  .data-table .sort {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+  .data-table .sort-icon {
+    flex: none;
+  }
+  /* Coluna ordenada: o triângulo da direção fica em destaque */
+  .data-table [aria-sort="ascending"] .sort .up,
+  .data-table [aria-sort="descending"] .sort .down {
+    fill: #fff;
+  }
+
+  /* Informação: ícone, texto e badge */
+  .data-table .info {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+  }
+  .data-table .info > svg {
+    flex: none;
+  }
+  .data-table .txt {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .data-table .tone-info {
+    color: #00a5e4;
+  }
+  .data-table .tone-success {
+    color: #8dd56f;
+  }
+  /* Badge Outline Neutral (components/badge/outline.html) */
+  .data-table .badge {
+    display: inline-flex;
+    flex: none;
+    padding: 3px 7px;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border-radius: 8px;
+    border: 1px solid #262626;
+    color: #717171;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .data-table .badge[data-tip] {
+    cursor: default;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
+  }
+  .data-table .badge[data-tip]:hover,
+  .data-table .badge[data-tip]:focus-visible {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* Tooltip da badge: mesmo estilo do componente Tooltip (components/tooltip) */
+  .data-table .tip {
+    position: fixed;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: #262626;
+    color: #fff;
+    line-height: normal;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .data-table .tip-arrow {
+    position: absolute;
+    top: 100%;
+    left: var(--arrow-x, 50%);
+    display: block;
+    transform: translateX(-50%);
+    fill: #262626;
+  }
+
+  /* Select de categoria: mesmo estilo do componente Select (components/select) */
+  .data-table .cat {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+  }
+  .data-table .cat-trigger {
+    display: flex;
+    width: 100%;
+    padding: 8px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.02);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
+  }
+  .data-table .cat-trigger:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  .data-table .cat.open .cat-trigger {
+    background: #000;
+  }
+  .data-table .cat-icon-slot {
+    display: flex;
+    flex: none;
+  }
+  .data-table .cat-icon-slot:empty {
+    display: none;
+  }
+  .data-table .cat-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .data-table .cat-subname {
+    color: #717171;
+  }
+  .data-table .cat-arrow {
+    flex: none;
+    transition: transform 0.15s;
+  }
+  .data-table .cat.open .cat-arrow {
+    transform: rotate(180deg);
+  }
+  .data-table .cat-menu,
+  .data-table .cat-sub {
+    position: fixed;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #000;
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.15);
+    color: #fff;
+  }
+  .data-table .cat-search {
+    display: flex;
+    padding: 8px;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    cursor: text;
+  }
+  .data-table .cat-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    outline: none;
+    color: inherit;
+    font: inherit;
+  }
+  .data-table .cat-search input::placeholder {
+    color: #717171;
+  }
+  .data-table .cat-list,
+  .data-table .cat-sub {
+    max-height: 168px;
+    padding: 4px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .data-table .cat-item,
+  .data-table .cat-sub button {
+    display: flex;
+    width: 100%;
+    height: 32px;
+    padding: 8px;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .data-table .cat-item > span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .data-table .cat-item > svg {
+    flex: none;
+  }
+  .data-table .cat-item:hover,
+  .data-table .cat-item:focus-visible,
+  .data-table .cat-item.active,
+  .data-table .cat-sub button:hover,
+  .data-table .cat-sub button:focus-visible {
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+  }
+  .data-table .cat-empty {
+    padding: 8px;
+    color: #717171;
+  }
+  /* Scrollbar do acervo (components/scrollbar) */
+  .data-table .cat-list::-webkit-scrollbar,
+  .data-table .cat-sub::-webkit-scrollbar {
+    width: 14px;
+  }
+  .data-table .cat-list::-webkit-scrollbar-track,
+  .data-table .cat-sub::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 8px 0;
+  }
+  .data-table .cat-list::-webkit-scrollbar-thumb,
+  .data-table .cat-sub::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.6);
+    background-clip: padding-box;
+    border: 4px solid transparent;
+    border-radius: 999px;
+  }
+
+  /* Ações: botões só com ícone (estilo Ghost) */
+  .data-table .actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  .data-table .act {
+    display: flex;
+    margin: -4px;
+    padding: 4px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .data-table .act:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* Light mode (provisório) */
+  [data-theme="light"] .data-table,
+  [data-theme="light"] .data-table .cat-menu,
+  [data-theme="light"] .data-table .cat-sub,
+  [data-theme="light"] .data-table .act {
+    color: #000;
+  }
+  [data-theme="light"] .data-table .chk {
+    border-color: rgba(0, 0, 0, 0.04);
+  }
+  [data-theme="light"] .data-table .chk:not(:checked):not(:indeterminate) {
+    background: #e5e5e5;
+  }
+  [data-theme="light"] .data-table [aria-sort="ascending"] .sort .up,
+  [data-theme="light"] .data-table [aria-sort="descending"] .sort .down {
+    fill: #000;
+  }
+  [data-theme="light"] .data-table .tone-info {
+    color: #0074a0;
+  }
+  [data-theme="light"] .data-table .tone-success {
+    color: #63954d;
+  }
+  [data-theme="light"] .data-table .badge {
+    border-color: #e5e5e5;
+  }
+  [data-theme="light"] .data-table .badge[data-tip]:hover,
+  [data-theme="light"] .data-table .badge[data-tip]:focus-visible {
+    border-color: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.06);
+  }
+  [data-theme="light"] .data-table .tip {
+    background: #e5e5e5;
+    color: #000;
+  }
+  [data-theme="light"] .data-table .tip-arrow {
+    fill: #e5e5e5;
+  }
+  [data-theme="light"] .data-table .cat-trigger {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.02);
+  }
+  [data-theme="light"] .data-table .cat-trigger:hover {
+    border-color: rgba(0, 0, 0, 0.3);
+  }
+  [data-theme="light"] .data-table .cat.open .cat-trigger,
+  [data-theme="light"] .data-table .cat-menu,
+  [data-theme="light"] .data-table .cat-sub {
+    background: #fff;
+  }
+  [data-theme="light"] .data-table .cat-menu,
+  [data-theme="light"] .data-table .cat-sub {
+    border-color: rgba(0, 0, 0, 0.15);
+  }
+  [data-theme="light"] .data-table .cat-search {
+    border-bottom-color: rgba(0, 0, 0, 0.15);
+  }
+  [data-theme="light"] .data-table .cat-item:hover,
+  [data-theme="light"] .data-table .cat-item:focus-visible,
+  [data-theme="light"] .data-table .cat-item.active,
+  [data-theme="light"] .data-table .cat-sub button:hover,
+  [data-theme="light"] .data-table .cat-sub button:focus-visible,
+  [data-theme="light"] .data-table .act:hover {
+    background: rgba(0, 0, 0, 0.06);
+  }
+  [data-theme="light"] .data-table .cat-list::-webkit-scrollbar-thumb,
+  [data-theme="light"] .data-table .cat-sub::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+</style>
+<div class="data-table">
+  <table>
+    <colgroup>{{#colCheck}}<col style="width: 56px" />{{/colCheck}}{{#colName}}<col style="width: 17%" />{{/colName}}{{#colDate}}<col style="width: 10.5%" />{{/colDate}}{{#colCat}}<col style="width: 20.5%" />{{/colCat}}{{#colOrigin}}<col style="width: 13%" />{{/colOrigin}}{{#colType}}<col style="width: 10%" />{{/colType}}{{#colValue}}<col style="width: 13%" />{{/colValue}}{{#colDesc}}<col style="width: 8%" />{{/colDesc}}{{#colActions}}<col style="width: 8%" />{{/colActions}}</colgroup>
+    <thead>
+      <tr>
+        {{#colCheck}}<th scope="col" class="center"><input class="chk" type="checkbox" aria-label="Selecionar todas as transações" /></th>{{/colCheck}}
+        {{#colName}}<th scope="col" aria-sort="none"><button class="sort" type="button">Transação<svg class="sort-icon" width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="up" d="M2 6L6 2L10 6H2Z" fill="currentColor"/><path class="down" d="M2 10L6 14L10 10H2Z" fill="currentColor"/></svg></button></th>{{/colName}}
+        {{#colDate}}<th scope="col" aria-sort="none"><button class="sort" type="button">Data<svg class="sort-icon" width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="up" d="M2 6L6 2L10 6H2Z" fill="currentColor"/><path class="down" d="M2 10L6 14L10 10H2Z" fill="currentColor"/></svg></button></th>{{/colDate}}
+        {{#colCat}}<th scope="col" aria-sort="none"><button class="sort" type="button">Categoria<svg class="sort-icon" width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="up" d="M2 6L6 2L10 6H2Z" fill="currentColor"/><path class="down" d="M2 10L6 14L10 10H2Z" fill="currentColor"/></svg></button></th>{{/colCat}}
+        {{#colOrigin}}<th scope="col" aria-sort="none"><button class="sort" type="button">Origem<svg class="sort-icon" width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="up" d="M2 6L6 2L10 6H2Z" fill="currentColor"/><path class="down" d="M2 10L6 14L10 10H2Z" fill="currentColor"/></svg></button></th>{{/colOrigin}}
+        {{#colType}}<th scope="col" aria-sort="none"><button class="sort" type="button">Tipo<svg class="sort-icon" width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="up" d="M2 6L6 2L10 6H2Z" fill="currentColor"/><path class="down" d="M2 10L6 14L10 10H2Z" fill="currentColor"/></svg></button></th>{{/colType}}
+        {{#colValue}}<th scope="col" aria-sort="none"><button class="sort" type="button">Valor<svg class="sort-icon" width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="up" d="M2 6L6 2L10 6H2Z" fill="currentColor"/><path class="down" d="M2 10L6 14L10 10H2Z" fill="currentColor"/></svg></button></th>{{/colValue}}
+        {{#colDesc}}<th scope="col" class="center"><span class="head">Descrição</span></th>{{/colDesc}}
+        {{#colActions}}<th scope="col" class="center"><span class="head">Ações</span></th>{{/colActions}}
+      </tr>
+    </thead>
+    <tbody>
+        <tr>
+          {{#colCheck}}<td class="center"><input class="chk" type="checkbox" aria-label="Selecionar Pão de Açúcar - Compras" /></td>{{/colCheck}}
+          {{#colName}}<td><div class="info"><span class="txt">Pão de Açúcar - Compras</span></div></td>{{/colName}}
+          {{#colDate}}<td data-sort="20260815"><div class="info"><span class="txt">15/08/2026</span></div></td>{{/colDate}}
+          {{#colCat}}<td class="wide" data-sort="Supermercado"><div class="cat" data-cat="Supermercado" data-sub=""><button class="cat-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Categoria: Supermercado"><span class="cat-icon-slot"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="color: #8DD56F"><path d="M4.66666 14H11.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8 14C9.5913 14 11.1174 13.3679 12.2426 12.2426C13.3679 11.1174 14 9.5913 14 8H2C2 9.5913 2.63214 11.1174 3.75736 12.2426C4.88258 13.3679 6.4087 14 8 14Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M7.58666 8C7.1829 8.00376 6.79265 7.85473 6.49418 7.5828C6.1957 7.31086 6.01108 6.93614 5.97734 6.53377C5.9436 6.13141 6.06323 5.73117 6.31225 5.41332C6.56126 5.09548 6.92124 4.88353 7.31999 4.82C7.25615 4.53749 7.27019 4.24294 7.36062 3.96778C7.45105 3.69262 7.61448 3.44717 7.83347 3.25761C8.05246 3.06804 8.3188 2.94148 8.60408 2.89142C8.88935 2.84135 9.18287 2.86966 9.45332 2.97333C9.57175 2.78691 9.72748 2.62702 9.91072 2.50373C10.094 2.38045 10.3008 2.29643 10.5181 2.25698C10.7354 2.21753 10.9585 2.22349 11.1734 2.27449C11.3883 2.3255 11.5903 2.42044 11.7667 2.55333C12.0744 2.31148 12.46 2.1908 12.8507 2.21413C13.2414 2.23746 13.61 2.40317 13.8867 2.67992C14.1635 2.95666 14.3292 3.32524 14.3525 3.71593C14.3759 4.10661 14.2552 4.49229 14.0133 4.8C14.1639 4.99995 14.2654 5.23243 14.3097 5.47876C14.3541 5.72508 14.34 5.97837 14.2687 6.21827C14.1974 6.45818 14.0708 6.67801 13.8991 6.86009C13.7274 7.04217 13.5153 7.18143 13.28 7.26667C13.3408 7.50662 13.3476 7.75709 13.3 8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66666 8L11.3333 5.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M7.26666 4.83333C6.90099 4.44351 6.42636 4.17289 5.90464 4.05675C5.38293 3.9406 4.83832 3.98432 4.34181 4.18221C3.84531 4.38009 3.41993 4.72296 3.12112 5.16612C2.82232 5.60929 2.66395 6.13219 2.66666 6.66667C2.66666 7.15333 2.79999 7.60667 3.02666 8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span><span class="cat-label"><span class="cat-name">Supermercado</span><span class="cat-subname"></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="cat-arrow"><path d="M4 6L8 10L12 6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colCat}}
+          {{#colOrigin}}<td><div class="info"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15.8459 11.0424V10.85H15.7959L15.7381 10.9823L15.6809 10.8496H15.6308V11.0421H15.6664V10.8977L15.7204 11.023H15.7573L15.8112 10.8974V11.0429H15.8464L15.8459 11.0424ZM15.5287 11.0424V10.882H15.5926V10.85H15.4293V10.882H15.4931V11.0424H15.5287Z" fill="#F79410"/><path d="M10.1637 11.8692H5.83728V4.06241H10.1637V11.8692Z" fill="#FF5F00"/><path d="M6.11163 7.96549C6.11099 7.21373 6.28065 6.47167 6.60775 5.79547C6.93485 5.11926 7.41084 4.52663 7.99968 4.06241C7.12922 3.37317 6.05262 2.99907 4.94411 3.00065C2.21335 3.00065 0 5.22376 0 7.96614C0 10.7085 2.21383 12.9305 4.94443 12.9305C6.05277 12.9323 7.12928 12.5584 7.99968 11.8694C7.41077 11.405 6.93474 10.8123 6.60764 10.1359C6.28054 9.45959 6.11092 8.71739 6.11163 7.96549Z" fill="#EB001B"/><path d="M16.0003 7.96549C16.0003 10.7079 13.7868 12.9305 11.0562 12.9305C9.94748 12.9324 8.87055 12.5585 7.99969 11.8694C8.58812 11.4047 9.06381 10.8119 9.3909 10.1357C9.71799 9.45955 9.88794 8.71763 9.88794 7.9659C9.88794 7.21416 9.71799 6.47224 9.3909 5.79607C9.06381 5.11989 8.58812 4.52711 7.99969 4.06241C8.87037 3.37281 9.94733 2.99847 11.0562 3C13.787 3 16.0002 5.22312 16.0002 7.96549" fill="#F79E1B"/></svg><span class="txt">Nubank</span></div></td>{{/colOrigin}}
+          {{#colType}}<td><div class="info"><span class="txt tone-info">Débito</span></div></td>{{/colType}}
+          {{#colValue}}<td data-sort="1098"><div class="info"><span class="txt">R$ 1.098,00</span></div></td>{{/colValue}}
+          {{#colDesc}}<td class="center"><div class="actions"><button class="act" type="button" aria-label="Ver comprovante"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 14.6667C3.64638 14.6667 3.30724 14.5262 3.05719 14.2761C2.80714 14.0261 2.66667 13.687 2.66667 13.3333V2.66667C2.66667 2.31304 2.80714 1.97391 3.05719 1.72386C3.30724 1.47381 3.64638 1.33333 4 1.33333H9.33333C9.54437 1.33299 9.75339 1.3744 9.94835 1.45518C10.1433 1.53596 10.3204 1.65451 10.4693 1.804L12.8613 4.196C13.0112 4.345 13.1301 4.52223 13.2111 4.71744C13.2921 4.91265 13.3337 5.12198 13.3333 5.33333V13.3333C13.3333 13.687 13.1929 14.0261 12.9428 14.2761C12.6928 14.5262 12.3536 14.6667 12 14.6667H4Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M9.33333 1.33333V4.66667C9.33333 4.84348 9.40357 5.01305 9.5286 5.13807C9.65362 5.2631 9.82319 5.33333 10 5.33333H13.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M6 10H10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colDesc}}
+          {{#colActions}}<td class="center"><div class="actions"><button class="act" type="button" aria-label="Ver transação"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.37467 8.232C1.31911 8.08232 1.31911 7.91768 1.37467 7.768C1.9158 6.4559 2.83434 5.33403 4.01385 4.5446C5.19335 3.75517 6.5807 3.33374 8 3.33374C9.4193 3.33374 10.8066 3.75517 11.9862 4.5446C13.1657 5.33403 14.0842 6.4559 14.6253 7.768C14.6809 7.91768 14.6809 8.08232 14.6253 8.232C14.0842 9.5441 13.1657 10.666 11.9862 11.4554C10.8066 12.2448 9.4193 12.6663 8 12.6663C6.5807 12.6663 5.19335 12.2448 4.01385 11.4554C2.83434 10.666 1.9158 9.5441 1.37467 8.232Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button><button class="act" type="button" aria-label="Mais ações"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 3.33333C8.66667 3.70152 8.36819 4 8 4C7.63181 4 7.33333 3.70152 7.33333 3.33333C7.33333 2.96514 7.63181 2.66667 8 2.66667C8.36819 2.66667 8.66667 2.96514 8.66667 3.33333Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 12.6667C8.66667 13.0349 8.36819 13.3333 8 13.3333C7.63181 13.3333 7.33333 13.0349 7.33333 12.6667C7.33333 12.2985 7.63181 12 8 12C8.36819 12 8.66667 12.2985 8.66667 12.6667Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colActions}}
+        </tr>
+        <tr>
+          {{#colCheck}}<td class="center"><input class="chk" type="checkbox" aria-label="Selecionar Academia Smart Fit" /></td>{{/colCheck}}
+          {{#colName}}<td><div class="info"><span class="txt">Academia Smart Fit</span></div></td>{{/colName}}
+          {{#colDate}}<td data-sort="20260814"><div class="info"><span class="txt">14/08/2026</span></div></td>{{/colDate}}
+          {{#colCat}}<td class="wide" data-sort="Bem-estar Academia"><div class="cat" data-cat="Bem-estar" data-sub="Academia"><button class="cat-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Categoria: Bem-estar • Academia"><span class="cat-icon-slot"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="color: #C44545"><path d="M9.65268 12.916L9.00534 13.542C8.88112 13.6847 8.72796 13.7993 8.55604 13.8782C8.38412 13.9571 8.19737 13.9986 8.0082 13.9998C7.81903 14.001 7.63178 13.9619 7.45887 13.8852C7.28596 13.8084 7.13136 13.6958 7.00534 13.5547L3.33334 10C2.33334 9 1.33334 7.86667 1.33334 6.33334C1.33336 5.59147 1.55841 4.86706 1.97877 4.25578C2.39913 3.6445 2.99502 3.17511 3.68775 2.9096C4.38048 2.64409 5.13745 2.59496 5.85869 2.7687C6.57992 2.94243 7.23149 3.33085 7.72734 3.88267C7.76227 3.92001 7.80449 3.94978 7.85139 3.97013C7.8983 3.99049 7.94888 4.00099 8.00001 4.00099C8.05114 4.00099 8.10172 3.99049 8.14863 3.97013C8.19553 3.94978 8.23775 3.92001 8.27268 3.88267C8.76697 3.32727 9.41869 2.93558 10.1411 2.75974C10.8635 2.58389 11.6223 2.63223 12.3166 2.89832C13.0108 3.16441 13.6076 3.63564 14.0274 4.24927C14.4472 4.8629 14.6702 5.58984 14.6667 6.33334C14.6665 6.66978 14.6173 7.0044 14.5207 7.32667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 10H14" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12 8V12" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span><span class="cat-label"><span class="cat-name">Bem-estar</span><span class="cat-subname"> • Academia</span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="cat-arrow"><path d="M4 6L8 10L12 6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colCat}}
+          {{#colOrigin}}<td><div class="info"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12.4781 12.239C12.1695 12.2401 11.8638 12.1801 11.5786 12.0624C11.2934 11.9446 11.0343 11.7716 10.8164 11.5531L8.41609 9.15133C8.33119 9.07015 8.21825 9.02484 8.10078 9.02484C7.98332 9.02484 7.87038 9.07015 7.78548 9.15133L5.37709 11.5597C5.15929 11.7785 4.9003 11.9519 4.61508 12.07C4.32987 12.188 4.02409 12.2484 3.7154 12.2476H3.24548L6.28702 15.2891C6.74318 15.7443 7.3613 16 8.00573 16C8.65017 16 9.26829 15.7443 9.72445 15.2891L12.7721 12.241L12.4781 12.239Z" fill="#32BCAD"/><path d="M3.71591 3.7511C4.0246 3.75028 4.33039 3.81065 4.61561 3.92872C4.90083 4.04679 5.15981 4.22022 5.3776 4.43899L7.78598 6.84789C7.8697 6.93134 7.98308 6.97821 8.10129 6.97821C8.2195 6.97821 8.33288 6.93134 8.41659 6.84789L10.8164 4.44812C11.034 4.22908 11.2929 4.05543 11.5782 3.93726C11.8634 3.81908 12.1693 3.75874 12.4781 3.75972H12.767L9.71939 0.712104C9.49371 0.486345 9.22577 0.307258 8.93087 0.185073C8.63596 0.0628884 8.31988 0 8.00067 0C7.68145 0 7.36537 0.0628884 7.07047 0.185073C6.77556 0.307258 6.50762 0.486345 6.28195 0.712104L3.24548 3.7511H3.71591Z" fill="#32BCAD"/><path d="M15.2879 6.28116L13.4463 4.43951C13.4047 4.45648 13.3603 4.46543 13.3155 4.46587H12.478C12.0423 4.46696 11.6245 4.64003 11.3157 4.94744L8.91589 7.34569C8.69977 7.56142 8.40688 7.68258 8.10152 7.68258C7.79615 7.68258 7.50327 7.56142 7.28715 7.34569L4.87825 4.93832C4.56947 4.63071 4.15173 4.45746 3.71588 4.45624H2.68784C2.64547 4.45528 2.60361 4.44687 2.56415 4.4314L0.710846 6.28116C0.255647 6.73732 0 7.35544 0 7.99987C0 8.64431 0.255647 9.26242 0.710846 9.71859L2.5601 11.5678C2.59946 11.5521 2.64139 11.5437 2.68379 11.543H3.71588C4.15172 11.5417 4.56944 11.3685 4.87825 11.0609L7.28664 8.65254C7.72208 8.2176 8.48095 8.2176 8.91589 8.65254L11.3157 11.0518C11.6245 11.3592 12.0423 11.5323 12.478 11.5334H13.3155C13.3603 11.5337 13.4047 11.5426 13.4463 11.5597L15.2879 9.71809C15.5137 9.49241 15.6927 9.22447 15.8149 8.92957C15.9371 8.63467 16 8.31858 16 7.99937C16 7.68016 15.9371 7.36407 15.8149 7.06917C15.6927 6.77427 15.5137 6.50632 15.2879 6.28065" fill="#32BCAD"/></svg><span class="txt">Nubank</span></div></td>{{/colOrigin}}
+          {{#colType}}<td><div class="info"><span class="txt">Pix</span></div></td>{{/colType}}
+          {{#colValue}}<td data-sort="1098"><div class="info"><span class="txt">R$ 1.098,00</span></div></td>{{/colValue}}
+          {{#colDesc}}<td class="center"><div class="actions"></div></td>{{/colDesc}}
+          {{#colActions}}<td class="center"><div class="actions"><button class="act" type="button" aria-label="Ver transação"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.37467 8.232C1.31911 8.08232 1.31911 7.91768 1.37467 7.768C1.9158 6.4559 2.83434 5.33403 4.01385 4.5446C5.19335 3.75517 6.5807 3.33374 8 3.33374C9.4193 3.33374 10.8066 3.75517 11.9862 4.5446C13.1657 5.33403 14.0842 6.4559 14.6253 7.768C14.6809 7.91768 14.6809 8.08232 14.6253 8.232C14.0842 9.5441 13.1657 10.666 11.9862 11.4554C10.8066 12.2448 9.4193 12.6663 8 12.6663C6.5807 12.6663 5.19335 12.2448 4.01385 11.4554C2.83434 10.666 1.9158 9.5441 1.37467 8.232Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button><button class="act" type="button" aria-label="Mais ações"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 3.33333C8.66667 3.70152 8.36819 4 8 4C7.63181 4 7.33333 3.70152 7.33333 3.33333C7.33333 2.96514 7.63181 2.66667 8 2.66667C8.36819 2.66667 8.66667 2.96514 8.66667 3.33333Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 12.6667C8.66667 13.0349 8.36819 13.3333 8 13.3333C7.63181 13.3333 7.33333 13.0349 7.33333 12.6667C7.33333 12.2985 7.63181 12 8 12C8.36819 12 8.66667 12.2985 8.66667 12.6667Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colActions}}
+        </tr>
+        <tr>
+          {{#colCheck}}<td class="center"><input class="chk" type="checkbox" aria-label="Selecionar Amazon - Eletrônicos" /></td>{{/colCheck}}
+          {{#colName}}<td><div class="info"><span class="txt">Amazon - Eletrônicos</span></div></td>{{/colName}}
+          {{#colDate}}<td data-sort="20260813"><div class="info"><span class="txt">13/08/2026</span></div></td>{{/colDate}}
+          {{#colCat}}<td class="wide" data-sort="Compras"><div class="cat" data-cat="Compras" data-sub=""><button class="cat-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Categoria: Compras"><span class="cat-icon-slot"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="color: #FFA71C"><path d="M1.36533 12.3773C1.322 12.5722 1.323 12.7744 1.36824 12.9688C1.41349 13.1633 1.50182 13.3451 1.62673 13.5008C1.75164 13.6566 1.90993 13.7823 2.08992 13.8687C2.26992 13.9551 2.46701 14 2.66666 14H13.3333C13.533 14 13.7301 13.9551 13.9101 13.8687C14.0901 13.7823 14.2483 13.6566 14.3733 13.5008C14.4982 13.3451 14.5865 13.1633 14.6317 12.9688C14.677 12.7744 14.678 12.5722 14.6347 12.3773L13.3013 6.37733C13.2355 6.08125 13.0707 5.81645 12.8341 5.62665C12.5975 5.43685 12.3033 5.33338 12 5.33333H3.99999C3.69668 5.33338 3.40245 5.43685 3.16587 5.62665C2.92928 5.81645 2.76448 6.08125 2.69866 6.37733L1.36533 12.3773Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M5.33334 7.33333V4C5.33334 3.29275 5.61429 2.61448 6.11439 2.11438C6.61449 1.61428 7.29277 1.33333 8.00001 1.33333C8.70725 1.33333 9.38553 1.61428 9.88563 2.11438C10.3857 2.61448 10.6667 3.29275 10.6667 4V7.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span><span class="cat-label"><span class="cat-name">Compras</span><span class="cat-subname"></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="cat-arrow"><path d="M4 6L8 10L12 6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colCat}}
+          {{#colOrigin}}<td><div class="info"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.93332 10.4279H5.63721L6.44789 5.5878H7.74393L6.93332 10.4279Z" fill="#00579F"/><path d="M11.6318 5.70612C11.3762 5.60819 10.9707 5.50006 10.4693 5.50006C9.18935 5.50006 8.28802 6.15911 8.28249 7.10135C8.27186 7.79653 8.92782 8.18265 9.41843 8.41445C9.91987 8.65131 10.0903 8.80591 10.0903 9.01703C10.0852 9.34129 9.68513 9.49076 9.31197 9.49076C8.7945 9.49076 8.51724 9.4137 8.09588 9.2333L7.92521 9.15596L7.74384 10.2425C8.04782 10.3762 8.60789 10.4949 9.18935 10.5001C10.5493 10.5001 11.4347 9.85121 11.4452 8.84711C11.4504 8.29612 11.104 7.87393 10.3573 7.52894C9.90393 7.30748 9.62631 7.15815 9.62631 6.93156C9.63162 6.72556 9.86112 6.51457 10.3728 6.51457C10.7942 6.50424 11.1038 6.60203 11.3383 6.6999L11.4555 6.75129L11.6318 5.70612Z" fill="#00579F"/><path d="M13.3545 8.71324C13.4612 8.43519 13.8719 7.35901 13.8719 7.35901C13.8666 7.36935 13.9785 7.07582 14.0425 6.89563L14.1331 7.31268C14.1331 7.31268 14.3785 8.47125 14.4318 8.71324C14.2292 8.71324 13.6105 8.71324 13.3545 8.71324ZM14.9544 5.5878H13.9518C13.6427 5.5878 13.4078 5.67526 13.2744 5.98939L11.3492 10.4279H12.7092C12.7092 10.4279 12.9331 9.83048 12.9812 9.70182C13.1304 9.70182 14.4533 9.70182 14.6453 9.70182C14.6825 9.87175 14.7999 10.4279 14.7999 10.4279H16L14.9544 5.5878Z" fill="#00579F"/><path d="M4.55466 5.5878L3.28534 8.88831L3.14664 8.21892C2.91197 7.44655 2.17599 6.60737 1.35468 6.19011L2.51733 10.4228H3.88793L5.92519 5.5878H4.55466Z" fill="#00579F"/><path d="M2.10665 5.5878H0.0213336L0 5.6856C1.62668 6.08725 2.704 7.05543 3.14662 8.21913L2.69329 5.99466C2.61866 5.68553 2.38931 5.598 2.10665 5.5878Z" fill="#FAA61A"/></svg><span class="txt">Nubank</span></div></td>{{/colOrigin}}
+          {{#colType}}<td><div class="info"><span class="txt tone-success">Crédito</span></div></td>{{/colType}}
+          {{#colValue}}<td data-sort="1098"><div class="info"><span class="txt">R$ 1.098,00</span><span class="badge" tabindex="0" data-tip="Parcela 1 de 3 de R$ 366,00">1/3</span></div></td>{{/colValue}}
+          {{#colDesc}}<td class="center"><div class="actions"><button class="act" type="button" aria-label="Ver comprovante"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 14.6667C3.64638 14.6667 3.30724 14.5262 3.05719 14.2761C2.80714 14.0261 2.66667 13.687 2.66667 13.3333V2.66667C2.66667 2.31304 2.80714 1.97391 3.05719 1.72386C3.30724 1.47381 3.64638 1.33333 4 1.33333H9.33333C9.54437 1.33299 9.75339 1.3744 9.94835 1.45518C10.1433 1.53596 10.3204 1.65451 10.4693 1.804L12.8613 4.196C13.0112 4.345 13.1301 4.52223 13.2111 4.71744C13.2921 4.91265 13.3337 5.12198 13.3333 5.33333V13.3333C13.3333 13.687 13.1929 14.0261 12.9428 14.2761C12.6928 14.5262 12.3536 14.6667 12 14.6667H4Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M9.33333 1.33333V4.66667C9.33333 4.84348 9.40357 5.01305 9.5286 5.13807C9.65362 5.2631 9.82319 5.33333 10 5.33333H13.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M6 10H10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colDesc}}
+          {{#colActions}}<td class="center"><div class="actions"><button class="act" type="button" aria-label="Ver transação"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.37467 8.232C1.31911 8.08232 1.31911 7.91768 1.37467 7.768C1.9158 6.4559 2.83434 5.33403 4.01385 4.5446C5.19335 3.75517 6.5807 3.33374 8 3.33374C9.4193 3.33374 10.8066 3.75517 11.9862 4.5446C13.1657 5.33403 14.0842 6.4559 14.6253 7.768C14.6809 7.91768 14.6809 8.08232 14.6253 8.232C14.0842 9.5441 13.1657 10.666 11.9862 11.4554C10.8066 12.2448 9.4193 12.6663 8 12.6663C6.5807 12.6663 5.19335 12.2448 4.01385 11.4554C2.83434 10.666 1.9158 9.5441 1.37467 8.232Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button><button class="act" type="button" aria-label="Mais ações"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 3.33333C8.66667 3.70152 8.36819 4 8 4C7.63181 4 7.33333 3.70152 7.33333 3.33333C7.33333 2.96514 7.63181 2.66667 8 2.66667C8.36819 2.66667 8.66667 2.96514 8.66667 3.33333Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 12.6667C8.66667 13.0349 8.36819 13.3333 8 13.3333C7.63181 13.3333 7.33333 13.0349 7.33333 12.6667C7.33333 12.2985 7.63181 12 8 12C8.36819 12 8.66667 12.2985 8.66667 12.6667Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colActions}}
+        </tr>
+        <tr>
+          {{#colCheck}}<td class="center"><input class="chk" type="checkbox" aria-label="Selecionar iFood - Pizza Hut" /></td>{{/colCheck}}
+          {{#colName}}<td><div class="info"><span class="txt">iFood - Pizza Hut</span></div></td>{{/colName}}
+          {{#colDate}}<td data-sort="20260812"><div class="info"><span class="txt">12/08/2026</span></div></td>{{/colDate}}
+          {{#colCat}}<td class="wide" data-sort="Delivery"><div class="cat" data-cat="Delivery" data-sub=""><button class="cat-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Categoria: Delivery"><span class="cat-icon-slot"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="color: #8DD56F"><path d="M9.33334 12V4C9.33334 3.64638 9.19287 3.30724 8.94282 3.05719C8.69277 2.80714 8.35363 2.66667 8.00001 2.66667H2.66668C2.31305 2.66667 1.97392 2.80714 1.72387 3.05719C1.47382 3.30724 1.33334 3.64638 1.33334 4V11.3333C1.33334 11.5101 1.40358 11.6797 1.52861 11.8047C1.65363 11.9298 1.8232 12 2.00001 12H3.33334" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 12H6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12.6667 12H14C14.1768 12 14.3464 11.9298 14.4714 11.8047C14.5964 11.6797 14.6667 11.5101 14.6667 11.3333V8.9C14.6664 8.74871 14.6147 8.60201 14.52 8.484L12.2 5.584C12.1377 5.50592 12.0586 5.44285 11.9685 5.39946C11.8785 5.35608 11.7799 5.33347 11.68 5.33333H9.33334" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12.6667 12C12.6667 12.7364 12.0697 13.3333 11.3333 13.3333C10.597 13.3333 10 12.7364 10 12C10 11.2636 10.597 10.6667 11.3333 10.6667C12.0697 10.6667 12.6667 11.2636 12.6667 12Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M6.00001 12C6.00001 12.7364 5.40306 13.3333 4.66668 13.3333C3.9303 13.3333 3.33334 12.7364 3.33334 12C3.33334 11.2636 3.9303 10.6667 4.66668 10.6667C5.40306 10.6667 6.00001 11.2636 6.00001 12Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span><span class="cat-label"><span class="cat-name">Delivery</span><span class="cat-subname"></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="cat-arrow"><path d="M4 6L8 10L12 6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colCat}}
+          {{#colOrigin}}<td><div class="info"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.66669 12V7.33334" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M7.41267 1.47001C7.59547 1.38031 7.79638 1.33368 8 1.33368C8.20362 1.33368 8.40454 1.38031 8.58734 1.47001L13.814 4.03401C13.8817 4.06717 13.9361 4.1223 13.9685 4.1904C14.0008 4.25849 14.0091 4.33553 13.992 4.40895C13.9749 4.48236 13.9334 4.54781 13.8743 4.59462C13.8152 4.64143 13.742 4.66683 13.6667 4.66668H2.33334C2.25802 4.66668 2.18492 4.64117 2.12595 4.59431C2.06698 4.54745 2.02562 4.48199 2.00861 4.40862C1.9916 4.33525 1.99994 4.25827 2.03228 4.19025C2.06461 4.12222 2.11903 4.06715 2.18667 4.03401L7.41267 1.47001Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M9.33331 12V7.33334" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12 12V7.33334" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M2 14.6667H14" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M4 12V7.33334" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg><span class="txt">Nubank</span><span class="badge"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 14.6667C11.6819 14.6667 14.6667 11.6819 14.6667 8C14.6667 4.3181 11.6819 1.33333 8 1.33333C4.3181 1.33333 1.33333 4.3181 1.33333 8C1.33333 11.6819 4.3181 14.6667 8 14.6667Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8 10.6667V8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8 5.33333H8.00667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></div></td>{{/colOrigin}}
+          {{#colType}}<td><div class="info"><span class="txt tone-info">Débito</span></div></td>{{/colType}}
+          {{#colValue}}<td data-sort="1098"><div class="info"><span class="txt">R$ 1.098,00</span></div></td>{{/colValue}}
+          {{#colDesc}}<td class="center"><div class="actions"></div></td>{{/colDesc}}
+          {{#colActions}}<td class="center"><div class="actions"><button class="act" type="button" aria-label="Ver transação"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.37467 8.232C1.31911 8.08232 1.31911 7.91768 1.37467 7.768C1.9158 6.4559 2.83434 5.33403 4.01385 4.5446C5.19335 3.75517 6.5807 3.33374 8 3.33374C9.4193 3.33374 10.8066 3.75517 11.9862 4.5446C13.1657 5.33403 14.0842 6.4559 14.6253 7.768C14.6809 7.91768 14.6809 8.08232 14.6253 8.232C14.0842 9.5441 13.1657 10.666 11.9862 11.4554C10.8066 12.2448 9.4193 12.6663 8 12.6663C6.5807 12.6663 5.19335 12.2448 4.01385 11.4554C2.83434 10.666 1.9158 9.5441 1.37467 8.232Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button><button class="act" type="button" aria-label="Mais ações"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 3.33333C8.66667 3.70152 8.36819 4 8 4C7.63181 4 7.33333 3.70152 7.33333 3.33333C7.33333 2.96514 7.63181 2.66667 8 2.66667C8.36819 2.66667 8.66667 2.96514 8.66667 3.33333Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 12.6667C8.66667 13.0349 8.36819 13.3333 8 13.3333C7.63181 13.3333 7.33333 13.0349 7.33333 12.6667C7.33333 12.2985 7.63181 12 8 12C8.36819 12 8.66667 12.2985 8.66667 12.6667Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colActions}}
+        </tr>
+        <tr>
+          {{#colCheck}}<td class="center"><input class="chk" type="checkbox" aria-label="Selecionar Carrefour - Mercearia" /></td>{{/colCheck}}
+          {{#colName}}<td><div class="info"><span class="txt">Carrefour - Mercearia</span></div></td>{{/colName}}
+          {{#colDate}}<td data-sort="20260811"><div class="info"><span class="txt">11/08/2026</span></div></td>{{/colDate}}
+          {{#colCat}}<td class="wide" data-sort="Supermercado"><div class="cat" data-cat="Supermercado" data-sub=""><button class="cat-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Categoria: Supermercado"><span class="cat-icon-slot"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="color: #8DD56F"><path d="M4.66666 14H11.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8 14C9.5913 14 11.1174 13.3679 12.2426 12.2426C13.3679 11.1174 14 9.5913 14 8H2C2 9.5913 2.63214 11.1174 3.75736 12.2426C4.88258 13.3679 6.4087 14 8 14Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M7.58666 8C7.1829 8.00376 6.79265 7.85473 6.49418 7.5828C6.1957 7.31086 6.01108 6.93614 5.97734 6.53377C5.9436 6.13141 6.06323 5.73117 6.31225 5.41332C6.56126 5.09548 6.92124 4.88353 7.31999 4.82C7.25615 4.53749 7.27019 4.24294 7.36062 3.96778C7.45105 3.69262 7.61448 3.44717 7.83347 3.25761C8.05246 3.06804 8.3188 2.94148 8.60408 2.89142C8.88935 2.84135 9.18287 2.86966 9.45332 2.97333C9.57175 2.78691 9.72748 2.62702 9.91072 2.50373C10.094 2.38045 10.3008 2.29643 10.5181 2.25698C10.7354 2.21753 10.9585 2.22349 11.1734 2.27449C11.3883 2.3255 11.5903 2.42044 11.7667 2.55333C12.0744 2.31148 12.46 2.1908 12.8507 2.21413C13.2414 2.23746 13.61 2.40317 13.8867 2.67992C14.1635 2.95666 14.3292 3.32524 14.3525 3.71593C14.3759 4.10661 14.2552 4.49229 14.0133 4.8C14.1639 4.99995 14.2654 5.23243 14.3097 5.47876C14.3541 5.72508 14.34 5.97837 14.2687 6.21827C14.1974 6.45818 14.0708 6.67801 13.8991 6.86009C13.7274 7.04217 13.5153 7.18143 13.28 7.26667C13.3408 7.50662 13.3476 7.75709 13.3 8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66666 8L11.3333 5.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M7.26666 4.83333C6.90099 4.44351 6.42636 4.17289 5.90464 4.05675C5.38293 3.9406 4.83832 3.98432 4.34181 4.18221C3.84531 4.38009 3.41993 4.72296 3.12112 5.16612C2.82232 5.60929 2.66395 6.13219 2.66666 6.66667C2.66666 7.15333 2.79999 7.60667 3.02666 8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span><span class="cat-label"><span class="cat-name">Supermercado</span><span class="cat-subname"></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="cat-arrow"><path d="M4 6L8 10L12 6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colCat}}
+          {{#colOrigin}}<td><div class="info"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.93332 10.4279H5.63721L6.44789 5.5878H7.74393L6.93332 10.4279Z" fill="#00579F"/><path d="M11.6318 5.70612C11.3762 5.60819 10.9707 5.50006 10.4693 5.50006C9.18935 5.50006 8.28802 6.15911 8.28249 7.10135C8.27186 7.79653 8.92782 8.18265 9.41843 8.41445C9.91987 8.65131 10.0903 8.80591 10.0903 9.01703C10.0852 9.34129 9.68513 9.49076 9.31197 9.49076C8.7945 9.49076 8.51724 9.4137 8.09588 9.2333L7.92521 9.15596L7.74384 10.2425C8.04782 10.3762 8.60789 10.4949 9.18935 10.5001C10.5493 10.5001 11.4347 9.85121 11.4452 8.84711C11.4504 8.29612 11.104 7.87393 10.3573 7.52894C9.90393 7.30748 9.62631 7.15815 9.62631 6.93156C9.63162 6.72556 9.86112 6.51457 10.3728 6.51457C10.7942 6.50424 11.1038 6.60203 11.3383 6.6999L11.4555 6.75129L11.6318 5.70612Z" fill="#00579F"/><path d="M13.3545 8.71324C13.4612 8.43519 13.8719 7.35901 13.8719 7.35901C13.8666 7.36935 13.9785 7.07582 14.0425 6.89563L14.1331 7.31268C14.1331 7.31268 14.3785 8.47125 14.4318 8.71324C14.2292 8.71324 13.6105 8.71324 13.3545 8.71324ZM14.9544 5.5878H13.9518C13.6427 5.5878 13.4078 5.67526 13.2744 5.98939L11.3492 10.4279H12.7092C12.7092 10.4279 12.9331 9.83048 12.9812 9.70182C13.1304 9.70182 14.4533 9.70182 14.6453 9.70182C14.6825 9.87175 14.7999 10.4279 14.7999 10.4279H16L14.9544 5.5878Z" fill="#00579F"/><path d="M4.55466 5.5878L3.28534 8.88831L3.14664 8.21892C2.91197 7.44655 2.17599 6.60737 1.35468 6.19011L2.51733 10.4228H3.88793L5.92519 5.5878H4.55466Z" fill="#00579F"/><path d="M2.10665 5.5878H0.0213336L0 5.6856C1.62668 6.08725 2.704 7.05543 3.14662 8.21913L2.69329 5.99466C2.61866 5.68553 2.38931 5.598 2.10665 5.5878Z" fill="#FAA61A"/></svg><span class="txt">Nubank</span><span class="badge"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 14.6667C11.6819 14.6667 14.6667 11.6819 14.6667 8C14.6667 4.3181 11.6819 1.33333 8 1.33333C4.3181 1.33333 1.33333 4.3181 1.33333 8C1.33333 11.6819 4.3181 14.6667 8 14.6667Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8 10.6667V8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8 5.33333H8.00667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></div></td>{{/colOrigin}}
+          {{#colType}}<td><div class="info"><span class="txt tone-success">Crédito</span></div></td>{{/colType}}
+          {{#colValue}}<td data-sort="1098"><div class="info"><span class="txt">R$ 1.098,00</span></div></td>{{/colValue}}
+          {{#colDesc}}<td class="center"><div class="actions"><button class="act" type="button" aria-label="Ver comprovante"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 14.6667C3.64638 14.6667 3.30724 14.5262 3.05719 14.2761C2.80714 14.0261 2.66667 13.687 2.66667 13.3333V2.66667C2.66667 2.31304 2.80714 1.97391 3.05719 1.72386C3.30724 1.47381 3.64638 1.33333 4 1.33333H9.33333C9.54437 1.33299 9.75339 1.3744 9.94835 1.45518C10.1433 1.53596 10.3204 1.65451 10.4693 1.804L12.8613 4.196C13.0112 4.345 13.1301 4.52223 13.2111 4.71744C13.2921 4.91265 13.3337 5.12198 13.3333 5.33333V13.3333C13.3333 13.687 13.1929 14.0261 12.9428 14.2761C12.6928 14.5262 12.3536 14.6667 12 14.6667H4Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M9.33333 1.33333V4.66667C9.33333 4.84348 9.40357 5.01305 9.5286 5.13807C9.65362 5.2631 9.82319 5.33333 10 5.33333H13.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M6 10H10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colDesc}}
+          {{#colActions}}<td class="center"><div class="actions"><button class="act" type="button" aria-label="Ver transação"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.37467 8.232C1.31911 8.08232 1.31911 7.91768 1.37467 7.768C1.9158 6.4559 2.83434 5.33403 4.01385 4.5446C5.19335 3.75517 6.5807 3.33374 8 3.33374C9.4193 3.33374 10.8066 3.75517 11.9862 4.5446C13.1657 5.33403 14.0842 6.4559 14.6253 7.768C14.6809 7.91768 14.6809 8.08232 14.6253 8.232C14.0842 9.5441 13.1657 10.666 11.9862 11.4554C10.8066 12.2448 9.4193 12.6663 8 12.6663C6.5807 12.6663 5.19335 12.2448 4.01385 11.4554C2.83434 10.666 1.9158 9.5441 1.37467 8.232Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button><button class="act" type="button" aria-label="Mais ações"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 3.33333C8.66667 3.70152 8.36819 4 8 4C7.63181 4 7.33333 3.70152 7.33333 3.33333C7.33333 2.96514 7.63181 2.66667 8 2.66667C8.36819 2.66667 8.66667 2.96514 8.66667 3.33333Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 12.6667C8.66667 13.0349 8.36819 13.3333 8 13.3333C7.63181 13.3333 7.33333 13.0349 7.33333 12.6667C7.33333 12.2985 7.63181 12 8 12C8.36819 12 8.66667 12.2985 8.66667 12.6667Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colActions}}
+        </tr>
+        <tr>
+          {{#colCheck}}<td class="center"><input class="chk" type="checkbox" aria-label="Selecionar Farmácia São Paulo" /></td>{{/colCheck}}
+          {{#colName}}<td><div class="info"><span class="txt">Farmácia São Paulo</span></div></td>{{/colName}}
+          {{#colDate}}<td data-sort="20260810"><div class="info"><span class="txt">10/08/2026</span></div></td>{{/colDate}}
+          {{#colCat}}<td class="wide" data-sort="Bem-estar"><div class="cat" data-cat="Bem-estar" data-sub=""><button class="cat-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Categoria: Bem-estar"><span class="cat-icon-slot"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="color: #C44545"><path d="M9.65268 12.916L9.00534 13.542C8.88112 13.6847 8.72796 13.7993 8.55604 13.8782C8.38412 13.9571 8.19737 13.9986 8.0082 13.9998C7.81903 14.001 7.63178 13.9619 7.45887 13.8852C7.28596 13.8084 7.13136 13.6958 7.00534 13.5547L3.33334 10C2.33334 9 1.33334 7.86667 1.33334 6.33334C1.33336 5.59147 1.55841 4.86706 1.97877 4.25578C2.39913 3.6445 2.99502 3.17511 3.68775 2.9096C4.38048 2.64409 5.13745 2.59496 5.85869 2.7687C6.57992 2.94243 7.23149 3.33085 7.72734 3.88267C7.76227 3.92001 7.80449 3.94978 7.85139 3.97013C7.8983 3.99049 7.94888 4.00099 8.00001 4.00099C8.05114 4.00099 8.10172 3.99049 8.14863 3.97013C8.19553 3.94978 8.23775 3.92001 8.27268 3.88267C8.76697 3.32727 9.41869 2.93558 10.1411 2.75974C10.8635 2.58389 11.6223 2.63223 12.3166 2.89832C13.0108 3.16441 13.6076 3.63564 14.0274 4.24927C14.4472 4.8629 14.6702 5.58984 14.6667 6.33334C14.6665 6.66978 14.6173 7.0044 14.5207 7.32667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 10H14" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12 8V12" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span><span class="cat-label"><span class="cat-name">Bem-estar</span><span class="cat-subname"></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="cat-arrow"><path d="M4 6L8 10L12 6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colCat}}
+          {{#colOrigin}}<td><div class="info"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12.4781 12.239C12.1695 12.2401 11.8638 12.1801 11.5786 12.0624C11.2934 11.9446 11.0343 11.7716 10.8164 11.5531L8.41609 9.15133C8.33119 9.07015 8.21825 9.02484 8.10078 9.02484C7.98332 9.02484 7.87038 9.07015 7.78548 9.15133L5.37709 11.5597C5.15929 11.7785 4.9003 11.9519 4.61508 12.07C4.32987 12.188 4.02409 12.2484 3.7154 12.2476H3.24548L6.28702 15.2891C6.74318 15.7443 7.3613 16 8.00573 16C8.65017 16 9.26829 15.7443 9.72445 15.2891L12.7721 12.241L12.4781 12.239Z" fill="#32BCAD"/><path d="M3.71591 3.7511C4.0246 3.75028 4.33039 3.81065 4.61561 3.92872C4.90083 4.04679 5.15981 4.22022 5.3776 4.43899L7.78598 6.84789C7.8697 6.93134 7.98308 6.97821 8.10129 6.97821C8.2195 6.97821 8.33288 6.93134 8.41659 6.84789L10.8164 4.44812C11.034 4.22908 11.2929 4.05543 11.5782 3.93726C11.8634 3.81908 12.1693 3.75874 12.4781 3.75972H12.767L9.71939 0.712104C9.49371 0.486345 9.22577 0.307258 8.93087 0.185073C8.63596 0.0628884 8.31988 0 8.00067 0C7.68145 0 7.36537 0.0628884 7.07047 0.185073C6.77556 0.307258 6.50762 0.486345 6.28195 0.712104L3.24548 3.7511H3.71591Z" fill="#32BCAD"/><path d="M15.2879 6.28116L13.4463 4.43951C13.4047 4.45648 13.3603 4.46543 13.3155 4.46587H12.478C12.0423 4.46696 11.6245 4.64003 11.3157 4.94744L8.91589 7.34569C8.69977 7.56142 8.40688 7.68258 8.10152 7.68258C7.79615 7.68258 7.50327 7.56142 7.28715 7.34569L4.87825 4.93832C4.56947 4.63071 4.15173 4.45746 3.71588 4.45624H2.68784C2.64547 4.45528 2.60361 4.44687 2.56415 4.4314L0.710846 6.28116C0.255647 6.73732 0 7.35544 0 7.99987C0 8.64431 0.255647 9.26242 0.710846 9.71859L2.5601 11.5678C2.59946 11.5521 2.64139 11.5437 2.68379 11.543H3.71588C4.15172 11.5417 4.56944 11.3685 4.87825 11.0609L7.28664 8.65254C7.72208 8.2176 8.48095 8.2176 8.91589 8.65254L11.3157 11.0518C11.6245 11.3592 12.0423 11.5323 12.478 11.5334H13.3155C13.3603 11.5337 13.4047 11.5426 13.4463 11.5597L15.2879 9.71809C15.5137 9.49241 15.6927 9.22447 15.8149 8.92957C15.9371 8.63467 16 8.31858 16 7.99937C16 7.68016 15.9371 7.36407 15.8149 7.06917C15.6927 6.77427 15.5137 6.50632 15.2879 6.28065" fill="#32BCAD"/></svg><span class="txt">Nubank</span></div></td>{{/colOrigin}}
+          {{#colType}}<td><div class="info"><span class="txt">Pix</span></div></td>{{/colType}}
+          {{#colValue}}<td data-sort="1098"><div class="info"><span class="txt">R$ 1.098,00</span></div></td>{{/colValue}}
+          {{#colDesc}}<td class="center"><div class="actions"></div></td>{{/colDesc}}
+          {{#colActions}}<td class="center"><div class="actions"><button class="act" type="button" aria-label="Ver transação"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.37467 8.232C1.31911 8.08232 1.31911 7.91768 1.37467 7.768C1.9158 6.4559 2.83434 5.33403 4.01385 4.5446C5.19335 3.75517 6.5807 3.33374 8 3.33374C9.4193 3.33374 10.8066 3.75517 11.9862 4.5446C13.1657 5.33403 14.0842 6.4559 14.6253 7.768C14.6809 7.91768 14.6809 8.08232 14.6253 8.232C14.0842 9.5441 13.1657 10.666 11.9862 11.4554C10.8066 12.2448 9.4193 12.6663 8 12.6663C6.5807 12.6663 5.19335 12.2448 4.01385 11.4554C2.83434 10.666 1.9158 9.5441 1.37467 8.232Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button><button class="act" type="button" aria-label="Mais ações"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 3.33333C8.66667 3.70152 8.36819 4 8 4C7.63181 4 7.33333 3.70152 7.33333 3.33333C7.33333 2.96514 7.63181 2.66667 8 2.66667C8.36819 2.66667 8.66667 2.96514 8.66667 3.33333Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 12.6667C8.66667 13.0349 8.36819 13.3333 8 13.3333C7.63181 13.3333 7.33333 13.0349 7.33333 12.6667C7.33333 12.2985 7.63181 12 8 12C8.36819 12 8.66667 12.2985 8.66667 12.6667Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colActions}}
+        </tr>
+        <tr>
+          {{#colCheck}}<td class="center"><input class="chk" type="checkbox" aria-label="Selecionar Magazine Luiza - Roupas" /></td>{{/colCheck}}
+          {{#colName}}<td><div class="info"><span class="txt">Magazine Luiza - Roupas</span></div></td>{{/colName}}
+          {{#colDate}}<td data-sort="20260809"><div class="info"><span class="txt">09/08/2026</span></div></td>{{/colDate}}
+          {{#colCat}}<td class="wide" data-sort="Compras"><div class="cat" data-cat="Compras" data-sub=""><button class="cat-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Categoria: Compras"><span class="cat-icon-slot"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="color: #FFA71C"><path d="M1.36533 12.3773C1.322 12.5722 1.323 12.7744 1.36824 12.9688C1.41349 13.1633 1.50182 13.3451 1.62673 13.5008C1.75164 13.6566 1.90993 13.7823 2.08992 13.8687C2.26992 13.9551 2.46701 14 2.66666 14H13.3333C13.533 14 13.7301 13.9551 13.9101 13.8687C14.0901 13.7823 14.2483 13.6566 14.3733 13.5008C14.4982 13.3451 14.5865 13.1633 14.6317 12.9688C14.677 12.7744 14.678 12.5722 14.6347 12.3773L13.3013 6.37733C13.2355 6.08125 13.0707 5.81645 12.8341 5.62665C12.5975 5.43685 12.3033 5.33338 12 5.33333H3.99999C3.69668 5.33338 3.40245 5.43685 3.16587 5.62665C2.92928 5.81645 2.76448 6.08125 2.69866 6.37733L1.36533 12.3773Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M5.33334 7.33333V4C5.33334 3.29275 5.61429 2.61448 6.11439 2.11438C6.61449 1.61428 7.29277 1.33333 8.00001 1.33333C8.70725 1.33333 9.38553 1.61428 9.88563 2.11438C10.3857 2.61448 10.6667 3.29275 10.6667 4V7.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span><span class="cat-label"><span class="cat-name">Compras</span><span class="cat-subname"></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="cat-arrow"><path d="M4 6L8 10L12 6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colCat}}
+          {{#colOrigin}}<td><div class="info"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.66669 12V7.33334" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M7.41267 1.47001C7.59547 1.38031 7.79638 1.33368 8 1.33368C8.20362 1.33368 8.40454 1.38031 8.58734 1.47001L13.814 4.03401C13.8817 4.06717 13.9361 4.1223 13.9685 4.1904C14.0008 4.25849 14.0091 4.33553 13.992 4.40895C13.9749 4.48236 13.9334 4.54781 13.8743 4.59462C13.8152 4.64143 13.742 4.66683 13.6667 4.66668H2.33334C2.25802 4.66668 2.18492 4.64117 2.12595 4.59431C2.06698 4.54745 2.02562 4.48199 2.00861 4.40862C1.9916 4.33525 1.99994 4.25827 2.03228 4.19025C2.06461 4.12222 2.11903 4.06715 2.18667 4.03401L7.41267 1.47001Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M9.33331 12V7.33334" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12 12V7.33334" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M2 14.6667H14" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M4 12V7.33334" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg><span class="txt">Nubank</span></div></td>{{/colOrigin}}
+          {{#colType}}<td><div class="info"><span class="txt tone-success">Crédito</span></div></td>{{/colType}}
+          {{#colValue}}<td data-sort="1098"><div class="info"><span class="txt">R$ 1.098,00</span><span class="badge" tabindex="0" data-tip="Parcela 2 de 10 de R$ 109,80">2/10</span></div></td>{{/colValue}}
+          {{#colDesc}}<td class="center"><div class="actions"><button class="act" type="button" aria-label="Ver comprovante"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 14.6667C3.64638 14.6667 3.30724 14.5262 3.05719 14.2761C2.80714 14.0261 2.66667 13.687 2.66667 13.3333V2.66667C2.66667 2.31304 2.80714 1.97391 3.05719 1.72386C3.30724 1.47381 3.64638 1.33333 4 1.33333H9.33333C9.54437 1.33299 9.75339 1.3744 9.94835 1.45518C10.1433 1.53596 10.3204 1.65451 10.4693 1.804L12.8613 4.196C13.0112 4.345 13.1301 4.52223 13.2111 4.71744C13.2921 4.91265 13.3337 5.12198 13.3333 5.33333V13.3333C13.3333 13.687 13.1929 14.0261 12.9428 14.2761C12.6928 14.5262 12.3536 14.6667 12 14.6667H4Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M9.33333 1.33333V4.66667C9.33333 4.84348 9.40357 5.01305 9.5286 5.13807C9.65362 5.2631 9.82319 5.33333 10 5.33333H13.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M6 10H10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colDesc}}
+          {{#colActions}}<td class="center"><div class="actions"><button class="act" type="button" aria-label="Ver transação"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.37467 8.232C1.31911 8.08232 1.31911 7.91768 1.37467 7.768C1.9158 6.4559 2.83434 5.33403 4.01385 4.5446C5.19335 3.75517 6.5807 3.33374 8 3.33374C9.4193 3.33374 10.8066 3.75517 11.9862 4.5446C13.1657 5.33403 14.0842 6.4559 14.6253 7.768C14.6809 7.91768 14.6809 8.08232 14.6253 8.232C14.0842 9.5441 13.1657 10.666 11.9862 11.4554C10.8066 12.2448 9.4193 12.6663 8 12.6663C6.5807 12.6663 5.19335 12.2448 4.01385 11.4554C2.83434 10.666 1.9158 9.5441 1.37467 8.232Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button><button class="act" type="button" aria-label="Mais ações"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 3.33333C8.66667 3.70152 8.36819 4 8 4C7.63181 4 7.33333 3.70152 7.33333 3.33333C7.33333 2.96514 7.63181 2.66667 8 2.66667C8.36819 2.66667 8.66667 2.96514 8.66667 3.33333Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 12.6667C8.66667 13.0349 8.36819 13.3333 8 13.3333C7.63181 13.3333 7.33333 13.0349 7.33333 12.6667C7.33333 12.2985 7.63181 12 8 12C8.36819 12 8.66667 12.2985 8.66667 12.6667Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colActions}}
+        </tr>
+        <tr>
+          {{#colCheck}}<td class="center"><input class="chk" type="checkbox" aria-label="Selecionar Uber Eats - Restaurante" /></td>{{/colCheck}}
+          {{#colName}}<td><div class="info"><span class="txt">Uber Eats - Restaurante</span></div></td>{{/colName}}
+          {{#colDate}}<td data-sort="20260808"><div class="info"><span class="txt">08/08/2026</span></div></td>{{/colDate}}
+          {{#colCat}}<td class="wide" data-sort="Delivery"><div class="cat" data-cat="Delivery" data-sub=""><button class="cat-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Categoria: Delivery"><span class="cat-icon-slot"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="color: #8DD56F"><path d="M9.33334 12V4C9.33334 3.64638 9.19287 3.30724 8.94282 3.05719C8.69277 2.80714 8.35363 2.66667 8.00001 2.66667H2.66668C2.31305 2.66667 1.97392 2.80714 1.72387 3.05719C1.47382 3.30724 1.33334 3.64638 1.33334 4V11.3333C1.33334 11.5101 1.40358 11.6797 1.52861 11.8047C1.65363 11.9298 1.8232 12 2.00001 12H3.33334" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 12H6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12.6667 12H14C14.1768 12 14.3464 11.9298 14.4714 11.8047C14.5964 11.6797 14.6667 11.5101 14.6667 11.3333V8.9C14.6664 8.74871 14.6147 8.60201 14.52 8.484L12.2 5.584C12.1377 5.50592 12.0586 5.44285 11.9685 5.39946C11.8785 5.35608 11.7799 5.33347 11.68 5.33333H9.33334" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12.6667 12C12.6667 12.7364 12.0697 13.3333 11.3333 13.3333C10.597 13.3333 10 12.7364 10 12C10 11.2636 10.597 10.6667 11.3333 10.6667C12.0697 10.6667 12.6667 11.2636 12.6667 12Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M6.00001 12C6.00001 12.7364 5.40306 13.3333 4.66668 13.3333C3.9303 13.3333 3.33334 12.7364 3.33334 12C3.33334 11.2636 3.9303 10.6667 4.66668 10.6667C5.40306 10.6667 6.00001 11.2636 6.00001 12Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span><span class="cat-label"><span class="cat-name">Delivery</span><span class="cat-subname"></span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="cat-arrow"><path d="M4 6L8 10L12 6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colCat}}
+          {{#colOrigin}}<td><div class="info"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.93332 10.4279H5.63721L6.44789 5.5878H7.74393L6.93332 10.4279Z" fill="#00579F"/><path d="M11.6318 5.70612C11.3762 5.60819 10.9707 5.50006 10.4693 5.50006C9.18935 5.50006 8.28802 6.15911 8.28249 7.10135C8.27186 7.79653 8.92782 8.18265 9.41843 8.41445C9.91987 8.65131 10.0903 8.80591 10.0903 9.01703C10.0852 9.34129 9.68513 9.49076 9.31197 9.49076C8.7945 9.49076 8.51724 9.4137 8.09588 9.2333L7.92521 9.15596L7.74384 10.2425C8.04782 10.3762 8.60789 10.4949 9.18935 10.5001C10.5493 10.5001 11.4347 9.85121 11.4452 8.84711C11.4504 8.29612 11.104 7.87393 10.3573 7.52894C9.90393 7.30748 9.62631 7.15815 9.62631 6.93156C9.63162 6.72556 9.86112 6.51457 10.3728 6.51457C10.7942 6.50424 11.1038 6.60203 11.3383 6.6999L11.4555 6.75129L11.6318 5.70612Z" fill="#00579F"/><path d="M13.3545 8.71324C13.4612 8.43519 13.8719 7.35901 13.8719 7.35901C13.8666 7.36935 13.9785 7.07582 14.0425 6.89563L14.1331 7.31268C14.1331 7.31268 14.3785 8.47125 14.4318 8.71324C14.2292 8.71324 13.6105 8.71324 13.3545 8.71324ZM14.9544 5.5878H13.9518C13.6427 5.5878 13.4078 5.67526 13.2744 5.98939L11.3492 10.4279H12.7092C12.7092 10.4279 12.9331 9.83048 12.9812 9.70182C13.1304 9.70182 14.4533 9.70182 14.6453 9.70182C14.6825 9.87175 14.7999 10.4279 14.7999 10.4279H16L14.9544 5.5878Z" fill="#00579F"/><path d="M4.55466 5.5878L3.28534 8.88831L3.14664 8.21892C2.91197 7.44655 2.17599 6.60737 1.35468 6.19011L2.51733 10.4228H3.88793L5.92519 5.5878H4.55466Z" fill="#00579F"/><path d="M2.10665 5.5878H0.0213336L0 5.6856C1.62668 6.08725 2.704 7.05543 3.14662 8.21913L2.69329 5.99466C2.61866 5.68553 2.38931 5.598 2.10665 5.5878Z" fill="#FAA61A"/></svg><span class="txt">Nubank</span></div></td>{{/colOrigin}}
+          {{#colType}}<td><div class="info"><span class="txt tone-info">Débito</span></div></td>{{/colType}}
+          {{#colValue}}<td data-sort="1098"><div class="info"><span class="txt">R$ 1.098,00</span></div></td>{{/colValue}}
+          {{#colDesc}}<td class="center"><div class="actions"></div></td>{{/colDesc}}
+          {{#colActions}}<td class="center"><div class="actions"><button class="act" type="button" aria-label="Ver transação"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.37467 8.232C1.31911 8.08232 1.31911 7.91768 1.37467 7.768C1.9158 6.4559 2.83434 5.33403 4.01385 4.5446C5.19335 3.75517 6.5807 3.33374 8 3.33374C9.4193 3.33374 10.8066 3.75517 11.9862 4.5446C13.1657 5.33403 14.0842 6.4559 14.6253 7.768C14.6809 7.91768 14.6809 8.08232 14.6253 8.232C14.0842 9.5441 13.1657 10.666 11.9862 11.4554C10.8066 12.2448 9.4193 12.6663 8 12.6663C6.5807 12.6663 5.19335 12.2448 4.01385 11.4554C2.83434 10.666 1.9158 9.5441 1.37467 8.232Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button><button class="act" type="button" aria-label="Mais ações"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 3.33333C8.66667 3.70152 8.36819 4 8 4C7.63181 4 7.33333 3.70152 7.33333 3.33333C7.33333 2.96514 7.63181 2.66667 8 2.66667C8.36819 2.66667 8.66667 2.96514 8.66667 3.33333Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8.66667 12.6667C8.66667 13.0349 8.36819 13.3333 8 13.3333C7.63181 13.3333 7.33333 13.0349 7.33333 12.6667C7.33333 12.2985 7.63181 12 8 12C8.36819 12 8.66667 12.2985 8.66667 12.6667Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button></div></td>{{/colActions}}
+        </tr>
+    </tbody>
+  </table>
+</div>
+<script>
+  document.querySelectorAll(".data-table:not([data-ready])").forEach(function (root) {
+    root.dataset.ready = "";
+    // Selecionar todas: o checkbox do cabeçalho marca as linhas, e cada linha
+    // atualiza o do cabeçalho (traço quando só algumas estão marcadas)
+    var all = root.querySelector("thead .chk");
+    var rowsChk = function () { return [].slice.call(root.querySelectorAll("tbody .chk")); };
+    function sync() {
+      if (!all) return;
+      var list = rowsChk(), n = list.filter(function (c) { return c.checked; }).length;
+      all.checked = n > 0 && n === list.length;
+      all.indeterminate = n > 0 && n < list.length;
+    }
+    if (all) all.addEventListener("change", function () {
+      rowsChk().forEach(function (c) { c.checked = all.checked; });
+      sync();
+    });
+    rowsChk().forEach(function (c) { c.addEventListener("change", sync); });
+    sync();
+
+    // Ordenar: clicar no cabeçalho ordena as linhas por aquela coluna;
+    // de novo, inverte. Números (data, valor) usam data-sort.
+    var tbody = root.querySelector("tbody");
+    root.querySelectorAll("thead th .sort").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var th = b.closest("th");
+        var col = [].indexOf.call(th.parentElement.children, th);
+        var dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+        root.querySelectorAll("thead th[aria-sort]").forEach(function (x) { x.setAttribute("aria-sort", "none"); });
+        th.setAttribute("aria-sort", dir);
+        var key = function (tr) { var td = tr.children[col]; return td ? (td.dataset.sort != null ? td.dataset.sort : td.textContent.trim()) : ""; };
+        var rows = [].slice.call(tbody.rows);
+        var numeric = rows.every(function (tr) { return key(tr) !== "" && !isNaN(Number(key(tr))); });
+        rows.sort(function (a, z) {
+          var x = key(a), y = key(z);
+          var d = numeric ? Number(x) - Number(y) : x.localeCompare(y, "pt-BR", { numeric: true });
+          return dir === "ascending" ? d : -d;
+        });
+        rows.forEach(function (tr) { tbody.appendChild(tr); });
+      });
+    });
+
+    // Select de categoria: busca, categorias com ícone e subcategorias no "›"
+    var CATS = [{"name":"Alimentação","subs":["Bares e restaurantes"]},{"name":"Aposentadoria","subs":[]},{"name":"Bem-estar","subs":["Academia","Personal trainer","Esporte"]},{"name":"Compras","subs":[]},{"name":"Contas residenciais","subs":["Internet","Celular","TV","Água","Energia","Gás"]},{"name":"Delivery","subs":[]},{"name":"Dívidas","subs":["Empréstimo e financiamento","Juros"]},{"name":"Doação","subs":[]},{"name":"Educação","subs":[]},{"name":"Família e filhos","subs":["Mesada","Presentes"]},{"name":"Habitação","subs":["Aluguel"]},{"name":"Impostos","subs":["IPTU","IPVA"]},{"name":"Investimentos","subs":["Previdência","Corretora"]},{"name":"Lazer","subs":[]},{"name":"Outros","subs":[]},{"name":"Pet","subs":["Alimentação pet","Veterinário","Pet shop"]},{"name":"Recebimento Aluguel","subs":[]},{"name":"Retorno investimentos","subs":["Dividendos","Resgate aplicação"]},{"name":"Salário/pro-labore","subs":["Renda não recorrente"]},{"name":"Saúde","subs":["Dentista","Farmácia/remédios","Médico","Hospital","Plano de saúde","Suplementos"]},{"name":"Seguros","subs":["Seguro de vida","Seguro residencial","Seguro automotivo","Seguro pet"]},{"name":"Serviços de terceiros","subs":[]},{"name":"Streaming","subs":[]},{"name":"Supermercado","subs":[]},{"name":"Taxas","subs":["Taxas bancárias","Anuidade cartão"]},{"name":"Transferência","subs":["Pagamento cartão"]},{"name":"Transferência mesma titularidade","subs":[]},{"name":"Transporte","subs":["Transporte por aplicativo e taxi","Transporte público","Aluguel de carro","Gasolina","Estacionamento","Pedágio","Manutenção","Multa"]},{"name":"Viagens","subs":["Passagem","Acomodação","Seguro viagem"]}];
+    var PALETTE = ["#C44545","#EED646","#8DD56F","#2b6460","#00A5E4","#FFA71C","#5FDDD3"];
+    var CAT_COLOR = {"Supermercado":"#8DD56F","Bem-estar":"#C44545","Compras":"#FFA71C","Delivery":"#8DD56F"};
+    var CAT_KEY = {"Supermercado":"sup","Bem-estar":"bem","Compras":"com","Delivery":"del"};
+    var CAT_ICON = {"sup":"<path d=\"M4.66666 14H11.3333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M8 14C9.5913 14 11.1174 13.3679 12.2426 12.2426C13.3679 11.1174 14 9.5913 14 8H2C2 9.5913 2.63214 11.1174 3.75736 12.2426C4.88258 13.3679 6.4087 14 8 14Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M7.58666 8C7.1829 8.00376 6.79265 7.85473 6.49418 7.5828C6.1957 7.31086 6.01108 6.93614 5.97734 6.53377C5.9436 6.13141 6.06323 5.73117 6.31225 5.41332C6.56126 5.09548 6.92124 4.88353 7.31999 4.82C7.25615 4.53749 7.27019 4.24294 7.36062 3.96778C7.45105 3.69262 7.61448 3.44717 7.83347 3.25761C8.05246 3.06804 8.3188 2.94148 8.60408 2.89142C8.88935 2.84135 9.18287 2.86966 9.45332 2.97333C9.57175 2.78691 9.72748 2.62702 9.91072 2.50373C10.094 2.38045 10.3008 2.29643 10.5181 2.25698C10.7354 2.21753 10.9585 2.22349 11.1734 2.27449C11.3883 2.3255 11.5903 2.42044 11.7667 2.55333C12.0744 2.31148 12.46 2.1908 12.8507 2.21413C13.2414 2.23746 13.61 2.40317 13.8867 2.67992C14.1635 2.95666 14.3292 3.32524 14.3525 3.71593C14.3759 4.10661 14.2552 4.49229 14.0133 4.8C14.1639 4.99995 14.2654 5.23243 14.3097 5.47876C14.3541 5.72508 14.34 5.97837 14.2687 6.21827C14.1974 6.45818 14.0708 6.67801 13.8991 6.86009C13.7274 7.04217 13.5153 7.18143 13.28 7.26667C13.3408 7.50662 13.3476 7.75709 13.3 8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M8.66666 8L11.3333 5.33333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M7.26666 4.83333C6.90099 4.44351 6.42636 4.17289 5.90464 4.05675C5.38293 3.9406 4.83832 3.98432 4.34181 4.18221C3.84531 4.38009 3.41993 4.72296 3.12112 5.16612C2.82232 5.60929 2.66395 6.13219 2.66666 6.66667C2.66666 7.15333 2.79999 7.60667 3.02666 8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/>","bem":"<path d=\"M9.65268 12.916L9.00534 13.542C8.88112 13.6847 8.72796 13.7993 8.55604 13.8782C8.38412 13.9571 8.19737 13.9986 8.0082 13.9998C7.81903 14.001 7.63178 13.9619 7.45887 13.8852C7.28596 13.8084 7.13136 13.6958 7.00534 13.5547L3.33334 10C2.33334 9 1.33334 7.86667 1.33334 6.33334C1.33336 5.59147 1.55841 4.86706 1.97877 4.25578C2.39913 3.6445 2.99502 3.17511 3.68775 2.9096C4.38048 2.64409 5.13745 2.59496 5.85869 2.7687C6.57992 2.94243 7.23149 3.33085 7.72734 3.88267C7.76227 3.92001 7.80449 3.94978 7.85139 3.97013C7.8983 3.99049 7.94888 4.00099 8.00001 4.00099C8.05114 4.00099 8.10172 3.99049 8.14863 3.97013C8.19553 3.94978 8.23775 3.92001 8.27268 3.88267C8.76697 3.32727 9.41869 2.93558 10.1411 2.75974C10.8635 2.58389 11.6223 2.63223 12.3166 2.89832C13.0108 3.16441 13.6076 3.63564 14.0274 4.24927C14.4472 4.8629 14.6702 5.58984 14.6667 6.33334C14.6665 6.66978 14.6173 7.0044 14.5207 7.32667\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M10 10H14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M12 8V12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/>","com":"<path d=\"M1.36533 12.3773C1.322 12.5722 1.323 12.7744 1.36824 12.9688C1.41349 13.1633 1.50182 13.3451 1.62673 13.5008C1.75164 13.6566 1.90993 13.7823 2.08992 13.8687C2.26992 13.9551 2.46701 14 2.66666 14H13.3333C13.533 14 13.7301 13.9551 13.9101 13.8687C14.0901 13.7823 14.2483 13.6566 14.3733 13.5008C14.4982 13.3451 14.5865 13.1633 14.6317 12.9688C14.677 12.7744 14.678 12.5722 14.6347 12.3773L13.3013 6.37733C13.2355 6.08125 13.0707 5.81645 12.8341 5.62665C12.5975 5.43685 12.3033 5.33338 12 5.33333H3.99999C3.69668 5.33338 3.40245 5.43685 3.16587 5.62665C2.92928 5.81645 2.76448 6.08125 2.69866 6.37733L1.36533 12.3773Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M5.33334 7.33333V4C5.33334 3.29275 5.61429 2.61448 6.11439 2.11438C6.61449 1.61428 7.29277 1.33333 8.00001 1.33333C8.70725 1.33333 9.38553 1.61428 9.88563 2.11438C10.3857 2.61448 10.6667 3.29275 10.6667 4V7.33333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/>","del":"<path d=\"M9.33334 12V4C9.33334 3.64638 9.19287 3.30724 8.94282 3.05719C8.69277 2.80714 8.35363 2.66667 8.00001 2.66667H2.66668C2.31305 2.66667 1.97392 2.80714 1.72387 3.05719C1.47382 3.30724 1.33334 3.64638 1.33334 4V11.3333C1.33334 11.5101 1.40358 11.6797 1.52861 11.8047C1.65363 11.9298 1.8232 12 2.00001 12H3.33334\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M10 12H6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M12.6667 12H14C14.1768 12 14.3464 11.9298 14.4714 11.8047C14.5964 11.6797 14.6667 11.5101 14.6667 11.3333V8.9C14.6664 8.74871 14.6147 8.60201 14.52 8.484L12.2 5.584C12.1377 5.50592 12.0586 5.44285 11.9685 5.39946C11.8785 5.35608 11.7799 5.33347 11.68 5.33333H9.33334\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M12.6667 12C12.6667 12.7364 12.0697 13.3333 11.3333 13.3333C10.597 13.3333 10 12.7364 10 12C10 11.2636 10.597 10.6667 11.3333 10.6667C12.0697 10.6667 12.6667 11.2636 12.6667 12Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M6.00001 12C6.00001 12.7364 5.40306 13.3333 4.66668 13.3333C3.9303 13.3333 3.33334 12.7364 3.33334 12C3.33334 11.2636 3.9303 10.6667 4.66668 10.6667C5.40306 10.6667 6.00001 11.2636 6.00001 12Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/>"};
+    var SEARCH = "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M14 14L11.1333 11.1333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>";
+    var RIGHT = "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M6 12L10 8L6 4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>";
+    var plain = function (s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+    var colorOf = function (name) {
+      return CAT_COLOR[name] || PALETTE[Math.max(0, CATS.findIndex(function (c) { return c.name === name; })) % PALETTE.length];
+    };
+    var iconOf = function (name) {
+      return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="color: ' + colorOf(name) + '">' + CAT_ICON[CAT_KEY[name] || "sup"] + "</svg>";
+    };
+    var escHtml = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+    root.querySelectorAll(".cat").forEach(function (cat) {
+      var trigger = cat.querySelector(".cat-trigger");
+      var value = { c: cat.dataset.cat, s: cat.dataset.sub || "" };
+      var menu = null, sub = null;
+      function paint() {
+        trigger.querySelector(".cat-icon-slot").innerHTML = iconOf(value.c);
+        trigger.querySelector(".cat-name").textContent = value.c;
+        trigger.querySelector(".cat-subname").textContent = value.s ? " • " + value.s : "";
+        trigger.setAttribute("aria-label", "Categoria: " + value.c + (value.s ? " • " + value.s : ""));
+      }
+      function pick(c, s) {
+        value = { c: c, s: s || "" };
+        cat.dataset.cat = value.c;
+        cat.dataset.sub = value.s;
+        paint();
+        close();
+        trigger.focus();
+      }
+      function closeSub() {
+        if (sub) sub.remove();
+        sub = null;
+        if (menu) menu.querySelectorAll(".cat-item.active").forEach(function (b) { b.classList.remove("active"); });
+      }
+      function close() {
+        closeSub();
+        if (menu) menu.remove();
+        menu = null;
+        cat.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+      }
+      function openSub(item, focus) {
+        closeSub();
+        var c = CATS[item.dataset.i];
+        if (!c.subs.length) return;
+        item.classList.add("active");
+        sub = document.createElement("div");
+        sub.className = "cat-sub";
+        sub.setAttribute("role", "listbox");
+        sub.setAttribute("aria-label", "Subcategorias de " + c.name);
+        sub.innerHTML = c.subs.map(function (s) {
+          return '<button type="button" role="option" aria-selected="' + (value.c === c.name && value.s === s) + '">' + escHtml(s) + "</button>";
+        }).join("");
+        root.appendChild(sub);
+        var m = menu.getBoundingClientRect(), r = item.getBoundingClientRect();
+        var w = sub.offsetWidth;
+        var left = m.right + 8 + w > innerWidth - 8 ? m.left - 8 - w : m.right + 8;
+        sub.style.left = Math.max(8, left) + "px";
+        sub.style.top = Math.min(r.top - 5, innerHeight - 8 - sub.offsetHeight) + "px";
+        sub.querySelectorAll("button").forEach(function (b, i) {
+          b.onclick = function () { pick(c.name, c.subs[i]); };
+          b.onkeydown = function (e) {
+            if (e.key === "ArrowLeft" || e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeSub(); item.focus(); }
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              var all = [].slice.call(sub.querySelectorAll("button"));
+              var n = all.indexOf(b) + (e.key === "ArrowDown" ? 1 : -1);
+              if (all[n]) all[n].focus();
+            }
+          };
+        });
+        if (focus) sub.querySelector("button").focus();
+      }
+      function list(q) {
+        var box = menu.querySelector(".cat-list");
+        var k = plain(q.trim());
+        var items = CATS.map(function (c, i) { return { c: c, i: i }; }).filter(function (x) {
+          return !k || plain(x.c.name).indexOf(k) >= 0 || x.c.subs.some(function (s) { return plain(s).indexOf(k) >= 0; });
+        });
+        box.innerHTML = items.length ? items.map(function (x) {
+          return '<button class="cat-item" type="button" role="option" data-i="' + x.i + '" aria-selected="' + (x.c.name === value.c) + '"' + (x.c.subs.length ? ' aria-haspopup="listbox"' : "") + ">" + iconOf(x.c.name) + "<span>" + escHtml(x.c.name) + "</span>" + (x.c.subs.length ? RIGHT : "") + "</button>";
+        }).join("") : '<p class="cat-empty">Nenhuma categoria encontrada</p>';
+        box.querySelectorAll(".cat-item").forEach(function (item) {
+          var c = CATS[item.dataset.i];
+          item.onclick = function () { pick(c.name, ""); };
+          item.onmouseenter = function () { if (c.subs.length) openSub(item); else closeSub(); };
+          item.onkeydown = function (e) {
+            var all = [].slice.call(box.querySelectorAll(".cat-item"));
+            var n = all.indexOf(item);
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              var next = all[n + (e.key === "ArrowDown" ? 1 : -1)];
+              if (next) next.focus();
+              else if (e.key === "ArrowUp") menu.querySelector("input").focus();
+            }
+            if (e.key === "ArrowRight" && c.subs.length) { e.preventDefault(); openSub(item, true); }
+          };
+        });
+      }
+      function place() {
+        var r = trigger.getBoundingClientRect();
+        var w = Math.max(r.width, 232);
+        menu.style.width = w + "px";
+        menu.style.left = Math.max(8, Math.min(r.left, innerWidth - 8 - w)) + "px";
+        var h = menu.offsetHeight;
+        var below = innerHeight - r.bottom;
+        var top = below < h + 16 && r.top > below ? r.top - 8 - h : r.bottom + 8;
+        menu.style.top = top + "px";
+      }
+      function open() {
+        menu = document.createElement("div");
+        menu.className = "cat-menu";
+        menu.innerHTML = '<label class="cat-search">' + SEARCH + '<input type="search" placeholder="Buscar" aria-label="Buscar categoria" /></label><div class="cat-list" role="listbox" aria-label="Categorias"></div>';
+        root.appendChild(menu);
+        list("");
+        place();
+        cat.classList.add("open");
+        trigger.setAttribute("aria-expanded", "true");
+        var input = menu.querySelector("input");
+        input.oninput = function () { closeSub(); list(input.value); };
+        input.onkeydown = function (e) {
+          if (e.key === "ArrowDown") { e.preventDefault(); var f = menu.querySelector(".cat-item"); if (f) f.focus(); }
+        };
+        input.focus();
+        var sel = menu.querySelector('.cat-item[aria-selected="true"]');
+        if (sel) sel.scrollIntoView({ block: "nearest" });
+      }
+      trigger.addEventListener("click", function () { if (menu) close(); else open(); });
+      document.addEventListener("pointerdown", function (e) {
+        if (!menu) return;
+        var p = e.composedPath();
+        if (p.indexOf(cat) < 0 && p.indexOf(menu) < 0 && (!sub || p.indexOf(sub) < 0)) close();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (menu && e.key === "Escape") { close(); trigger.focus(); }
+      });
+      // O menu fica preso à tela: rolar ou redimensionar fecha
+      addEventListener("scroll", function (e) {
+        if (menu && (!e.target.closest || !e.target.closest(".cat-menu, .cat-sub"))) close();
+      }, true);
+      addEventListener("resize", function () { if (menu) close(); });
+      paint();
+    });
+
+    // Tooltip da badge: acima dela, dentro da tela, com a seta no centro da badge
+    var tip = null;
+    var ARROW = '<svg class="tip-arrow" width="8" height="4" viewBox="0 0 8 4" aria-hidden="true"><path d="M4 4L0 0L8 0L4 4Z" /></svg>';
+    function hideTip() { if (tip) tip.remove(); tip = null; }
+    root.querySelectorAll(".badge[data-tip]").forEach(function (badge, i) {
+      var id = "tip-" + Date.now().toString(36) + "-" + i;
+      badge.setAttribute("aria-describedby", id);
+      function show() {
+        hideTip();
+        tip = document.createElement("span");
+        tip.className = "tip";
+        tip.id = id;
+        tip.setAttribute("role", "tooltip");
+        tip.textContent = badge.dataset.tip;
+        tip.insertAdjacentHTML("beforeend", ARROW);
+        root.appendChild(tip);
+        var r = badge.getBoundingClientRect(), w = tip.offsetWidth;
+        var center = r.left + r.width / 2;
+        var left = Math.max(8, Math.min(center - w / 2, innerWidth - 8 - w));
+        tip.style.left = left + "px";
+        tip.style.top = r.top - 8 - tip.offsetHeight + "px";
+        tip.style.setProperty("--arrow-x", Math.max(14, Math.min(center - left, w - 14)) + "px");
+      }
+      badge.addEventListener("mouseenter", show);
+      badge.addEventListener("focus", show);
+      badge.addEventListener("mouseleave", hideTip);
+      badge.addEventListener("blur", hideTip);
+    });
+    addEventListener("scroll", hideTip, true);
+  });
+</script>

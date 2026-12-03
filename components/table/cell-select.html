@@ -1,0 +1,555 @@
+<style>
+  /* Célula da tabela: 56px de altura, padding de 8px e divisória OutlineVariant */
+  .table-cell {
+    display: flex;
+    width: 100%;
+    max-width: 320px;
+    height: 56px;
+    padding: 8px;
+    align-items: center;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .table-cell.center {
+    justify-content: center;
+  }
+  [data-theme="light"] .table-cell {
+    border-bottom-color: rgba(0, 0, 0, 0.04);
+  }
+  .table-cell {
+    color: #fff;
+    font-family: "Public Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+  }
+  .table-cell * {
+    box-sizing: border-box;
+  }
+  /* Checkbox: mesmo estilo do componente Checkbox (components/checkboxes) */
+  .table-cell .chk {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    appearance: none;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: #262626;
+    cursor: pointer;
+  }
+  .table-cell .chk:checked {
+    background: #5fddd3 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M10 3L4.5 8.5L2 6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.2%27 stroke=%27%230A181C%27/%3E%3C/svg%3E") no-repeat center;
+  }
+  /* Algumas linhas marcadas: o checkbox do cabeçalho fica com o traço (Checkbox minus) */
+  .table-cell .chk:indeterminate {
+    background: #5fddd3 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M2.5 6H9.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.2%27 stroke=%27%230A181C%27/%3E%3C/svg%3E") no-repeat center;
+  }
+  .table-cell .chk:focus-visible,
+  .table-cell button:focus-visible,
+  .table-cell .badge:focus-visible {
+    outline: 2px solid #5fddd3;
+    outline-offset: 2px;
+  }
+
+  /* Cabeçalho: texto OnSurfaceVariant e ícone de ordenar */
+  .table-cell .head,
+  .table-cell .sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #717171;
+    white-space: nowrap;
+  }
+  .table-cell .sort {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+  .table-cell .sort-icon {
+    flex: none;
+  }
+  /* Coluna ordenada: o triângulo da direção fica em destaque */
+  .table-cell [aria-sort="ascending"] .sort .up,
+  .table-cell [aria-sort="descending"] .sort .down {
+    fill: #fff;
+  }
+
+  /* Informação: ícone, texto e badge */
+  .table-cell .info {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+  }
+  .table-cell .info > svg {
+    flex: none;
+  }
+  .table-cell .txt {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .table-cell .tone-info {
+    color: #00a5e4;
+  }
+  .table-cell .tone-success {
+    color: #8dd56f;
+  }
+  /* Badge Outline Neutral (components/badge/outline.html) */
+  .table-cell .badge {
+    display: inline-flex;
+    flex: none;
+    padding: 3px 7px;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border-radius: 8px;
+    border: 1px solid #262626;
+    color: #717171;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .table-cell .badge[data-tip] {
+    cursor: default;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
+  }
+  .table-cell .badge[data-tip]:hover,
+  .table-cell .badge[data-tip]:focus-visible {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* Tooltip da badge: mesmo estilo do componente Tooltip (components/tooltip) */
+  .table-cell .tip {
+    position: fixed;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: #262626;
+    color: #fff;
+    line-height: normal;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .table-cell .tip-arrow {
+    position: absolute;
+    top: 100%;
+    left: var(--arrow-x, 50%);
+    display: block;
+    transform: translateX(-50%);
+    fill: #262626;
+  }
+
+  /* Select de categoria: mesmo estilo do componente Select (components/select) */
+  .table-cell .cat {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+  }
+  .table-cell .cat-trigger {
+    display: flex;
+    width: 100%;
+    padding: 8px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.02);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
+  }
+  .table-cell .cat-trigger:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  .table-cell .cat.open .cat-trigger {
+    background: #000;
+  }
+  .table-cell .cat-icon-slot {
+    display: flex;
+    flex: none;
+  }
+  .table-cell .cat-icon-slot:empty {
+    display: none;
+  }
+  .table-cell .cat-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .table-cell .cat-subname {
+    color: #717171;
+  }
+  .table-cell .cat-arrow {
+    flex: none;
+    transition: transform 0.15s;
+  }
+  .table-cell .cat.open .cat-arrow {
+    transform: rotate(180deg);
+  }
+  .table-cell .cat-menu,
+  .table-cell .cat-sub {
+    position: fixed;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #000;
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.15);
+    color: #fff;
+  }
+  .table-cell .cat-search {
+    display: flex;
+    padding: 8px;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    cursor: text;
+  }
+  .table-cell .cat-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    outline: none;
+    color: inherit;
+    font: inherit;
+  }
+  .table-cell .cat-search input::placeholder {
+    color: #717171;
+  }
+  .table-cell .cat-list,
+  .table-cell .cat-sub {
+    max-height: 168px;
+    padding: 4px;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .table-cell .cat-item,
+  .table-cell .cat-sub button {
+    display: flex;
+    width: 100%;
+    height: 32px;
+    padding: 8px;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .table-cell .cat-item > span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .table-cell .cat-item > svg {
+    flex: none;
+  }
+  .table-cell .cat-item:hover,
+  .table-cell .cat-item:focus-visible,
+  .table-cell .cat-item.active,
+  .table-cell .cat-sub button:hover,
+  .table-cell .cat-sub button:focus-visible {
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+  }
+  .table-cell .cat-empty {
+    padding: 8px;
+    color: #717171;
+  }
+  /* Scrollbar do acervo (components/scrollbar) */
+  .table-cell .cat-list::-webkit-scrollbar,
+  .table-cell .cat-sub::-webkit-scrollbar {
+    width: 14px;
+  }
+  .table-cell .cat-list::-webkit-scrollbar-track,
+  .table-cell .cat-sub::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 8px 0;
+  }
+  .table-cell .cat-list::-webkit-scrollbar-thumb,
+  .table-cell .cat-sub::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.6);
+    background-clip: padding-box;
+    border: 4px solid transparent;
+    border-radius: 999px;
+  }
+
+  /* Ações: botões só com ícone (estilo Ghost) */
+  .table-cell .actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  .table-cell .act {
+    display: flex;
+    margin: -4px;
+    padding: 4px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .table-cell .act:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* Light mode (provisório) */
+  [data-theme="light"] .table-cell,
+  [data-theme="light"] .table-cell .cat-menu,
+  [data-theme="light"] .table-cell .cat-sub,
+  [data-theme="light"] .table-cell .act {
+    color: #000;
+  }
+  [data-theme="light"] .table-cell .chk {
+    border-color: rgba(0, 0, 0, 0.04);
+  }
+  [data-theme="light"] .table-cell .chk:not(:checked):not(:indeterminate) {
+    background: #e5e5e5;
+  }
+  [data-theme="light"] .table-cell [aria-sort="ascending"] .sort .up,
+  [data-theme="light"] .table-cell [aria-sort="descending"] .sort .down {
+    fill: #000;
+  }
+  [data-theme="light"] .table-cell .tone-info {
+    color: #0074a0;
+  }
+  [data-theme="light"] .table-cell .tone-success {
+    color: #63954d;
+  }
+  [data-theme="light"] .table-cell .badge {
+    border-color: #e5e5e5;
+  }
+  [data-theme="light"] .table-cell .badge[data-tip]:hover,
+  [data-theme="light"] .table-cell .badge[data-tip]:focus-visible {
+    border-color: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.06);
+  }
+  [data-theme="light"] .table-cell .tip {
+    background: #e5e5e5;
+    color: #000;
+  }
+  [data-theme="light"] .table-cell .tip-arrow {
+    fill: #e5e5e5;
+  }
+  [data-theme="light"] .table-cell .cat-trigger {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.02);
+  }
+  [data-theme="light"] .table-cell .cat-trigger:hover {
+    border-color: rgba(0, 0, 0, 0.3);
+  }
+  [data-theme="light"] .table-cell .cat.open .cat-trigger,
+  [data-theme="light"] .table-cell .cat-menu,
+  [data-theme="light"] .table-cell .cat-sub {
+    background: #fff;
+  }
+  [data-theme="light"] .table-cell .cat-menu,
+  [data-theme="light"] .table-cell .cat-sub {
+    border-color: rgba(0, 0, 0, 0.15);
+  }
+  [data-theme="light"] .table-cell .cat-search {
+    border-bottom-color: rgba(0, 0, 0, 0.15);
+  }
+  [data-theme="light"] .table-cell .cat-item:hover,
+  [data-theme="light"] .table-cell .cat-item:focus-visible,
+  [data-theme="light"] .table-cell .cat-item.active,
+  [data-theme="light"] .table-cell .cat-sub button:hover,
+  [data-theme="light"] .table-cell .cat-sub button:focus-visible,
+  [data-theme="light"] .table-cell .act:hover {
+    background: rgba(0, 0, 0, 0.06);
+  }
+  [data-theme="light"] .table-cell .cat-list::-webkit-scrollbar-thumb,
+  [data-theme="light"] .table-cell .cat-sub::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+</style>
+<div class="table-cell">
+  <div class="cat" data-cat="{{category}}" data-sub="{{#sub}}{{subText}}{{/sub}}">
+    <button class="cat-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <span class="cat-icon-slot"></span>
+      <span class="cat-label"><span class="cat-name">{{category}}</span><span class="cat-subname"></span></span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="cat-arrow"><path d="M4 6L8 10L12 6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+    </button>
+  </div>
+</div>
+<script>
+  document.querySelectorAll(".table-cell:not([data-ready])").forEach(function (root) {
+    root.dataset.ready = "";
+    // Select de categoria: busca, categorias com ícone e subcategorias no "›"
+    var CATS = [{"name":"Alimentação","subs":["Bares e restaurantes"]},{"name":"Aposentadoria","subs":[]},{"name":"Bem-estar","subs":["Academia","Personal trainer","Esporte"]},{"name":"Compras","subs":[]},{"name":"Contas residenciais","subs":["Internet","Celular","TV","Água","Energia","Gás"]},{"name":"Delivery","subs":[]},{"name":"Dívidas","subs":["Empréstimo e financiamento","Juros"]},{"name":"Doação","subs":[]},{"name":"Educação","subs":[]},{"name":"Família e filhos","subs":["Mesada","Presentes"]},{"name":"Habitação","subs":["Aluguel"]},{"name":"Impostos","subs":["IPTU","IPVA"]},{"name":"Investimentos","subs":["Previdência","Corretora"]},{"name":"Lazer","subs":[]},{"name":"Outros","subs":[]},{"name":"Pet","subs":["Alimentação pet","Veterinário","Pet shop"]},{"name":"Recebimento Aluguel","subs":[]},{"name":"Retorno investimentos","subs":["Dividendos","Resgate aplicação"]},{"name":"Salário/pro-labore","subs":["Renda não recorrente"]},{"name":"Saúde","subs":["Dentista","Farmácia/remédios","Médico","Hospital","Plano de saúde","Suplementos"]},{"name":"Seguros","subs":["Seguro de vida","Seguro residencial","Seguro automotivo","Seguro pet"]},{"name":"Serviços de terceiros","subs":[]},{"name":"Streaming","subs":[]},{"name":"Supermercado","subs":[]},{"name":"Taxas","subs":["Taxas bancárias","Anuidade cartão"]},{"name":"Transferência","subs":["Pagamento cartão"]},{"name":"Transferência mesma titularidade","subs":[]},{"name":"Transporte","subs":["Transporte por aplicativo e taxi","Transporte público","Aluguel de carro","Gasolina","Estacionamento","Pedágio","Manutenção","Multa"]},{"name":"Viagens","subs":["Passagem","Acomodação","Seguro viagem"]}];
+    var PALETTE = ["#C44545","#EED646","#8DD56F","#2b6460","#00A5E4","#FFA71C","#5FDDD3"];
+    var CAT_COLOR = {"Supermercado":"#8DD56F","Bem-estar":"#C44545","Compras":"#FFA71C","Delivery":"#8DD56F"};
+    var CAT_KEY = {"Supermercado":"sup","Bem-estar":"bem","Compras":"com","Delivery":"del"};
+    var CAT_ICON = {"sup":"<path d=\"M4.66666 14H11.3333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M8 14C9.5913 14 11.1174 13.3679 12.2426 12.2426C13.3679 11.1174 14 9.5913 14 8H2C2 9.5913 2.63214 11.1174 3.75736 12.2426C4.88258 13.3679 6.4087 14 8 14Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M7.58666 8C7.1829 8.00376 6.79265 7.85473 6.49418 7.5828C6.1957 7.31086 6.01108 6.93614 5.97734 6.53377C5.9436 6.13141 6.06323 5.73117 6.31225 5.41332C6.56126 5.09548 6.92124 4.88353 7.31999 4.82C7.25615 4.53749 7.27019 4.24294 7.36062 3.96778C7.45105 3.69262 7.61448 3.44717 7.83347 3.25761C8.05246 3.06804 8.3188 2.94148 8.60408 2.89142C8.88935 2.84135 9.18287 2.86966 9.45332 2.97333C9.57175 2.78691 9.72748 2.62702 9.91072 2.50373C10.094 2.38045 10.3008 2.29643 10.5181 2.25698C10.7354 2.21753 10.9585 2.22349 11.1734 2.27449C11.3883 2.3255 11.5903 2.42044 11.7667 2.55333C12.0744 2.31148 12.46 2.1908 12.8507 2.21413C13.2414 2.23746 13.61 2.40317 13.8867 2.67992C14.1635 2.95666 14.3292 3.32524 14.3525 3.71593C14.3759 4.10661 14.2552 4.49229 14.0133 4.8C14.1639 4.99995 14.2654 5.23243 14.3097 5.47876C14.3541 5.72508 14.34 5.97837 14.2687 6.21827C14.1974 6.45818 14.0708 6.67801 13.8991 6.86009C13.7274 7.04217 13.5153 7.18143 13.28 7.26667C13.3408 7.50662 13.3476 7.75709 13.3 8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M8.66666 8L11.3333 5.33333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M7.26666 4.83333C6.90099 4.44351 6.42636 4.17289 5.90464 4.05675C5.38293 3.9406 4.83832 3.98432 4.34181 4.18221C3.84531 4.38009 3.41993 4.72296 3.12112 5.16612C2.82232 5.60929 2.66395 6.13219 2.66666 6.66667C2.66666 7.15333 2.79999 7.60667 3.02666 8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/>","bem":"<path d=\"M9.65268 12.916L9.00534 13.542C8.88112 13.6847 8.72796 13.7993 8.55604 13.8782C8.38412 13.9571 8.19737 13.9986 8.0082 13.9998C7.81903 14.001 7.63178 13.9619 7.45887 13.8852C7.28596 13.8084 7.13136 13.6958 7.00534 13.5547L3.33334 10C2.33334 9 1.33334 7.86667 1.33334 6.33334C1.33336 5.59147 1.55841 4.86706 1.97877 4.25578C2.39913 3.6445 2.99502 3.17511 3.68775 2.9096C4.38048 2.64409 5.13745 2.59496 5.85869 2.7687C6.57992 2.94243 7.23149 3.33085 7.72734 3.88267C7.76227 3.92001 7.80449 3.94978 7.85139 3.97013C7.8983 3.99049 7.94888 4.00099 8.00001 4.00099C8.05114 4.00099 8.10172 3.99049 8.14863 3.97013C8.19553 3.94978 8.23775 3.92001 8.27268 3.88267C8.76697 3.32727 9.41869 2.93558 10.1411 2.75974C10.8635 2.58389 11.6223 2.63223 12.3166 2.89832C13.0108 3.16441 13.6076 3.63564 14.0274 4.24927C14.4472 4.8629 14.6702 5.58984 14.6667 6.33334C14.6665 6.66978 14.6173 7.0044 14.5207 7.32667\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M10 10H14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M12 8V12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/>","com":"<path d=\"M1.36533 12.3773C1.322 12.5722 1.323 12.7744 1.36824 12.9688C1.41349 13.1633 1.50182 13.3451 1.62673 13.5008C1.75164 13.6566 1.90993 13.7823 2.08992 13.8687C2.26992 13.9551 2.46701 14 2.66666 14H13.3333C13.533 14 13.7301 13.9551 13.9101 13.8687C14.0901 13.7823 14.2483 13.6566 14.3733 13.5008C14.4982 13.3451 14.5865 13.1633 14.6317 12.9688C14.677 12.7744 14.678 12.5722 14.6347 12.3773L13.3013 6.37733C13.2355 6.08125 13.0707 5.81645 12.8341 5.62665C12.5975 5.43685 12.3033 5.33338 12 5.33333H3.99999C3.69668 5.33338 3.40245 5.43685 3.16587 5.62665C2.92928 5.81645 2.76448 6.08125 2.69866 6.37733L1.36533 12.3773Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M5.33334 7.33333V4C5.33334 3.29275 5.61429 2.61448 6.11439 2.11438C6.61449 1.61428 7.29277 1.33333 8.00001 1.33333C8.70725 1.33333 9.38553 1.61428 9.88563 2.11438C10.3857 2.61448 10.6667 3.29275 10.6667 4V7.33333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/>","del":"<path d=\"M9.33334 12V4C9.33334 3.64638 9.19287 3.30724 8.94282 3.05719C8.69277 2.80714 8.35363 2.66667 8.00001 2.66667H2.66668C2.31305 2.66667 1.97392 2.80714 1.72387 3.05719C1.47382 3.30724 1.33334 3.64638 1.33334 4V11.3333C1.33334 11.5101 1.40358 11.6797 1.52861 11.8047C1.65363 11.9298 1.8232 12 2.00001 12H3.33334\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M10 12H6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M12.6667 12H14C14.1768 12 14.3464 11.9298 14.4714 11.8047C14.5964 11.6797 14.6667 11.5101 14.6667 11.3333V8.9C14.6664 8.74871 14.6147 8.60201 14.52 8.484L12.2 5.584C12.1377 5.50592 12.0586 5.44285 11.9685 5.39946C11.8785 5.35608 11.7799 5.33347 11.68 5.33333H9.33334\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M12.6667 12C12.6667 12.7364 12.0697 13.3333 11.3333 13.3333C10.597 13.3333 10 12.7364 10 12C10 11.2636 10.597 10.6667 11.3333 10.6667C12.0697 10.6667 12.6667 11.2636 12.6667 12Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M6.00001 12C6.00001 12.7364 5.40306 13.3333 4.66668 13.3333C3.9303 13.3333 3.33334 12.7364 3.33334 12C3.33334 11.2636 3.9303 10.6667 4.66668 10.6667C5.40306 10.6667 6.00001 11.2636 6.00001 12Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/>"};
+    var SEARCH = "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M14 14L11.1333 11.1333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>";
+    var RIGHT = "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M6 12L10 8L6 4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>";
+    var plain = function (s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+    var colorOf = function (name) {
+      return CAT_COLOR[name] || PALETTE[Math.max(0, CATS.findIndex(function (c) { return c.name === name; })) % PALETTE.length];
+    };
+    var iconOf = function (name) {
+      return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="color: ' + colorOf(name) + '">' + CAT_ICON[CAT_KEY[name] || "sup"] + "</svg>";
+    };
+    var escHtml = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+
+    root.querySelectorAll(".cat").forEach(function (cat) {
+      var trigger = cat.querySelector(".cat-trigger");
+      var value = { c: cat.dataset.cat, s: cat.dataset.sub || "" };
+      var menu = null, sub = null;
+      function paint() {
+        trigger.querySelector(".cat-icon-slot").innerHTML = iconOf(value.c);
+        trigger.querySelector(".cat-name").textContent = value.c;
+        trigger.querySelector(".cat-subname").textContent = value.s ? " • " + value.s : "";
+        trigger.setAttribute("aria-label", "Categoria: " + value.c + (value.s ? " • " + value.s : ""));
+      }
+      function pick(c, s) {
+        value = { c: c, s: s || "" };
+        cat.dataset.cat = value.c;
+        cat.dataset.sub = value.s;
+        paint();
+        close();
+        trigger.focus();
+      }
+      function closeSub() {
+        if (sub) sub.remove();
+        sub = null;
+        if (menu) menu.querySelectorAll(".cat-item.active").forEach(function (b) { b.classList.remove("active"); });
+      }
+      function close() {
+        closeSub();
+        if (menu) menu.remove();
+        menu = null;
+        cat.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+      }
+      function openSub(item, focus) {
+        closeSub();
+        var c = CATS[item.dataset.i];
+        if (!c.subs.length) return;
+        item.classList.add("active");
+        sub = document.createElement("div");
+        sub.className = "cat-sub";
+        sub.setAttribute("role", "listbox");
+        sub.setAttribute("aria-label", "Subcategorias de " + c.name);
+        sub.innerHTML = c.subs.map(function (s) {
+          return '<button type="button" role="option" aria-selected="' + (value.c === c.name && value.s === s) + '">' + escHtml(s) + "</button>";
+        }).join("");
+        root.appendChild(sub);
+        var m = menu.getBoundingClientRect(), r = item.getBoundingClientRect();
+        var w = sub.offsetWidth;
+        var left = m.right + 8 + w > innerWidth - 8 ? m.left - 8 - w : m.right + 8;
+        sub.style.left = Math.max(8, left) + "px";
+        sub.style.top = Math.min(r.top - 5, innerHeight - 8 - sub.offsetHeight) + "px";
+        sub.querySelectorAll("button").forEach(function (b, i) {
+          b.onclick = function () { pick(c.name, c.subs[i]); };
+          b.onkeydown = function (e) {
+            if (e.key === "ArrowLeft" || e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeSub(); item.focus(); }
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              var all = [].slice.call(sub.querySelectorAll("button"));
+              var n = all.indexOf(b) + (e.key === "ArrowDown" ? 1 : -1);
+              if (all[n]) all[n].focus();
+            }
+          };
+        });
+        if (focus) sub.querySelector("button").focus();
+      }
+      function list(q) {
+        var box = menu.querySelector(".cat-list");
+        var k = plain(q.trim());
+        var items = CATS.map(function (c, i) { return { c: c, i: i }; }).filter(function (x) {
+          return !k || plain(x.c.name).indexOf(k) >= 0 || x.c.subs.some(function (s) { return plain(s).indexOf(k) >= 0; });
+        });
+        box.innerHTML = items.length ? items.map(function (x) {
+          return '<button class="cat-item" type="button" role="option" data-i="' + x.i + '" aria-selected="' + (x.c.name === value.c) + '"' + (x.c.subs.length ? ' aria-haspopup="listbox"' : "") + ">" + iconOf(x.c.name) + "<span>" + escHtml(x.c.name) + "</span>" + (x.c.subs.length ? RIGHT : "") + "</button>";
+        }).join("") : '<p class="cat-empty">Nenhuma categoria encontrada</p>';
+        box.querySelectorAll(".cat-item").forEach(function (item) {
+          var c = CATS[item.dataset.i];
+          item.onclick = function () { pick(c.name, ""); };
+          item.onmouseenter = function () { if (c.subs.length) openSub(item); else closeSub(); };
+          item.onkeydown = function (e) {
+            var all = [].slice.call(box.querySelectorAll(".cat-item"));
+            var n = all.indexOf(item);
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              var next = all[n + (e.key === "ArrowDown" ? 1 : -1)];
+              if (next) next.focus();
+              else if (e.key === "ArrowUp") menu.querySelector("input").focus();
+            }
+            if (e.key === "ArrowRight" && c.subs.length) { e.preventDefault(); openSub(item, true); }
+          };
+        });
+      }
+      function place() {
+        var r = trigger.getBoundingClientRect();
+        var w = Math.max(r.width, 232);
+        menu.style.width = w + "px";
+        menu.style.left = Math.max(8, Math.min(r.left, innerWidth - 8 - w)) + "px";
+        var h = menu.offsetHeight;
+        var below = innerHeight - r.bottom;
+        var top = below < h + 16 && r.top > below ? r.top - 8 - h : r.bottom + 8;
+        menu.style.top = top + "px";
+      }
+      function open() {
+        menu = document.createElement("div");
+        menu.className = "cat-menu";
+        menu.innerHTML = '<label class="cat-search">' + SEARCH + '<input type="search" placeholder="Buscar" aria-label="Buscar categoria" /></label><div class="cat-list" role="listbox" aria-label="Categorias"></div>';
+        root.appendChild(menu);
+        list("");
+        place();
+        cat.classList.add("open");
+        trigger.setAttribute("aria-expanded", "true");
+        var input = menu.querySelector("input");
+        input.oninput = function () { closeSub(); list(input.value); };
+        input.onkeydown = function (e) {
+          if (e.key === "ArrowDown") { e.preventDefault(); var f = menu.querySelector(".cat-item"); if (f) f.focus(); }
+        };
+        input.focus();
+        var sel = menu.querySelector('.cat-item[aria-selected="true"]');
+        if (sel) sel.scrollIntoView({ block: "nearest" });
+      }
+      trigger.addEventListener("click", function () { if (menu) close(); else open(); });
+      document.addEventListener("pointerdown", function (e) {
+        if (!menu) return;
+        var p = e.composedPath();
+        if (p.indexOf(cat) < 0 && p.indexOf(menu) < 0 && (!sub || p.indexOf(sub) < 0)) close();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (menu && e.key === "Escape") { close(); trigger.focus(); }
+      });
+      // O menu fica preso à tela: rolar ou redimensionar fecha
+      addEventListener("scroll", function (e) {
+        if (menu && (!e.target.closest || !e.target.closest(".cat-menu, .cat-sub"))) close();
+      }, true);
+      addEventListener("resize", function () { if (menu) close(); });
+      paint();
+    });
+  });
+</script>
