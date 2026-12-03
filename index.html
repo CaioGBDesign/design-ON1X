@@ -1799,32 +1799,56 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
         [...(c.grid.options || [])].sort((a, b) => byName(a.label, b.label));
 
       // Com "grid.state" (só na grade, withState), cada modelo abre um submenu com os
-      // estados, por exemplo Habilitado/Desabilitado nos botões. O estado vale para
-      // todos os modelos da célula.
+      // valores de um knob: um toggle (Habilitado/Desabilitado nos botões) ou um select
+      // (as cores dos badges). O valor vale para todos os modelos da célula.
       const SUB_ICON =
         '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 12L10 8L6 4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>';
+
+      // Valor do knob como as opções do "state" o descrevem (toggle vira true/false)
+      const stateValue = (s, v) =>
+        typeof s.options[0].value === "boolean" ? !!v : v;
 
       function cellSelect(c, shown, withState = false) {
         const options = optionsOf(c);
         if (!options.length) return "";
         const s = withState && c.grid.state;
-        const value = s && !!state.applied[shown.id][s.knob];
+        const value = s && stateValue(s, state.applied[shown.id][s.knob]);
+        // "first": os valores do knob vêm primeiro e cada um abre os modelos
+        // (Badge: cor › tipo), na ordem do components.json
+        if (s && s.first) {
+          const items = s.options
+            .map((st, i) => {
+              const models = c.grid.options
+                .map(
+                  (o) =>
+                    `<li><button type="button" data-variant="${esc(o.id)}" data-state="${i}" aria-current="${o.id === shown.id && st.value === value}">${esc(o.label)}</button></li>`,
+                )
+                .join("");
+              return `<li class="cell-sub"><button type="button" aria-haspopup="menu" aria-current="${st.value === value}"><span>${esc(st.label)}</span>${SUB_ICON}</button><ul class="cell-submenu">${models}</ul></li>`;
+            })
+            .join("");
+          const current = options.find((o) => o.id === shown.id);
+          const picked = s.options.find((st) => st.value === value);
+          return `<div class="cell-select"><button class="cell-select-btn" type="button" aria-expanded="false" aria-label="${esc(s.label)} e modelo de ${esc(c.grid.title)}"><span>${esc(`${picked ? `${picked.label} · ` : ""}${current.label}`)}</span>${ARROW_ICON}</button><ul class="cell-select-menu">${items}</ul></div>`;
+        }
         const items = options
           .map((o) => {
             if (!s)
               return `<li><button type="button" data-variant="${esc(o.id)}" aria-current="${o.id === shown.id}">${esc(o.label)}</button></li>`;
             const states = s.options
               .map(
-                (st) =>
-                  `<li><button type="button" data-variant="${esc(o.id)}" data-state="${st.value}" aria-current="${o.id === shown.id && st.value === value}">${esc(st.label)}</button></li>`,
+                (st, i) =>
+                  `<li><button type="button" data-variant="${esc(o.id)}" data-state="${i}" aria-current="${o.id === shown.id && st.value === value}">${esc(st.label)}</button></li>`,
               )
               .join("");
             return `<li class="cell-sub"><button type="button" aria-haspopup="menu" aria-current="${o.id === shown.id}"><span>${esc(o.label)}</span>${SUB_ICON}</button><ul class="cell-submenu">${states}</ul></li>`;
           })
           .join("");
         const current = options.find((o) => o.id === shown.id);
+        // O select fechado mostra o valor junto do modelo, menos os marcados "hideInLabel"
+        const picked = s && s.options.find((st) => st.value === value);
         const stateLabel =
-          s && value ? ` · ${s.options.find((st) => st.value === value).label}` : "";
+          picked && !picked.hideInLabel ? ` · ${picked.label}` : "";
         return `<div class="cell-select"><button class="cell-select-btn" type="button" aria-expanded="false" aria-label="Modelo de ${esc(c.grid.title)}"><span>${esc(current.label + stateLabel)}</span>${ARROW_ICON}</button><ul class="cell-select-menu">${items}</ul></div>`;
       }
 
@@ -1901,7 +1925,7 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
           const box = cell.querySelector(".cell-select");
           if (box) {
             bindCellSelect(box, (id, st) => {
-              if (st !== undefined) setState(c, st === "true");
+              if (st !== undefined) setState(c, c.grid.state.options[st].value);
               state.variant[c.id] = id;
               renderGrid();
               document
@@ -2492,7 +2516,13 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
         state.variant[state.cell.id] = id;
         // O estado do select da célula (ex.: Desabilitado) vale para todos os modelos
         if (state.cell.grid.state)
-          setState(state.cell, !!state.values[state.cell.grid.state.knob]);
+          setState(
+            state.cell,
+            stateValue(
+              state.cell.grid.state,
+              state.values[state.cell.grid.state.knob],
+            ),
+          );
         renderGrid();
         state.opener = document.querySelector(`[data-edit="${id}"]`);
         closeDrawer();

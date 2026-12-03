@@ -63,7 +63,8 @@
         "options": [
           {
             "value": false,
-            "label": "Habilitado"
+            "label": "Habilitado",
+            "hideInLabel": true
           },
           {
             "value": true,
@@ -833,12 +834,32 @@
     ]
   },
   {
-    "id": "badge-error",
-    "name": "Error",
+    "id": "badge-solid",
+    "name": "Sólido",
     "category": "Badge",
-    "file": "components/badge/error.html",
-    "description": "Badge de erro, em vermelho. Use para falhas e estados críticos. Ligue ícone, avatar, identificador ou botão de fechar conforme a necessidade.",
+    "file": "components/badge/solid.html",
+    "description": "Badge Sólido: fundo na cor do badge. Escolha a cor (Error, Success, Alert, Info ou Neutral) e ligue ícone, avatar, identificador ou botão de fechar conforme a necessidade.",
     "knobs": [
+      {
+        "name": "color",
+        "label": "Cor",
+        "type": "select",
+        "options": [
+          "Error",
+          "Success",
+          "Alert",
+          "Info",
+          "Neutral"
+        ],
+        "default": "Error",
+        "dots": {
+          "Error": "Error",
+          "Success": "Success",
+          "Alert": "Tertiary",
+          "Info": "Info",
+          "Neutral": "SurfaceContainerHighest"
+        }
+      },
       {
         "name": "icon",
         "label": "Ícone",
@@ -855,13 +876,13 @@
         "name": "dot",
         "label": "Identificador",
         "type": "toggle",
-        "default": false
+        "default": true
       },
       {
         "name": "label",
         "label": "Texto",
         "type": "text",
-        "default": "Error"
+        "default": "Badge"
       },
       {
         "name": "close",
@@ -875,195 +896,74 @@
       "group": "Feedback",
       "options": [
         {
-          "id": "badge-error",
-          "label": "Error"
-        },
-        {
-          "id": "badge-success",
-          "label": "Success"
-        },
-        {
-          "id": "badge-alert",
-          "label": "Alert"
-        },
-        {
-          "id": "badge-info",
-          "label": "Info"
-        },
-        {
-          "id": "badge-neutral",
-          "label": "Neutral"
+          "id": "badge-solid",
+          "label": "Sólido"
         },
         {
           "id": "badge-outline",
           "label": "Outline"
+        },
+        {
+          "id": "badge-ghost",
+          "label": "Ghost"
         }
-      ]
+      ],
+      "state": {
+        "knob": "color",
+        "label": "Cor",
+        "options": [
+          {
+            "value": "Error",
+            "label": "Error"
+          },
+          {
+            "value": "Success",
+            "label": "Success"
+          },
+          {
+            "value": "Alert",
+            "label": "Alert"
+          },
+          {
+            "value": "Info",
+            "label": "Info"
+          },
+          {
+            "value": "Neutral",
+            "label": "Neutral"
+          }
+        ],
+        "first": true
+      }
     }
-  },
-  {
-    "id": "badge-success",
-    "name": "Success",
-    "category": "Badge",
-    "file": "components/badge/success.html",
-    "description": "Badge de sucesso, em verde. Use para estados concluídos ou positivos. Ligue ícone, avatar, identificador ou botão de fechar conforme a necessidade.",
-    "knobs": [
-      {
-        "name": "icon",
-        "label": "Ícone",
-        "type": "toggle",
-        "default": false
-      },
-      {
-        "name": "avatar",
-        "label": "Avatar",
-        "type": "toggle",
-        "default": false
-      },
-      {
-        "name": "dot",
-        "label": "Identificador",
-        "type": "toggle",
-        "default": false
-      },
-      {
-        "name": "label",
-        "label": "Texto",
-        "type": "text",
-        "default": "Success"
-      },
-      {
-        "name": "close",
-        "label": "Botão fechar",
-        "type": "toggle",
-        "default": false
-      }
-    ]
-  },
-  {
-    "id": "badge-alert",
-    "name": "Alert",
-    "category": "Badge",
-    "file": "components/badge/alert.html",
-    "description": "Badge de alerta, em laranja. Use para estados que pedem atenção. Ligue ícone, avatar, identificador ou botão de fechar conforme a necessidade.",
-    "knobs": [
-      {
-        "name": "icon",
-        "label": "Ícone",
-        "type": "toggle",
-        "default": false
-      },
-      {
-        "name": "avatar",
-        "label": "Avatar",
-        "type": "toggle",
-        "default": false
-      },
-      {
-        "name": "dot",
-        "label": "Identificador",
-        "type": "toggle",
-        "default": false
-      },
-      {
-        "name": "label",
-        "label": "Texto",
-        "type": "text",
-        "default": "Alert"
-      },
-      {
-        "name": "close",
-        "label": "Botão fechar",
-        "type": "toggle",
-        "default": false
-      }
-    ]
-  },
-  {
-    "id": "badge-info",
-    "name": "Info",
-    "category": "Badge",
-    "file": "components/badge/info.html",
-    "description": "Badge informativo, em azul. Use para destacar uma informação. Ligue ícone, avatar, identificador ou botão de fechar conforme a necessidade.",
-    "knobs": [
-      {
-        "name": "icon",
-        "label": "Ícone",
-        "type": "toggle",
-        "default": false
-      },
-      {
-        "name": "avatar",
-        "label": "Avatar",
-        "type": "toggle",
-        "default": false
-      },
-      {
-        "name": "dot",
-        "label": "Identificador",
-        "type": "toggle",
-        "default": false
-      },
-      {
-        "name": "label",
-        "label": "Texto",
-        "type": "text",
-        "default": "Info"
-      },
-      {
-        "name": "close",
-        "label": "Botão fechar",
-        "type": "toggle",
-        "default": false
-      }
-    ]
-  },
-  {
-    "id": "badge-neutral",
-    "name": "Neutral",
-    "category": "Badge",
-    "file": "components/badge/neutral.html",
-    "description": "Badge neutro, com fundo cinza. Use para rótulos sem significado de estado. Ligue ícone, avatar, identificador ou botão de fechar conforme a necessidade.",
-    "knobs": [
-      {
-        "name": "icon",
-        "label": "Ícone",
-        "type": "toggle",
-        "default": false
-      },
-      {
-        "name": "avatar",
-        "label": "Avatar",
-        "type": "toggle",
-        "default": false
-      },
-      {
-        "name": "dot",
-        "label": "Identificador",
-        "type": "toggle",
-        "default": false
-      },
-      {
-        "name": "label",
-        "label": "Texto",
-        "type": "text",
-        "default": "Neutral"
-      },
-      {
-        "name": "close",
-        "label": "Botão fechar",
-        "type": "toggle",
-        "default": false
-      }
-    ]
   },
   {
     "id": "badge-outline",
     "name": "Outline",
     "category": "Badge",
     "file": "components/badge/outline.html",
-    "description": "Badge só com contorno. Use para rótulos discretos. Ligue ícone, avatar, identificador ou botão de fechar conforme a necessidade.",
+    "description": "Badge Outline: a cor de fundo do Sólido vira a borda, sem fundo. Escolha a cor (Error, Success, Alert, Info ou Neutral) e ligue ícone, avatar, identificador ou botão de fechar conforme a necessidade. No Neutral, o texto usa o cinza OnSurfaceVariant.",
     "knobs": [
+      {
+        "name": "color",
+        "label": "Cor",
+        "type": "select",
+        "options": [
+          "Error",
+          "Success",
+          "Alert",
+          "Info",
+          "Neutral"
+        ],
+        "default": "Error",
+        "dots": {
+          "Error": "Error",
+          "Success": "Success",
+          "Alert": "Tertiary",
+          "Info": "Info",
+          "Neutral": "SurfaceContainerHighest"
+        }
+      },
       {
         "name": "icon",
         "label": "Ícone",
@@ -1080,13 +980,72 @@
         "name": "dot",
         "label": "Identificador",
         "type": "toggle",
-        "default": false
+        "default": true
       },
       {
         "name": "label",
         "label": "Texto",
         "type": "text",
-        "default": "Outline"
+        "default": "Badge"
+      },
+      {
+        "name": "close",
+        "label": "Botão fechar",
+        "type": "toggle",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "badge-ghost",
+    "name": "Ghost",
+    "category": "Badge",
+    "file": "components/badge/ghost.html",
+    "description": "Badge Ghost: sem fundo e sem borda, só o texto e o identificador. Escolha a cor (Error, Success, Alert, Info ou Neutral) e ligue ícone, avatar, identificador ou botão de fechar conforme a necessidade. No Neutral, o texto usa o cinza OnSurfaceVariant.",
+    "knobs": [
+      {
+        "name": "color",
+        "label": "Cor",
+        "type": "select",
+        "options": [
+          "Error",
+          "Success",
+          "Alert",
+          "Info",
+          "Neutral"
+        ],
+        "default": "Error",
+        "dots": {
+          "Error": "Error",
+          "Success": "Success",
+          "Alert": "Tertiary",
+          "Info": "Info",
+          "Neutral": "SurfaceContainerHighest"
+        }
+      },
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "avatar",
+        "label": "Avatar",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "dot",
+        "label": "Identificador",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "label",
+        "label": "Texto",
+        "type": "text",
+        "default": "Badge"
       },
       {
         "name": "close",
