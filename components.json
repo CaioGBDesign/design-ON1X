@@ -2391,7 +2391,7 @@
     "name": "Default",
     "category": "Tooltip",
     "file": "components/tooltip/default.html",
-    "description": "Tooltip com texto curto e triângulo apontando para o elemento abaixo dele. Ligue avatar, ícone ou texto descritivo conforme a necessidade.",
+    "description": "Tooltip acima do elemento que o mostra (no exemplo, um botão Glass Small). A seta fica no centro do balão; quando o elemento está perto da borda e o balão é empurrado para dentro da tela, a seta continua apontando para o centro do elemento. Use \"Posição do elemento\" para ver isso, e \"Só no hover\" para o balão aparecer só com o mouse ou o foco. Com \"Elemento desabilitado\", o botão usa aria-disabled e continua mostrando o tooltip, por exemplo para explicar o motivo do bloqueio.",
     "knobs": [
       {
         "name": "avatar",
@@ -2423,12 +2423,109 @@
         "type": "text",
         "default": "Subtitulo tooltip",
         "hideLabel": true
+      },
+      {
+        "name": "targetText",
+        "label": "Texto do elemento",
+        "type": "text",
+        "default": "Botão"
+      },
+      {
+        "name": "targetDisabled",
+        "label": "Elemento desabilitado",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "align",
+        "label": "Posição do elemento",
+        "type": "select",
+        "options": [
+          "Centro",
+          "Esquerda",
+          "Direita"
+        ],
+        "default": "Centro"
+      },
+      {
+        "name": "hover",
+        "label": "Só no hover",
+        "type": "toggle",
+        "default": false
       }
     ],
     "grid": {
       "title": "Tooltip",
-      "group": "Feedback"
+      "group": "Feedback",
+      "options": [
+        {
+          "id": "tooltip-default",
+          "label": "Default"
+        },
+        {
+          "id": "tooltip-side",
+          "label": "Lateral"
+        }
+      ]
     }
+  },
+  {
+    "id": "tooltip-side",
+    "name": "Lateral",
+    "category": "Tooltip",
+    "file": "components/tooltip/side.html",
+    "description": "Tooltip ao lado esquerdo do elemento, com a seta na lateral direita apontando para o centro dele. Use quando, por decisão de layout, o tooltip deve abrir ao lado e não acima. \"Só no hover\" faz o balão aparecer só com o mouse ou o foco.",
+    "knobs": [
+      {
+        "name": "avatar",
+        "label": "Avatar",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "label",
+        "label": "Texto",
+        "type": "text",
+        "default": "Título tooltip"
+      },
+      {
+        "name": "description",
+        "label": "Texto descritivo",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "descriptionText",
+        "label": "Texto descritivo",
+        "type": "text",
+        "default": "Subtitulo tooltip",
+        "hideLabel": true
+      },
+      {
+        "name": "targetText",
+        "label": "Texto do elemento",
+        "type": "text",
+        "default": "Botão"
+      },
+      {
+        "name": "targetDisabled",
+        "label": "Elemento desabilitado",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "hover",
+        "label": "Só no hover",
+        "type": "toggle",
+        "default": false
+      }
+    ]
   },
   {
     "id": "toast-success",

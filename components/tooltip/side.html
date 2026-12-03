@@ -1,0 +1,232 @@
+<style>
+  .tooltip-side {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  .tooltip-side .anchor {
+    position: relative;
+    display: inline-flex;
+  }
+
+  /* Elemento que mostra o tooltip: mesmo estilo do botão Glass Small
+     (components/botoes/Glass/small.html) */
+  .tooltip-side .target {
+    display: inline-flex;
+    padding: 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.02);
+
+    color: #fff;
+    font-family: "Public Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+  }
+  .tooltip-side .target:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  /* Desabilitado com aria-disabled: continua recebendo foco e hover, para o
+     tooltip poder explicar o motivo */
+  .tooltip-side .target[aria-disabled="true"],
+  .tooltip-side .target[aria-disabled="true"]:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: #262626;
+    color: #717171;
+    cursor: default;
+  }
+
+  /* Balão */
+  .tooltip-side .bubble {
+    position: absolute;
+    z-index: 20;
+    /* À esquerda do elemento, centralizado na altura dele */
+    right: calc(100% + 8px);
+    top: 0;
+    display: flex;
+    pointer-events: none;
+    transition:
+      opacity 0.15s,
+      visibility 0.15s;
+  }
+  .tooltip-side .box {
+    display: inline-flex;
+    padding: 6px 12px;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+
+    border-radius: 10px;
+    /* SurfaceContainerHighest (colors.json) */
+    background: #262626;
+
+    color: #fff;
+    font-family: "Public Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  /* Mesmo estilo do componente Avatar (components/Avatar/single.html), em 16px */
+  .tooltip-side .avatar {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: none;
+
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  /* O ícone acompanha a cor do texto */
+  .tooltip-side .icon {
+    flex: none;
+  }
+  .tooltip-side .text {
+    display: flex;
+    flex-direction: column;
+  }
+  .tooltip-side .description {
+    color: #717171;
+  }
+  .tooltip-side .arrow {
+    position: absolute;
+    /* Na lateral direita, apontando para o centro do elemento */
+    top: var(--arrow-y, 50%);
+    left: 100%;
+    transform: translateY(-50%);
+    display: block;
+    fill: #262626;
+  }
+
+  /* "Só no hover": o balão aparece com o mouse ou o foco no elemento */
+  .tooltip-side.on-hover .bubble {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .tooltip-side.on-hover .anchor:hover .bubble,
+  .tooltip-side.on-hover .anchor:focus-within .bubble {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Light mode */
+  [data-theme="light"] .tooltip-side .target {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.02);
+    color: #000;
+  }
+  [data-theme="light"] .tooltip-side .target:hover {
+    border-color: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.06);
+  }
+  [data-theme="light"] .tooltip-side .target[aria-disabled="true"],
+  [data-theme="light"] .tooltip-side .target[aria-disabled="true"]:hover {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: #e5e5e5;
+    color: #717171;
+  }
+  [data-theme="light"] .tooltip-side .box {
+    background: #e5e5e5;
+    color: #000;
+  }
+  [data-theme="light"] .tooltip-side .arrow {
+    fill: #e5e5e5;
+  }
+</style>
+<div class="tooltip-side{{#hover}} on-hover{{/hover}}">
+  <span class="anchor">
+    <button class="target" type="button"{{#targetDisabled}} aria-disabled="true"{{/targetDisabled}}>{{targetText}}</button>
+    <span class="bubble" role="tooltip">
+      <span class="box">
+        {{#avatar}}<img class="avatar" src="components/Avatar/caio.jpg" alt="Caio" />{{/avatar}}
+        {{#icon}}<svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M7.33333 11.3333H7.34" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+          <path d="M7.664 1.33333C7.88 1.32266 8.036 1.528 8.01667 1.74333C7.98043 2.12716 8.02785 2.51428 8.15565 2.87801C8.28346 3.24174 8.48862 3.57344 8.75699 3.85024C9.02535 4.12703 9.35055 4.34234 9.71016 4.48133C10.0698 4.62032 10.4552 4.67969 10.84 4.65533C10.9074 4.65093 10.9751 4.66096 11.0383 4.68475C11.1016 4.70855 11.159 4.74556 11.2069 4.79332C11.2547 4.84108 11.2918 4.89849 11.3156 4.96172C11.3395 5.02495 11.3496 5.09255 11.3453 5.16C11.3208 5.54475 11.38 5.93024 11.5188 6.28991C11.6576 6.64958 11.8728 6.97487 12.1495 7.24336C12.4261 7.51186 12.7577 7.71717 13.1214 7.84514C13.4851 7.97312 13.8722 8.02072 14.256 7.98466C14.4713 7.96466 14.676 8.12066 14.6653 8.336C14.5821 9.98545 13.8896 11.5453 12.722 12.7133C11.4709 13.9645 9.77397 14.6675 8.00457 14.6675C6.23516 14.6676 4.5382 13.9648 3.287 12.7137C2.0358 11.4625 1.33284 9.76564 1.33278 7.99623C1.33272 6.22683 2.03555 4.52987 3.28667 3.27866C4.45438 2.11031 6.01427 1.41708 7.664 1.33333Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+          <path d="M8 8H8.00667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+          <path d="M10.6667 10.6667H10.6733" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+          <path d="M10.6667 2H10.6733" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+          <path d="M14 2.66666H14.0067" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+          <path d="M14 5.33334H14.0067" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+          <path d="M4.66667 9.33334H4.67333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+          <path d="M6 5.33334H6.00667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+        </svg>{{/icon}}
+        <span class="text">
+          <span>{{label}}</span>
+          {{#description}}<span class="description">{{descriptionText}}</span>{{/description}}
+        </span>
+      </span>
+      <svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="4" height="8" viewBox="0 0 4 8" aria-hidden="true">
+        <path d="M4 4L0 8L0 0L4 4Z" />
+      </svg>
+    </span>
+  </span>
+</div>
+<script>
+  // Posiciona o balão: centralizado no elemento e sempre dentro da área visível
+  // (o contêiner que corta o conteúdo, a tela e o próprio componente). Quando o
+  // balão é empurrado para dentro, a seta continua apontando para o centro do elemento.
+  document.querySelectorAll(".tooltip-side:not([data-ready])").forEach((root, i) => {
+    root.dataset.ready = "";
+    const anchor = root.querySelector(".anchor");
+    const target = root.querySelector(".target");
+    const bubble = root.querySelector(".bubble");
+    const hover = root.classList.contains("on-hover");
+    const CORNER = 14; // raio do balão (10px) + metade da seta (4px)
+
+    bubble.id = `tooltip-side-${Date.now().toString(36)}-${i}`;
+    target.setAttribute("aria-describedby", bubble.id);
+
+    // Área em que o balão precisa caber
+    function visibleArea() {
+      const r = root.getBoundingClientRect();
+      let area = {
+        left: Math.max(0, r.left),
+        right: Math.min(document.documentElement.clientWidth, r.right),
+        top: 0,
+        bottom: document.documentElement.clientHeight,
+      };
+      for (let el = root.parentElement; el && el !== document.body; el = el.parentElement) {
+        if (getComputedStyle(el).overflowX === "visible") continue;
+        const c = el.getBoundingClientRect();
+        area.left = Math.max(area.left, c.left);
+        area.right = Math.min(area.right, c.right);
+        break;
+      }
+      return area;
+    }
+
+    function place() {
+      const a = anchor.getBoundingClientRect();
+      const area = visibleArea();
+      // Lateral: centraliza na altura do elemento sem sair da área visível
+      const h = bubble.offsetHeight;
+      const center = a.top + a.height / 2;
+      const top = Math.min(Math.max(center - h / 2, area.top + 8), area.bottom - 8 - h);
+      bubble.style.top = `${top - a.top}px`;
+      // A seta aponta para o centro do elemento, sem passar da curva dos cantos
+      const y = Math.min(Math.max(center - top, CORNER), h - CORNER);
+      bubble.style.setProperty("--arrow-y", `${y}px`);
+      if (!hover) root.style.paddingLeft = `${bubble.offsetWidth + 12}px`;
+    }
+
+    anchor.addEventListener("mouseenter", place);
+    anchor.addEventListener("focusin", place);
+    new ResizeObserver(place).observe(root);
+    addEventListener("resize", place);
+    place();
+  });
+</script>
