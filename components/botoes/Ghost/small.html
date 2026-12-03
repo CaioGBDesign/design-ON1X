@@ -47,6 +47,35 @@
     background: transparent;
     color: #e5e5e5;
   }
+
+  /* Ripple (como o InkWell do Flutter): a onda nasce no ponto do clique,
+     cresce até cobrir o botão e some; fica recortada pelos cantos */
+  .ghost-sm {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .ghost-sm .ripple {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+    transform: scale(0);
+    animation: ghost-sm-ripple 0.55s cubic-bezier(0.2, 0, 0, 1) forwards;
+  }
+  [data-theme="light"] .ghost-sm .ripple {
+    background: rgba(0, 0, 0, 0.12);
+  }
+  @keyframes ghost-sm-ripple {
+    60% {
+      opacity: 1;
+    }
+    to {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
 </style>
 <button class="ghost-sm"{{#disabled}} disabled{{/disabled}}{{^showText}} aria-label="{{label}}"{{/showText}}>
   {{#icon}}
@@ -73,3 +102,30 @@
   {{/icon}}
   {{#showText}}{{label}}{{/showText}}
 </button>
+<script>
+  // Ripple: no clique, a onda parte do ponto tocado; pelo teclado, do centro.
+  // Botão desabilitado ou animações desligadas no sistema: sem onda.
+  document.querySelectorAll(".ghost-sm:not([data-ripple])").forEach(function (b) {
+    b.dataset.ripple = "";
+    function wave(x, y) {
+      if (b.disabled || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var r = b.getBoundingClientRect();
+      if (x == null) { x = r.width / 2; y = r.height / 2; }
+      var size = 2 * Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
+      var s = document.createElement("span");
+      s.className = "ripple";
+      s.style.width = s.style.height = size + "px";
+      s.style.left = x - size / 2 + "px";
+      s.style.top = y - size / 2 + "px";
+      b.appendChild(s);
+      s.addEventListener("animationend", function () { s.remove(); });
+    }
+    b.addEventListener("pointerdown", function (e) {
+      var r = b.getBoundingClientRect();
+      wave(e.clientX - r.left, e.clientY - r.top);
+    });
+    b.addEventListener("keydown", function (e) {
+      if ((e.key === "Enter" || e.key === " ") && !e.repeat) wave();
+    });
+  });
+</script>
