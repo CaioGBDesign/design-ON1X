@@ -583,6 +583,399 @@
     ]
   },
   {
+    "id": "selection-field-default",
+    "name": "Default",
+    "category": "Selection field",
+    "file": "components/selection-field/default.html",
+    "description": "Selection field: um botão com mais informações, que abre uma seleção (outra tela, drawer ou etapa). Tem ícone, conjunto de avatares, texto, segunda informação à direita e chevron, cada um com seu toggle, e os quatro labels como no Select.",
+    "knobs": [
+      {
+        "name": "state",
+        "label": "Estado",
+        "type": "select",
+        "options": [
+          "Default",
+          "Bloqueado",
+          "Active"
+        ],
+        "default": "Default"
+      },
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "iconColor",
+        "label": "Cor do ícone",
+        "type": "color",
+        "default": "Success",
+        "when": "icon"
+      },
+      {
+        "name": "avatars",
+        "label": "Conjunto de avatares",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "showText",
+        "label": "Texto no campo",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "label",
+        "label": "Texto",
+        "type": "text",
+        "default": "Supermercado",
+        "hideLabel": true
+      },
+      {
+        "name": "secondInfo",
+        "label": "Segunda informação",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "secondInfoText",
+        "label": "Segunda informação",
+        "type": "text",
+        "default": "9999",
+        "hideLabel": true
+      },
+      {
+        "name": "chevron",
+        "label": "Chevron",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "topLeft",
+        "label": "Label topo esquerda",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "topLeftText",
+        "label": "Texto topo esquerda",
+        "type": "text",
+        "default": "Label",
+        "hideLabel": true
+      },
+      {
+        "name": "topRight",
+        "label": "Label topo direita",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "topRightText",
+        "label": "Texto topo direita",
+        "type": "text",
+        "default": "Top Right label",
+        "hideLabel": true
+      },
+      {
+        "name": "bottomLeft",
+        "label": "Label base esquerda",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "bottomLeftText",
+        "label": "Texto base esquerda",
+        "type": "text",
+        "default": "Bottom Left label",
+        "hideLabel": true
+      },
+      {
+        "name": "bottomRight",
+        "label": "Label base direita",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "bottomRightText",
+        "label": "Texto base direita",
+        "type": "text",
+        "default": "Bottom Right label",
+        "hideLabel": true
+      }
+    ],
+    "grid": {
+      "title": "Selection field",
+      "group": "Formulários",
+      "values": {
+        "topLeft": false,
+        "topRight": false,
+        "bottomLeft": false,
+        "bottomRight": false
+      },
+      "options": [
+        {
+          "id": "selection-field-default",
+          "label": "Default"
+        },
+        {
+          "id": "selection-field-disabled",
+          "label": "Bloqueado"
+        },
+        {
+          "id": "selection-field-active",
+          "label": "Active"
+        }
+      ]
+    }
+  },
+  {
+    "id": "selection-field-disabled",
+    "name": "Bloqueado",
+    "category": "Selection field",
+    "file": "components/selection-field/default.html",
+    "description": "Selection field bloqueado: o botão fica desabilitado, com texto, segunda informação e chevron em SurfaceContainerHighest.",
+    "knobs": [
+      {
+        "name": "state",
+        "label": "Estado",
+        "type": "select",
+        "options": [
+          "Default",
+          "Bloqueado",
+          "Active"
+        ],
+        "default": "Bloqueado"
+      },
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "iconColor",
+        "label": "Cor do ícone",
+        "type": "color",
+        "default": "Success",
+        "when": "icon"
+      },
+      {
+        "name": "avatars",
+        "label": "Conjunto de avatares",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "showText",
+        "label": "Texto no campo",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "label",
+        "label": "Texto",
+        "type": "text",
+        "default": "Supermercado",
+        "hideLabel": true
+      },
+      {
+        "name": "secondInfo",
+        "label": "Segunda informação",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "secondInfoText",
+        "label": "Segunda informação",
+        "type": "text",
+        "default": "9999",
+        "hideLabel": true
+      },
+      {
+        "name": "chevron",
+        "label": "Chevron",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "topLeft",
+        "label": "Label topo esquerda",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "topLeftText",
+        "label": "Texto topo esquerda",
+        "type": "text",
+        "default": "Label",
+        "hideLabel": true
+      },
+      {
+        "name": "topRight",
+        "label": "Label topo direita",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "topRightText",
+        "label": "Texto topo direita",
+        "type": "text",
+        "default": "Top Right label",
+        "hideLabel": true
+      },
+      {
+        "name": "bottomLeft",
+        "label": "Label base esquerda",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "bottomLeftText",
+        "label": "Texto base esquerda",
+        "type": "text",
+        "default": "Bottom Left label",
+        "hideLabel": true
+      },
+      {
+        "name": "bottomRight",
+        "label": "Label base direita",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "bottomRightText",
+        "label": "Texto base direita",
+        "type": "text",
+        "default": "Bottom Right label",
+        "hideLabel": true
+      }
+    ]
+  },
+  {
+    "id": "selection-field-active",
+    "name": "Active",
+    "category": "Selection field",
+    "file": "components/selection-field/default.html",
+    "description": "Selection field ativo (seleção aberta): o campo ganha o fundo SurfaceContainerLowest.",
+    "knobs": [
+      {
+        "name": "state",
+        "label": "Estado",
+        "type": "select",
+        "options": [
+          "Default",
+          "Bloqueado",
+          "Active"
+        ],
+        "default": "Active"
+      },
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "iconColor",
+        "label": "Cor do ícone",
+        "type": "color",
+        "default": "Success",
+        "when": "icon"
+      },
+      {
+        "name": "avatars",
+        "label": "Conjunto de avatares",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "showText",
+        "label": "Texto no campo",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "label",
+        "label": "Texto",
+        "type": "text",
+        "default": "Supermercado",
+        "hideLabel": true
+      },
+      {
+        "name": "secondInfo",
+        "label": "Segunda informação",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "secondInfoText",
+        "label": "Segunda informação",
+        "type": "text",
+        "default": "9999",
+        "hideLabel": true
+      },
+      {
+        "name": "chevron",
+        "label": "Chevron",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "topLeft",
+        "label": "Label topo esquerda",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "topLeftText",
+        "label": "Texto topo esquerda",
+        "type": "text",
+        "default": "Label",
+        "hideLabel": true
+      },
+      {
+        "name": "topRight",
+        "label": "Label topo direita",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "topRightText",
+        "label": "Texto topo direita",
+        "type": "text",
+        "default": "Top Right label",
+        "hideLabel": true
+      },
+      {
+        "name": "bottomLeft",
+        "label": "Label base esquerda",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "bottomLeftText",
+        "label": "Texto base esquerda",
+        "type": "text",
+        "default": "Bottom Left label",
+        "hideLabel": true
+      },
+      {
+        "name": "bottomRight",
+        "label": "Label base direita",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "bottomRightText",
+        "label": "Texto base direita",
+        "type": "text",
+        "default": "Bottom Right label",
+        "hideLabel": true
+      }
+    ]
+  },
+  {
     "id": "alert-dialog-basic",
     "name": "Basic",
     "category": "Alert dialog / Popover",
