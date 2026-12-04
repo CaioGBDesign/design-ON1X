@@ -72,6 +72,6 @@
   }
 </style>
 <label class="checkbox-button">
-  <input type="checkbox"{{#checked}} checked{{/checked}} />
-  {{label}}
+  <input type="checkbox"{{#checked}} checked{{/checked}}{{^showLabel}} aria-label="{{label}}"{{/showLabel}} />
+  {{#showLabel}}{{label}}{{/showLabel}}
 </label>

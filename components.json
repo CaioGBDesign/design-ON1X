@@ -2728,6 +2728,10 @@
         {
           "id": "radio-default",
           "label": "Default"
+        },
+        {
+          "id": "radio-icon",
+          "label": "Ícone"
         }
       ]
     }
@@ -2775,6 +2779,41 @@
         "label": "Texto da descrição da opção marcada",
         "type": "text",
         "default": "Pague uma vez por ano e economize 20%.",
+        "hideLabel": true
+      }
+    ]
+  },
+  {
+    "id": "radio-icon",
+    "name": "Ícone",
+    "category": "Radio",
+    "file": "components/radio/icon.html",
+    "description": "Radio Ícone: o mesmo botão do Checkbox Ícone, com o funcionamento de radio: só uma opção fica marcada por vez. A opção marcada ganha fundo PrimaryContainer, e o ícone e o texto ficam em Primary.",
+    "knobs": [
+      {
+        "name": "showLabel1",
+        "label": "Label 1",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "label1",
+        "label": "Texto do label 1",
+        "type": "text",
+        "default": "Label",
+        "hideLabel": true
+      },
+      {
+        "name": "showLabel2",
+        "label": "Label 2",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "label2",
+        "label": "Texto do label 2",
+        "type": "text",
+        "default": "Label",
         "hideLabel": true
       }
     ]
@@ -2982,10 +3021,17 @@
         "default": false
       },
       {
+        "name": "showLabel",
+        "label": "Label",
+        "type": "toggle",
+        "default": true
+      },
+      {
         "name": "label",
-        "label": "Texto",
+        "label": "Label",
         "type": "text",
-        "default": "Label"
+        "default": "Label",
+        "hideLabel": true
       }
     ]
   },
@@ -3003,10 +3049,17 @@
         "default": false
       },
       {
+        "name": "showTitle",
+        "label": "Título",
+        "type": "toggle",
+        "default": true
+      },
+      {
         "name": "title",
         "label": "Título",
         "type": "text",
-        "default": "Plano mensal"
+        "default": "Plano mensal",
+        "hideLabel": true
       },
       {
         "name": "showDescription",
@@ -3037,10 +3090,17 @@
         "default": false
       },
       {
+        "name": "showLabel",
+        "label": "Label",
+        "type": "toggle",
+        "default": true
+      },
+      {
         "name": "label",
-        "label": "Texto",
+        "label": "Label",
         "type": "text",
-        "default": "Label"
+        "default": "Label",
+        "hideLabel": true
       }
     ]
   },

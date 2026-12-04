@@ -95,8 +95,8 @@
 </style>
 <label class="checkbox-box">
   <span class="head">
-    <input type="checkbox"{{#checked}} checked{{/checked}} />
-    <span class="title">{{title}}</span>
+    <input type="checkbox"{{#checked}} checked{{/checked}}{{^showTitle}} aria-label="{{title}}"{{/showTitle}} />
+    {{#showTitle}}<span class="title">{{title}}</span>{{/showTitle}}
   </span>
   {{#showDescription}}<span class="description">{{description}}</span>{{/showDescription}}
 </label>
