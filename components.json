@@ -3894,6 +3894,186 @@
     ]
   },
   {
+    "id": "card-default",
+    "name": "Expandido",
+    "category": "Card",
+    "file": "components/card/default.html",
+    "description": "Card de etapa do funil: título com ícone, quantidade sobre a meta, as metas em verde e a barra de progresso em Primary. A seta dupla recolhe e expande o card, sem fundo nem no hover. Cada meta tem seu toggle, e a barra acompanha a porcentagem.",
+    "knobs": [
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "text",
+        "default": "Cadastrados"
+      },
+      {
+        "name": "current",
+        "label": "Quantidade",
+        "type": "text",
+        "default": "3"
+      },
+      {
+        "name": "total",
+        "label": "Meta",
+        "type": "text",
+        "default": "9"
+      },
+      {
+        "name": "collapsed",
+        "label": "Recolhido",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "goal1",
+        "label": "1ª meta",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "goal1Value",
+        "label": "Valor da 1ª meta",
+        "type": "text",
+        "default": "1/30",
+        "when": "goal1"
+      },
+      {
+        "name": "goal1Label",
+        "label": "Nome da 1ª meta",
+        "type": "text",
+        "default": "Expansão",
+        "when": "goal1"
+      },
+      {
+        "name": "goal2",
+        "label": "2ª meta",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "goal2Value",
+        "label": "Valor da 2ª meta",
+        "type": "text",
+        "default": "2/10",
+        "when": "goal2"
+      },
+      {
+        "name": "goal2Label",
+        "label": "Nome da 2ª meta",
+        "type": "text",
+        "default": "Dream Team",
+        "when": "goal2"
+      },
+      {
+        "name": "progress",
+        "label": "Progresso",
+        "type": "range",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "default": 33
+      }
+    ],
+    "grid": {
+      "title": "Card",
+      "group": "Exibição",
+      "options": [
+        {
+          "id": "card-default",
+          "label": "Expandido"
+        },
+        {
+          "id": "card-collapsed",
+          "label": "Recolhido"
+        }
+      ]
+    }
+  },
+  {
+    "id": "card-collapsed",
+    "name": "Recolhido",
+    "category": "Card",
+    "file": "components/card/default.html",
+    "description": "Card de etapa do funil recolhido: fica só o topo, com o título e a quantidade sobre a meta, e a seta dupla aponta para baixo. Clicar na seta expande e recolhe o card.",
+    "knobs": [
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "text",
+        "default": "Cadastrados"
+      },
+      {
+        "name": "current",
+        "label": "Quantidade",
+        "type": "text",
+        "default": "3"
+      },
+      {
+        "name": "total",
+        "label": "Meta",
+        "type": "text",
+        "default": "9"
+      },
+      {
+        "name": "collapsed",
+        "label": "Recolhido",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "goal1",
+        "label": "1ª meta",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "goal1Value",
+        "label": "Valor da 1ª meta",
+        "type": "text",
+        "default": "1/30",
+        "when": "goal1"
+      },
+      {
+        "name": "goal1Label",
+        "label": "Nome da 1ª meta",
+        "type": "text",
+        "default": "Expansão",
+        "when": "goal1"
+      },
+      {
+        "name": "goal2",
+        "label": "2ª meta",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "goal2Value",
+        "label": "Valor da 2ª meta",
+        "type": "text",
+        "default": "2/10",
+        "when": "goal2"
+      },
+      {
+        "name": "goal2Label",
+        "label": "Nome da 2ª meta",
+        "type": "text",
+        "default": "Dream Team",
+        "when": "goal2"
+      },
+      {
+        "name": "progress",
+        "label": "Progresso",
+        "type": "range",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "default": 33
+      }
+    ]
+  },
+  {
     "id": "breadcrumb-default",
     "name": "Default",
     "category": "Breadcrumb",

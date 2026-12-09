@@ -1,0 +1,217 @@
+<style>
+  /* Card de etapa do funil: título, contador com a meta, metas e progresso */
+  .card-default {
+    display: flex;
+    width: 224px;
+    max-width: 100%;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+
+    /* Borda por dentro (como no Figma), sem somar no tamanho */
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+      0 1px 3px 0 rgba(0, 0, 0, 0.01),
+      0 1px 2px -1px rgba(0, 0, 0, 0.01);
+
+    color: #fff;
+    font-family: "Public Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+  .card-default .head,
+  .card-default .body {
+    display: flex;
+    box-sizing: border-box;
+    padding: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    align-self: stretch;
+  }
+  .card-default .head + .body {
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  /* Recolhido: fica só o topo */
+  .card-default.collapsed .body {
+    display: none;
+  }
+  .card-default .title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+  }
+  .card-default .icon {
+    display: block;
+    flex: none;
+    color: #717171;
+  }
+  .card-default .text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Botão que recolhe e expande: sem fundo, nem no hover */
+  .card-default .card-collapse {
+    display: flex;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #717171;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .card-default .card-collapse:hover {
+    color: #fff;
+  }
+  .card-default .card-collapse:focus-visible {
+    outline: 2px solid #5fddd3;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .card-default .card-collapse .down,
+  .card-default.collapsed .card-collapse .up {
+    display: none;
+  }
+  .card-default.collapsed .card-collapse .down {
+    display: block;
+  }
+  .card-default .count {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 20px;
+  }
+  .card-default .muted {
+    color: #717171;
+  }
+  .card-default .goal {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    align-self: stretch;
+    white-space: nowrap;
+  }
+  .card-default .goal .value {
+    color: #63954d;
+  }
+  .card-default .progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-self: stretch;
+  }
+  .card-default .progress-label {
+    display: flex;
+    justify-content: space-between;
+    color: #717171;
+  }
+  .card-default .bar {
+    overflow: hidden;
+    border-radius: 3.626px;
+    background: #262626;
+  }
+  .card-default .fill {
+    height: 4px;
+    border-radius: 3.626px;
+    background: #5fddd3;
+  }
+
+  /* Light mode */
+  [data-theme="light"] .card-default {
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.15),
+      0 1px 3px 0 rgba(0, 0, 0, 0.01),
+      0 1px 2px -1px rgba(0, 0, 0, 0.01);
+    background: rgba(0, 0, 0, 0.02);
+    color: #000;
+  }
+  [data-theme="light"] .card-default .head + .body {
+    border-top-color: rgba(0, 0, 0, 0.04);
+  }
+  [data-theme="light"] .card-default .card-collapse:hover {
+    color: #000;
+  }
+  [data-theme="light"] .card-default .bar {
+    background: #e5e5e5;
+  }
+</style>
+<article class="card-default{{#collapsed}} collapsed{{/collapsed}}">
+  <div class="head">
+    <div class="title">
+      <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10.6667 1.33333V2.66667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+        <path d="M11.9433 14.6667C11.9433 13.6058 11.5219 12.5884 10.7718 11.8382C10.0216 11.0881 9.0042 10.6667 7.94333 10.6667C6.88247 10.6667 5.86505 11.0881 5.11491 11.8382C4.36476 12.5884 3.94333 13.6058 3.94333 14.6667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+        <path d="M5.33333 1.33333V2.66667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+        <path d="M10.6667 8C10.6667 9.47276 9.47276 10.6667 8 10.6667C6.52724 10.6667 5.33333 9.47276 5.33333 8C5.33333 6.52724 6.52724 5.33333 8 5.33333C9.47276 5.33333 10.6667 6.52724 10.6667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+        <path d="M3.33333 2.66667H12.6667C13.403 2.66667 14 3.26362 14 4V13.3333C14 14.0697 13.403 14.6667 12.6667 14.6667H3.33333C2.59695 14.6667 2 14.0697 2 13.3333V4C2 3.26362 2.59695 2.66667 3.33333 2.66667Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      </svg>
+      <span class="text">{{title}}</span>
+      <button class="card-collapse" type="button" aria-label="Recolher card" aria-expanded="{{^collapsed}}true{{/collapsed}}{{#collapsed}}false{{/collapsed}}">
+        <svg class="up" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 7.66664C12 7.66664 9.05405 3.66668 8 3.66667C6.94593 3.66666 4 7.66667 4 7.66667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+          <path d="M12 12.3333C12 12.3333 9.05405 8.33335 8 8.33334C6.94593 8.33333 4 12.3333 4 12.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+        </svg>
+        <svg class="down" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 8.33336C12 8.33336 9.05405 12.3333 8 12.3333C6.94593 12.3333 4 8.33333 4 8.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+          <path d="M12 3.66667C12 3.66667 9.05405 7.66665 8 7.66666C6.94593 7.66667 4 3.66667 4 3.66667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+        </svg>
+      </button>
+    </div>
+    <div class="count">
+      <span>{{current}}</span>
+      <span class="muted">/</span>
+      <span class="muted">{{total}}</span>
+      <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Meta" role="img">
+        <path d="M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+        <path d="M12 8C12 10.2091 10.2091 12 8 12C5.79086 12 4 10.2091 4 8C4 5.79086 5.79086 4 8 4C10.2091 4 12 5.79086 12 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+        <path d="M9.33333 8C9.33333 8.73638 8.73638 9.33333 8 9.33333C7.26362 9.33333 6.66667 8.73638 6.66667 8C6.66667 7.26362 7.26362 6.66667 8 6.66667C8.73638 6.66667 9.33333 7.26362 9.33333 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      </svg>
+    </div>
+  </div>
+  <div class="body">
+    {{#goal1}}
+    <div class="goal">
+      <span class="value">{{goal1Value}}</span>
+      <span class="muted">{{goal1Label}}</span>
+    </div>
+    {{/goal1}}
+    {{#goal2}}
+    <div class="goal">
+      <span class="value">{{goal2Value}}</span>
+      <span class="muted">{{goal2Label}}</span>
+    </div>
+    {{/goal2}}
+    <div class="progress">
+      <div class="progress-label">
+        <span>Progresso</span>
+        <span>{{progress}}%</span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progress}}">
+        <div class="fill" style="width: {{progress}}%"></div>
+      </div>
+    </div>
+  </div>
+</article>
+<script>
+  // A seta dupla recolhe e expande o corpo do card.
+  document.querySelectorAll(".card-default:not([data-ready])").forEach((card) => {
+    card.dataset.ready = "";
+    const btn = card.querySelector(".card-collapse");
+    btn.addEventListener("click", () => {
+      const closed = card.classList.toggle("collapsed");
+      btn.setAttribute("aria-expanded", !closed);
+      btn.setAttribute("aria-label", closed ? "Expandir card" : "Recolher card");
+    });
+  });
+</script>

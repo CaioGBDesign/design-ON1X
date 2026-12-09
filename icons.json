@@ -157,6 +157,27 @@
           "svg": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.6667 11.3333L14 8L10.6667 4.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M14 8H6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/><path d=\"M6 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V3.33333C2 2.97971 2.14048 2.64057 2.39052 2.39052C2.64057 2.14048 2.97971 2 3.33333 2H6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/></svg>"
         }
       ]
+    },
+    {
+      "name": "Card",
+      "icons": [
+        {
+          "name": "Cadastros",
+          "svg": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.6667 1.33333V2.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\" /><path d=\"M11.9433 14.6667C11.9433 13.6058 11.5219 12.5884 10.7718 11.8382C10.0216 11.0881 9.0042 10.6667 7.94333 10.6667C6.88247 10.6667 5.86505 11.0881 5.11491 11.8382C4.36476 12.5884 3.94333 13.6058 3.94333 14.6667\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\" /><path d=\"M5.33333 1.33333V2.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\" /><path d=\"M10.6667 8C10.6667 9.47276 9.47276 10.6667 8 10.6667C6.52724 10.6667 5.33333 9.47276 5.33333 8C5.33333 6.52724 6.52724 5.33333 8 5.33333C9.47276 5.33333 10.6667 6.52724 10.6667 8Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\" /><path d=\"M3.33333 2.66667H12.6667C13.403 2.66667 14 3.26362 14 4V13.3333C14 14.0697 13.403 14.6667 12.6667 14.6667H3.33333C2.59695 14.6667 2 14.0697 2 13.3333V4C2 3.26362 2.59695 2.66667 3.33333 2.66667Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\" /></svg>"
+        },
+        {
+          "name": "Recolher",
+          "svg": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 7.66664C12 7.66664 9.05405 3.66668 8 3.66667C6.94593 3.66666 4 7.66667 4 7.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\" /><path d=\"M12 12.3333C12 12.3333 9.05405 8.33335 8 8.33334C6.94593 8.33333 4 12.3333 4 12.3333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\" /></svg>"
+        },
+        {
+          "name": "Expandir",
+          "svg": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 8.33336C12 8.33336 9.05405 12.3333 8 12.3333C6.94593 12.3333 4 8.33333 4 8.33333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\" /><path d=\"M12 3.66667C12 3.66667 9.05405 7.66665 8 7.66666C6.94593 7.66667 4 3.66667 4 3.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\" /></svg>"
+        },
+        {
+          "name": "Meta",
+          "svg": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\" /><path d=\"M12 8C12 10.2091 10.2091 12 8 12C5.79086 12 4 10.2091 4 8C4 5.79086 5.79086 4 8 4C10.2091 4 12 5.79086 12 8Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\" /><path d=\"M9.33333 8C9.33333 8.73638 8.73638 9.33333 8 9.33333C7.26362 9.33333 6.66667 8.73638 6.66667 8C6.66667 7.26362 7.26362 6.66667 8 6.66667C8.73638 6.66667 9.33333 7.26362 9.33333 8Z\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\" /></svg>"
+        }
+      ]
     }
   ]
 }
