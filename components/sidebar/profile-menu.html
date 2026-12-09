@@ -1,0 +1,207 @@
+<style>
+  /* Dropdown do perfil: fundo SurfaceContainerLowest, borda e divisórias Outline */
+  .side-profile-menu {
+    display: flex;
+    width: 237px;
+    flex-direction: column;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    background: #000;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.01),
+      0 2px 4px rgba(0, 0, 0, 0.01);
+    color: #fff;
+    font-family: "Public Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-align: left;
+  }
+  .side-profile-menu * {
+    box-sizing: border-box;
+  }
+  .side-profile-menu button {
+    margin: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
+  }
+  .side-profile-menu button:focus-visible {
+    outline: 2px solid #5fddd3;
+    outline-offset: -2px;
+  }
+  .side-profile-menu svg {
+    display: block;
+    flex: none;
+  }
+  .side-profile-menu .group {
+    display: flex;
+    padding: 8px;
+    flex-direction: column;
+  }
+  .side-profile-menu .group + .group {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  /* Cabeçalho: avatar de 24px, nome e e-mail */
+  .side-profile-menu .head {
+    display: flex;
+    padding: 8px;
+    align-items: center;
+    gap: 8px;
+  }
+  .side-profile-menu .head img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+  .side-profile-menu .head span {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+  }
+  /* Linhas: 34px de altura, ícone de 16px e texto de 10px */
+  .side-profile-menu .row {
+    display: flex;
+    width: 100%;
+    min-height: 34px;
+    padding: 4px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    font-size: 10px;
+  }
+  .side-profile-menu button.row:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .side-profile-menu .row > span {
+    flex: 1;
+  }
+  .side-profile-menu .logout {
+    font-size: 12px;
+  }
+
+  /* Tema: seletor Dark/Light com o destaque Primary deslizando */
+  .side-profile-menu .theme {
+    position: relative;
+    display: flex;
+    padding: 4px;
+    align-items: center;
+    isolation: isolate;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .side-profile-menu .theme button {
+    display: flex;
+    padding: 2px 8px;
+    align-items: center;
+    gap: 4px;
+    border-radius: 12px;
+    font-size: 10px;
+    line-height: normal;
+    transition: color 0.2s;
+  }
+  .side-profile-menu .theme button[aria-checked="true"] {
+    color: #0a181c;
+  }
+  .side-profile-menu .thumb {
+    position: absolute;
+    z-index: -1;
+    top: 4px;
+    left: 4px;
+    width: 58px;
+    height: 20px;
+    border-radius: 12px;
+    background: #5fddd3;
+    transition:
+      transform 0.25s cubic-bezier(0.2, 0, 0, 1),
+      width 0.25s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* Light mode (provisório) */
+  [data-theme="light"] .side-profile-menu {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: #fff;
+    color: #000;
+  }
+  [data-theme="light"] .side-profile-menu .group + .group {
+    border-top-color: rgba(0, 0, 0, 0.15);
+  }
+  [data-theme="light"] .side-profile-menu button.row:hover {
+    background: rgba(0, 0, 0, 0.06);
+  }
+  [data-theme="light"] .side-profile-menu .theme {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.03);
+  }
+</style>
+<div class="side-profile-menu" role="menu" aria-label="Perfil">
+  <div class="group">
+    <div class="head">
+      <img src="components/Avatar/caio-goulart.jpg" alt="" />
+      <span><span>{{name}}</span><span>{{email}}</span></span>
+    </div>
+  </div>
+  <div class="group">
+    <button class="row" type="button" role="menuitem">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12.6667 14V12.6667C12.6667 11.9594 12.3857 11.2811 11.8856 10.781C11.3855 10.281 10.7072 10 10 10H6C5.29276 10 4.61448 10.281 4.11438 10.781C3.61428 11.2811 3.33333 11.9594 3.33333 12.6667V14" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10.6667 4.66667C10.6667 6.13943 9.47276 7.33333 8 7.33333C6.52724 7.33333 5.33333 6.13943 5.33333 4.66667C5.33333 3.19391 6.52724 2 8 2C9.47276 2 10.6667 3.19391 10.6667 4.66667Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+      <span>Ver perfil</span>
+    </button>
+    <button class="row" type="button" role="menuitem">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.44733 2.75733C6.48407 2.37089 6.66356 2.01203 6.95073 1.75085C7.23791 1.48968 7.61215 1.34495 8.00033 1.34495C8.38852 1.34495 8.76275 1.48968 9.04993 1.75085C9.33711 2.01203 9.5166 2.37089 9.55333 2.75733C9.57541 3.00697 9.65731 3.24761 9.79209 3.45889C9.92687 3.67017 10.1106 3.84587 10.3276 3.97112C10.5447 4.09636 10.7888 4.16747 11.0391 4.17841C11.2895 4.18936 11.5388 4.13982 11.766 4.034C12.1187 3.87385 12.5184 3.85068 12.8873 3.96899C13.2562 4.0873 13.5679 4.33863 13.7617 4.67407C13.9555 5.00951 14.0175 5.40505 13.9358 5.78371C13.854 6.16238 13.6343 6.49708 13.3193 6.72267C13.1143 6.86656 12.9468 7.05774 12.8313 7.28002C12.7157 7.50229 12.6554 7.74914 12.6554 7.99967C12.6554 8.2502 12.7157 8.49704 12.8313 8.71932C12.9468 8.94159 13.1143 9.13277 13.3193 9.27667C13.6343 9.50226 13.854 9.83695 13.9358 10.2156C14.0175 10.5943 13.9555 10.9898 13.7617 11.3253C13.5679 11.6607 13.2562 11.912 12.8873 12.0303C12.5184 12.1487 12.1187 12.1255 11.766 11.9653C11.5388 11.8595 11.2895 11.81 11.0391 11.8209C10.7888 11.8319 10.5447 11.903 10.3276 12.0282C10.1106 12.1535 9.92687 12.3292 9.79209 12.5404C9.65731 12.7517 9.57541 12.9924 9.55333 13.242C9.5166 13.6284 9.33711 13.9873 9.04993 14.2485C8.76275 14.5097 8.38852 14.6544 8.00033 14.6544C7.61215 14.6544 7.23791 14.5097 6.95073 14.2485C6.66356 13.9873 6.48407 13.6284 6.44733 13.242C6.4253 12.9923 6.3434 12.7515 6.20858 12.5402C6.07376 12.3288 5.88998 12.1531 5.67282 12.0278C5.45566 11.9026 5.21151 11.8315 4.96105 11.8206C4.71059 11.8097 4.4612 11.8594 4.234 11.9653C3.88126 12.1255 3.48155 12.1487 3.11267 12.0303C2.74378 11.912 2.43211 11.6607 2.23832 11.3253C2.04453 10.9898 1.98248 10.5943 2.06424 10.2156C2.146 9.83695 2.36573 9.50226 2.68067 9.27667C2.88575 9.13277 3.05315 8.94159 3.16873 8.71932C3.2843 8.49704 3.34464 8.2502 3.34464 7.99967C3.34464 7.74914 3.2843 7.50229 3.16873 7.28002C3.05315 7.05774 2.88575 6.86656 2.68067 6.72267C2.36618 6.49696 2.14683 6.1624 2.06527 5.78399C1.9837 5.40558 2.04574 5.01036 2.23932 4.67514C2.43291 4.33992 2.74421 4.08865 3.11273 3.97016C3.48125 3.85167 3.88066 3.87442 4.23333 4.034C4.46051 4.13982 4.70983 4.18936 4.9602 4.17841C5.21057 4.16747 5.45462 4.09636 5.67169 3.97112C5.88876 3.84587 6.07246 3.67017 6.20724 3.45889C6.34203 3.24761 6.42392 3.00697 6.446 2.75733" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6C9.10457 6 10 6.89543 10 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+      <span>Configurações</span>
+    </button>
+    <div class="row">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 1.33333V2.66667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M9.89133 10.9233C9.72711 11.6161 9.38095 12.2525 8.8886 12.7668C8.39625 13.2811 7.77555 13.6546 7.0906 13.8489C6.40564 14.0432 5.68124 14.0511 4.9922 13.8718C4.30316 13.6926 3.67444 13.3327 3.17097 12.8293C2.66749 12.3259 2.30751 11.6972 2.12817 11.0082C1.94884 10.3192 1.95666 9.59479 2.15082 8.90981C2.34499 8.22482 2.71846 7.60408 3.23269 7.11166C3.74691 6.61924 4.38325 6.27299 5.076 6.10867C5.492 6.01067 5.72267 6.54867 5.55267 6.94067C5.34045 7.43127 5.28057 7.97432 5.3808 8.49937C5.48102 9.02442 5.73672 9.50723 6.11473 9.88516C6.49274 10.2631 6.9756 10.5187 7.50066 10.6188C8.02573 10.719 8.56877 10.659 9.05933 10.4467C9.452 10.2767 9.99 10.5067 9.89133 10.9233Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10.6667 8C10.6667 7.29276 10.3857 6.61448 9.88562 6.11438C9.38552 5.61428 8.70724 5.33333 8 5.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12.6667 3.33333L11.8293 4.17067" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M13.3333 8H14.6667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+      <span>Tema</span>
+      <span class="theme" role="radiogroup" aria-label="Tema" style="flex: none">
+        <button type="button" role="radio" aria-checked="{{#theme_Dark}}true{{/theme_Dark}}{{^theme_Dark}}false{{/theme_Dark}}">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M13.99 8.324C13.9275 9.48143 13.5311 10.596 12.8487 11.5329C12.1663 12.4699 11.2271 13.1891 10.1447 13.6037C9.06224 14.0183 7.88288 14.1104 6.74918 13.869C5.61548 13.6276 4.57597 13.063 3.75631 12.2434C2.93664 11.4239 2.37192 10.3844 2.13041 9.25074C1.8889 8.11706 1.98093 6.9377 2.39538 5.85521C2.80984 4.77272 3.52897 3.83346 4.46585 3.15096C5.40273 2.46846 6.51724 2.07194 7.67467 2.00933C7.94467 1.99467 8.086 2.316 7.94267 2.54467C7.46326 3.3117 7.25798 4.21858 7.36033 5.1173C7.46268 6.01602 7.86661 6.85352 8.50621 7.49312C9.14581 8.13272 9.98331 8.53665 10.882 8.639C11.7808 8.74135 12.6876 8.53607 13.4547 8.05667C13.684 7.91333 14.0047 8.054 13.99 8.324Z" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+          Dark
+        </button>
+        <button type="button" role="radio" aria-checked="{{#theme_Light}}true{{/theme_Light}}{{^theme_Light}}false{{/theme_Light}}">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10.6667 8C10.6667 9.47276 9.47276 10.6667 8 10.6667C6.52724 10.6667 5.33333 9.47276 5.33333 8C5.33333 6.52724 6.52724 5.33333 8 5.33333C9.47276 5.33333 10.6667 6.52724 10.6667 8Z" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8 2.66667H8.00667" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M13.3333 8H13.34" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8 13.3333H8.00667" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M2.66667 8H2.67333" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M11.7713 4.22867H11.778" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M11.7713 11.7713H11.778" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M4.22867 11.7713H4.23533" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M4.22867 4.22867H4.23533" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+          Light
+        </button>
+        <span class="thumb"></span>
+      </span>
+    </div>
+  </div>
+  <div class="group">
+    <button class="row logout" type="button" role="menuitem">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10.6667 11.3333L14 8L10.6667 4.66667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M14 8H6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M6 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V3.33333C2 2.97971 2.14048 2.64057 2.39052 2.39052C2.64057 2.14048 2.97971 2 3.33333 2H6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+      <span>Sair</span>
+    </button>
+  </div>
+</div>
+<script>
+  // Tema: o destaque desliza até a opção escolhida (só visual, não troca o tema).
+  document.querySelectorAll(".side-profile-menu:not([data-ready])").forEach(function (menu) {
+    menu.dataset.ready = "";
+    var theme = menu.querySelector(".theme");
+    var thumb = theme.querySelector(".thumb");
+    function place() {
+      var on = theme.querySelector('[aria-checked="true"]');
+      if (!on.offsetWidth) return;
+      thumb.style.width = on.offsetWidth + "px";
+      thumb.style.transform = "translateX(" + (on.offsetLeft - 4) + "px)";
+    }
+    theme.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        theme.querySelectorAll("button").forEach(function (x) {
+          x.setAttribute("aria-checked", x === b);
+        });
+        place();
+      });
+    });
+    place();
+  });
+</script>

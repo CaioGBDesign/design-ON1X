@@ -1,0 +1,97 @@
+<style>
+  /* Submenu item do sidebar: marcador (ponto ou traço) e o destaque só no texto */
+  .side-sub {
+    display: flex;
+    width: 100%;
+    margin: 0;
+    padding: 4px 0 4px 8px;
+    align-items: stretch;
+    gap: 8px;
+    box-sizing: border-box;
+    border: 0;
+    background: none;
+    color: #717171;
+    font-family: "Public Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .side-sub:focus-visible {
+    outline: 2px solid #5fddd3;
+    outline-offset: -2px;
+    border-radius: 8px;
+  }
+  .side-sub .dot {
+    display: block;
+    flex: none;
+    align-self: center;
+    color: var(--dot);
+  }
+  /* Traço: linha vertical OnSurfaceVariant 20% na altura toda do item */
+  .side-sub .line {
+    position: relative;
+    width: 16px;
+    flex: none;
+    margin: -4px 0;
+  }
+  .side-sub .line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 7.5px;
+    width: 1px;
+    background: #717171;
+    opacity: 0.2;
+  }
+  .side-sub span {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+    border-radius: 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition:
+      background 0.15s,
+      color 0.15s;
+  }
+  .side-sub:hover span {
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+  }
+  .side-sub.active span {
+    background: rgba(43, 100, 96, 0.15);
+    color: #fff;
+  }
+
+  /* Light mode (provisório) */
+  [data-theme="light"] .side-sub:hover span {
+    background: rgba(0, 0, 0, 0.04);
+    color: #000;
+  }
+  [data-theme="light"] .side-sub.active span {
+    background: rgba(10, 24, 28, 0.05);
+    color: #0a181c;
+  }
+</style>
+<button
+  class="side-sub{{#active}} active{{/active}}"
+  type="button"
+  style="--dot: {{#dotColor_Turquesa}}#5fddd3{{/dotColor_Turquesa}}{{#dotColor_Cinzaesverdeado}}#84afaf{{/dotColor_Cinzaesverdeado}}{{#dotColor_Laranja}}#ffa71c{{/dotColor_Laranja}}{{#dotColor_Verde}}#8dd56f{{/dotColor_Verde}}{{#dotColor_Lils}}#b684d4{{/dotColor_Lils}}"
+>
+  {{#marker_Ponto}}<svg class="dot" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>{{/marker_Ponto}}
+  {{#marker_Trao}}<i class="line" aria-hidden="true"></i>{{/marker_Trao}}
+  <span>{{label}}</span>
+</button>
+<script>
+  // Clicar alterna o estado ativo, para ver os dois estados.
+  document.querySelectorAll(".side-sub:not([data-ready])").forEach(function (b) {
+    b.dataset.ready = "";
+    b.addEventListener("click", function () { b.classList.toggle("active"); });
+  });
+</script>

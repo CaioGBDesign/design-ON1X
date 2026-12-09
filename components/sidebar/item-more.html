@@ -1,0 +1,63 @@
+<style>
+  /* Ver mais do sidebar: abre e fecha os subitens; aberto, o chevron aponta para baixo */
+  .side-more {
+    display: flex;
+    width: 100%;
+    margin: 0;
+    padding: 8px;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: #fff;
+    font-family: "Public Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+    text-align: left;
+    cursor: pointer;
+  }
+  /* Botão que abre mais opções não tem fundo, nem no hover */
+  .side-more:focus-visible {
+    outline: 2px solid #5fddd3;
+    outline-offset: -2px;
+  }
+  .side-more svg {
+    display: block;
+    flex: none;
+  }
+  .side-more span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .side-more .chevron {
+    transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .side-more[aria-expanded="false"] .chevron {
+    transform: rotate(-90deg);
+  }
+
+  /* Light mode (provisório) */
+  [data-theme="light"] .side-more {
+    color: #000;
+  }
+</style>
+<button class="side-more" type="button" aria-expanded="{{#active}}true{{/active}}{{^active}}false{{/active}}">
+  {{#icon}}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3.33333 8H12.6667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M8 3.33333V12.6667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>{{/icon}}
+  <span>{{label}}</span>
+  <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6L8 10L12 6" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>
+</button>
+<script>
+  document.querySelectorAll(".side-more:not([data-ready])").forEach(function (b) {
+    b.dataset.ready = "";
+    b.addEventListener("click", function () {
+      b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true");
+    });
+  });
+</script>

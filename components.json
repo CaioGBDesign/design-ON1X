@@ -3934,6 +3934,433 @@
     }
   },
   {
+    "id": "sidebar-default",
+    "name": "Default",
+    "category": "Sidebar",
+    "file": "components/sidebar/sidebar.html",
+    "description": "Menu lateral completo: header com logo e selo Premium, sessões Principais e Avançado, Fluxo de caixa com subitens (traço), Ver mais com subitens e perfil no rodapé. Clicar num item o torna ativo, Ver mais abre e fecha os subitens e o perfil abre o dropdown. O botão de recolher ainda não tem função. Ocupa a altura do container, com mínimo de 640px.",
+    "knobs": [
+      {
+        "name": "brand",
+        "label": "Nome do produto",
+        "type": "text",
+        "default": "S1NC"
+      },
+      {
+        "name": "premium",
+        "label": "Selo Premium",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "premiumText",
+        "label": "Texto do selo",
+        "type": "text",
+        "default": "Premium",
+        "hideLabel": true
+      },
+      {
+        "name": "mainLabel",
+        "label": "Label da 1ª sessão",
+        "type": "text",
+        "default": "Principais"
+      },
+      {
+        "name": "menu1",
+        "label": "1º item",
+        "type": "text",
+        "default": "Home"
+      },
+      {
+        "name": "menu2",
+        "label": "2º item",
+        "type": "text",
+        "default": "Fluxo de caixa"
+      },
+      {
+        "name": "cashOpen",
+        "label": "Subitens do 2º item abertos",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "cashSubs",
+        "label": "Adicionar subitem ao 2º item",
+        "type": "list",
+        "default": [
+          {
+            "n": 1,
+            "show": true,
+            "text": "Extrato"
+          },
+          {
+            "n": 2,
+            "show": true,
+            "text": "Cartão de crédito"
+          },
+          {
+            "n": 3,
+            "show": true,
+            "text": "Recorrência"
+          },
+          {
+            "n": 4,
+            "show": true,
+            "text": "Planejamento"
+          }
+        ],
+        "start": 1,
+        "itemLabel": "{n}º subitem do 2º item",
+        "itemText": "Subitem"
+      },
+      {
+        "name": "menu3",
+        "label": "3º item",
+        "type": "text",
+        "default": "Planejamento financeiro"
+      },
+      {
+        "name": "menu4",
+        "label": "4º item",
+        "type": "text",
+        "default": "Seu patrimônio"
+      },
+      {
+        "name": "advancedLabel",
+        "label": "Label da 2ª sessão",
+        "type": "text",
+        "default": "Avançado"
+      },
+      {
+        "name": "moreOpen",
+        "label": "Ver mais aberto",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "moreText",
+        "label": "Texto do Ver mais",
+        "type": "text",
+        "default": "Ver mais",
+        "hideLabel": true
+      },
+      {
+        "name": "submenus",
+        "label": "Adicionar subitem",
+        "type": "list",
+        "default": [
+          {
+            "n": 1,
+            "show": true,
+            "text": "submenu"
+          },
+          {
+            "n": 2,
+            "show": true,
+            "text": "Proteção pessoal e familiar"
+          },
+          {
+            "n": 3,
+            "show": true,
+            "text": "Reserva de emergência"
+          },
+          {
+            "n": 4,
+            "show": true,
+            "text": "Aposentadoria"
+          },
+          {
+            "n": 5,
+            "show": true,
+            "text": "Estratégia PGBL para IRPF"
+          }
+        ],
+        "start": 1,
+        "itemLabel": "{n}º subitem",
+        "itemText": "Subitem"
+      },
+      {
+        "name": "active",
+        "label": "Item ativo",
+        "type": "select",
+        "options": [
+          "Menu 1",
+          "Menu 2",
+          "Menu 2.1",
+          "Menu 2.2",
+          "Menu 2.3",
+          "Menu 2.4",
+          "Menu 3",
+          "Menu 4",
+          "Submenu 1",
+          "Submenu 2",
+          "Submenu 3",
+          "Submenu 4",
+          "Submenu 5",
+          "Nenhum"
+        ],
+        "default": "Menu 2.1"
+      },
+      {
+        "name": "name",
+        "label": "Nome",
+        "type": "text",
+        "default": "Caio Goulart"
+      },
+      {
+        "name": "email",
+        "label": "E-mail",
+        "type": "text",
+        "default": "caio@w1.com.br"
+      },
+      {
+        "name": "menuOpen",
+        "label": "Dropdown do perfil aberto",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "theme",
+        "label": "Tema selecionado",
+        "type": "select",
+        "options": [
+          "Dark",
+          "Light"
+        ],
+        "default": "Dark"
+      }
+    ],
+    "grid": {
+      "title": "Sidebar",
+      "group": "Navegação"
+    }
+  },
+  {
+    "id": "sidebar-item-menu",
+    "name": "Menu item",
+    "category": "Sidebar / Itens",
+    "file": "components/sidebar/item-menu.html",
+    "description": "Item da sessão de menus do sidebar: ícone e texto em OnSurfaceVariant; ativo com fundo PrimaryContainer e texto branco. Clicar alterna o estado.",
+    "knobs": [
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "iconName",
+        "label": "Qual ícone",
+        "type": "select",
+        "options": [
+          "Home",
+          "Fluxo de caixa",
+          "Planejamento",
+          "Patrimônio"
+        ],
+        "default": "Home",
+        "when": "icon"
+      },
+      {
+        "name": "label",
+        "label": "Texto",
+        "type": "text",
+        "default": "Home"
+      },
+      {
+        "name": "active",
+        "label": "Ativo",
+        "type": "toggle",
+        "default": false
+      }
+    ],
+    "grid": {
+      "title": "Itens do sidebar",
+      "group": "Navegação",
+      "options": [
+        {
+          "id": "sidebar-item-menu",
+          "label": "Menu item"
+        },
+        {
+          "id": "sidebar-item-submenu",
+          "label": "Submenu item"
+        },
+        {
+          "id": "sidebar-item-more",
+          "label": "Ver mais"
+        }
+      ],
+      "state": {
+        "knob": "active",
+        "label": "Estado",
+        "options": [
+          {
+            "value": false,
+            "label": "Normal",
+            "hideInLabel": true
+          },
+          {
+            "value": true,
+            "label": "Ativo"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sidebar-item-submenu",
+    "name": "Submenu item",
+    "category": "Sidebar / Itens",
+    "file": "components/sidebar/item-submenu.html",
+    "description": "Subitem do sidebar, abaixo do Ver mais: marcador (ponto colorido ou traço) e o destaque PrimaryContainer só no texto. Clicar alterna o estado.",
+    "knobs": [
+      {
+        "name": "marker",
+        "label": "Marcador",
+        "type": "select",
+        "options": [
+          "Ponto",
+          "Traço"
+        ],
+        "default": "Ponto"
+      },
+      {
+        "name": "dotColor",
+        "label": "Cor do ponto",
+        "type": "select",
+        "options": [
+          "Turquesa",
+          "Cinza esverdeado",
+          "Laranja",
+          "Verde",
+          "Lilás"
+        ],
+        "default": "Turquesa"
+      },
+      {
+        "name": "label",
+        "label": "Texto",
+        "type": "text",
+        "default": "submenu"
+      },
+      {
+        "name": "active",
+        "label": "Ativo",
+        "type": "toggle",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "sidebar-item-more",
+    "name": "Ver mais",
+    "category": "Sidebar / Itens",
+    "file": "components/sidebar/item-more.html",
+    "description": "Ver mais do sidebar: ícone +, texto e chevron. Aberto, o chevron aponta para baixo; fechado, para a direita. Clicar alterna.",
+    "knobs": [
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "label",
+        "label": "Texto",
+        "type": "text",
+        "default": "Ver mais"
+      },
+      {
+        "name": "active",
+        "label": "Aberto",
+        "type": "toggle",
+        "default": false
+      }
+    ]
+  },
+  {
+    "id": "sidebar-profile",
+    "name": "Perfil",
+    "category": "Sidebar",
+    "file": "components/sidebar/profile.html",
+    "description": "Perfil do rodapé do sidebar: avatar, nome, e-mail e seta. Ativo (com o dropdown aberto) ganha fundo PrimaryContainer. Clicar alterna o estado.",
+    "knobs": [
+      {
+        "name": "name",
+        "label": "Nome",
+        "type": "text",
+        "default": "Caio Goulart"
+      },
+      {
+        "name": "email",
+        "label": "E-mail",
+        "type": "text",
+        "default": "caio@w1.com.br"
+      },
+      {
+        "name": "active",
+        "label": "Ativo",
+        "type": "toggle",
+        "default": false
+      }
+    ],
+    "grid": {
+      "title": "Perfil",
+      "group": "Navegação",
+      "state": {
+        "knob": "active",
+        "label": "Estado",
+        "options": [
+          {
+            "value": false,
+            "label": "Normal",
+            "hideInLabel": true
+          },
+          {
+            "value": true,
+            "label": "Ativo"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "sidebar-profile-menu",
+    "name": "Dropdown do perfil",
+    "category": "Sidebar",
+    "file": "components/sidebar/profile-menu.html",
+    "description": "Dropdown que abre pelo perfil do sidebar: cabeçalho com avatar, nome e e-mail, Ver perfil, Configurações, seletor de tema Dark/Light e Sair. O seletor só troca o destaque, não muda o tema.",
+    "knobs": [
+      {
+        "name": "name",
+        "label": "Nome",
+        "type": "text",
+        "default": "Caio Goulart"
+      },
+      {
+        "name": "email",
+        "label": "E-mail",
+        "type": "text",
+        "default": "caio@w1.com.br"
+      },
+      {
+        "name": "theme",
+        "label": "Tema selecionado",
+        "type": "select",
+        "options": [
+          "Dark",
+          "Light"
+        ],
+        "default": "Dark"
+      }
+    ],
+    "grid": {
+      "title": "Dropdown do perfil",
+      "group": "Navegação"
+    }
+  },
+  {
     "id": "scrollbar-vertical",
     "name": "Vertical",
     "category": "Scrollbar",
@@ -4857,260 +5284,6 @@
     ]
   },
   {
-    "id": "drawer-default",
-    "name": "Default",
-    "category": "Drawer",
-    "file": "components/drawer/default.html",
-    "description": "Drawer lateral com cabeçalho (título e fechar), corpo com seções de campos e rodapé com os botões à direita. As linhas seguem ícone, rótulo e campo de 190px (Input text ou Select); campos obrigatórios levam * na cor Error. Também tem toggle, anotações e o card de aviso da Tabela Informações. Sem funções por enquanto; na tela, fixe-o a 8px das bordas.",
-    "knobs": [
-      {
-        "name": "title",
-        "label": "Título",
-        "type": "text",
-        "default": "Iniciar cadastro de novo contato"
-      },
-      {
-        "name": "close",
-        "label": "Botão fechar",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "section1",
-        "label": "Título da seção 1",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "section1Text",
-        "label": "Título da seção 1",
-        "type": "text",
-        "default": "Dados do contato",
-        "hideLabel": true
-      },
-      {
-        "name": "rowName",
-        "label": "Nome",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "rowNameLabel",
-        "label": "Nome",
-        "type": "text",
-        "default": "Nome",
-        "hideLabel": true
-      },
-      {
-        "name": "rowCpf",
-        "label": "CPF",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "rowCpfLabel",
-        "label": "CPF",
-        "type": "text",
-        "default": "CPF",
-        "hideLabel": true
-      },
-      {
-        "name": "rowGender",
-        "label": "Gênero",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "rowGenderLabel",
-        "label": "Gênero",
-        "type": "text",
-        "default": "Gênero",
-        "hideLabel": true
-      },
-      {
-        "name": "rowConsultant",
-        "label": "Consultor",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "rowConsultantLabel",
-        "label": "Consultor",
-        "type": "text",
-        "default": "Consultor",
-        "hideLabel": true
-      },
-      {
-        "name": "rowPhone",
-        "label": "Celular",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "rowPhoneLabel",
-        "label": "Celular",
-        "type": "text",
-        "default": "Celular",
-        "hideLabel": true
-      },
-      {
-        "name": "rowEmail",
-        "label": "E-mail",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "rowEmailLabel",
-        "label": "E-mail",
-        "type": "text",
-        "default": "E-mail",
-        "hideLabel": true
-      },
-      {
-        "name": "rowStatus",
-        "label": "Status Quente/Frio",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "rowStatusLabel",
-        "label": "Status Quente/Frio",
-        "type": "text",
-        "default": "Status Quente/Frio",
-        "hideLabel": true
-      },
-      {
-        "name": "section2",
-        "label": "Seção 2",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "section2Title",
-        "label": "Título da seção 2",
-        "type": "toggle",
-        "default": true,
-        "when": "section2"
-      },
-      {
-        "name": "section2Text",
-        "label": "Título da seção 2",
-        "type": "text",
-        "default": "Preferências",
-        "hideLabel": true,
-        "when": "section2"
-      },
-      {
-        "name": "favoriteLabel",
-        "label": "Rótulo do toggle",
-        "type": "text",
-        "default": "Favoritar contato",
-        "when": "section2"
-      },
-      {
-        "name": "favoriteOn",
-        "label": "Toggle ligado",
-        "type": "toggle",
-        "default": true,
-        "when": "section2"
-      },
-      {
-        "name": "navRow",
-        "label": "Botão de etapa",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "navLabel",
-        "label": "Botão de etapa",
-        "type": "text",
-        "default": "Categorias",
-        "hideLabel": true
-      },
-      {
-        "name": "startCategories",
-        "label": "Abrir na etapa 2",
-        "type": "toggle",
-        "default": false,
-        "when": "navRow"
-      },
-      {
-        "name": "notes",
-        "label": "Anotações",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "notesLabel",
-        "label": "Anotações",
-        "type": "text",
-        "default": "Anotações",
-        "hideLabel": true
-      },
-      {
-        "name": "notesPlaceholder",
-        "label": "Placeholder das anotações",
-        "type": "text",
-        "default": "Anotações sobre o contato",
-        "when": "notes"
-      },
-      {
-        "name": "alert",
-        "label": "Card de aviso",
-        "type": "toggle",
-        "default": false
-      },
-      {
-        "name": "alertTitle",
-        "label": "Card de aviso",
-        "type": "text",
-        "default": "Esse celular já consta em nossa lista",
-        "hideLabel": true
-      },
-      {
-        "name": "footer",
-        "label": "Rodapé",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "cancel",
-        "label": "Botão cancelar",
-        "type": "toggle",
-        "default": true,
-        "when": "footer"
-      },
-      {
-        "name": "cancelText",
-        "label": "Botão cancelar",
-        "type": "text",
-        "default": "Cancelar",
-        "hideLabel": true,
-        "when": "footer"
-      },
-      {
-        "name": "confirm",
-        "label": "Botão confirmar",
-        "type": "toggle",
-        "default": true,
-        "when": "footer"
-      },
-      {
-        "name": "confirmText",
-        "label": "Botão confirmar",
-        "type": "text",
-        "default": "Confirmar",
-        "hideLabel": true,
-        "when": "footer"
-      }
-    ],
-    "grid": {
-      "title": "Drawer",
-      "group": "Exibição",
-      "wide": true
-    }
-  },
-  {
     "id": "upload-horizontal",
     "name": "Horizontal",
     "category": "Upload",
@@ -5475,5 +5648,259 @@
         "default": true
       }
     ]
+  },
+  {
+    "id": "drawer-default",
+    "name": "Default",
+    "category": "Drawer",
+    "file": "components/drawer/default.html",
+    "description": "Drawer lateral com cabeçalho (título e fechar), corpo com seções de campos e rodapé com os botões à direita. As linhas seguem ícone, rótulo e campo de 190px (Input text ou Select); campos obrigatórios levam * na cor Error. Também tem toggle, anotações e o card de aviso da Tabela Informações. Sem funções por enquanto; na tela, fixe-o a 8px das bordas.",
+    "knobs": [
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "text",
+        "default": "Iniciar cadastro de novo contato"
+      },
+      {
+        "name": "close",
+        "label": "Botão fechar",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "section1",
+        "label": "Título da seção 1",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "section1Text",
+        "label": "Título da seção 1",
+        "type": "text",
+        "default": "Dados do contato",
+        "hideLabel": true
+      },
+      {
+        "name": "rowName",
+        "label": "Nome",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowNameLabel",
+        "label": "Nome",
+        "type": "text",
+        "default": "Nome",
+        "hideLabel": true
+      },
+      {
+        "name": "rowCpf",
+        "label": "CPF",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowCpfLabel",
+        "label": "CPF",
+        "type": "text",
+        "default": "CPF",
+        "hideLabel": true
+      },
+      {
+        "name": "rowGender",
+        "label": "Gênero",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowGenderLabel",
+        "label": "Gênero",
+        "type": "text",
+        "default": "Gênero",
+        "hideLabel": true
+      },
+      {
+        "name": "rowConsultant",
+        "label": "Consultor",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowConsultantLabel",
+        "label": "Consultor",
+        "type": "text",
+        "default": "Consultor",
+        "hideLabel": true
+      },
+      {
+        "name": "rowPhone",
+        "label": "Celular",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowPhoneLabel",
+        "label": "Celular",
+        "type": "text",
+        "default": "Celular",
+        "hideLabel": true
+      },
+      {
+        "name": "rowEmail",
+        "label": "E-mail",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowEmailLabel",
+        "label": "E-mail",
+        "type": "text",
+        "default": "E-mail",
+        "hideLabel": true
+      },
+      {
+        "name": "rowStatus",
+        "label": "Status Quente/Frio",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "rowStatusLabel",
+        "label": "Status Quente/Frio",
+        "type": "text",
+        "default": "Status Quente/Frio",
+        "hideLabel": true
+      },
+      {
+        "name": "section2",
+        "label": "Seção 2",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "section2Title",
+        "label": "Título da seção 2",
+        "type": "toggle",
+        "default": true,
+        "when": "section2"
+      },
+      {
+        "name": "section2Text",
+        "label": "Título da seção 2",
+        "type": "text",
+        "default": "Preferências",
+        "hideLabel": true,
+        "when": "section2"
+      },
+      {
+        "name": "favoriteLabel",
+        "label": "Rótulo do toggle",
+        "type": "text",
+        "default": "Favoritar contato",
+        "when": "section2"
+      },
+      {
+        "name": "favoriteOn",
+        "label": "Toggle ligado",
+        "type": "toggle",
+        "default": true,
+        "when": "section2"
+      },
+      {
+        "name": "navRow",
+        "label": "Botão de etapa",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "navLabel",
+        "label": "Botão de etapa",
+        "type": "text",
+        "default": "Categorias",
+        "hideLabel": true
+      },
+      {
+        "name": "startCategories",
+        "label": "Abrir na etapa 2",
+        "type": "toggle",
+        "default": false,
+        "when": "navRow"
+      },
+      {
+        "name": "notes",
+        "label": "Anotações",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "notesLabel",
+        "label": "Anotações",
+        "type": "text",
+        "default": "Anotações",
+        "hideLabel": true
+      },
+      {
+        "name": "notesPlaceholder",
+        "label": "Placeholder das anotações",
+        "type": "text",
+        "default": "Anotações sobre o contato",
+        "when": "notes"
+      },
+      {
+        "name": "alert",
+        "label": "Card de aviso",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "name": "alertTitle",
+        "label": "Card de aviso",
+        "type": "text",
+        "default": "Esse celular já consta em nossa lista",
+        "hideLabel": true
+      },
+      {
+        "name": "footer",
+        "label": "Rodapé",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "cancel",
+        "label": "Botão cancelar",
+        "type": "toggle",
+        "default": true,
+        "when": "footer"
+      },
+      {
+        "name": "cancelText",
+        "label": "Botão cancelar",
+        "type": "text",
+        "default": "Cancelar",
+        "hideLabel": true,
+        "when": "footer"
+      },
+      {
+        "name": "confirm",
+        "label": "Botão confirmar",
+        "type": "toggle",
+        "default": true,
+        "when": "footer"
+      },
+      {
+        "name": "confirmText",
+        "label": "Botão confirmar",
+        "type": "text",
+        "default": "Confirmar",
+        "hideLabel": true,
+        "when": "footer"
+      }
+    ],
+    "grid": {
+      "title": "Drawer",
+      "group": "Exibição",
+      "wide": true
+    }
   }
 ]

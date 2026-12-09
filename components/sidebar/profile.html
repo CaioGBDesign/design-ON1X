@@ -1,0 +1,90 @@
+<style>
+  /* Perfil do sidebar: avatar, nome, e-mail e seta; ativo com PrimaryContainer */
+  .side-profile {
+    display: flex;
+    width: 100%;
+    margin: 0;
+    padding: 8px;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: #fff;
+    font-family: "Public Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .side-profile:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .side-profile:focus-visible {
+    outline: 2px solid #5fddd3;
+    outline-offset: -2px;
+  }
+  .side-profile.active {
+    background: rgba(43, 100, 96, 0.15);
+  }
+  .side-profile img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  .side-profile .person {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+  }
+  .side-profile b,
+  .side-profile small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .side-profile b {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+  .side-profile small {
+    font-size: 12px;
+  }
+  .side-profile svg {
+    display: block;
+    flex: none;
+  }
+
+  /* Light mode (provisório) */
+  [data-theme="light"] .side-profile {
+    color: #000;
+  }
+  [data-theme="light"] .side-profile:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+  [data-theme="light"] .side-profile.active {
+    background: rgba(10, 24, 28, 0.05);
+    color: #0a181c;
+  }
+</style>
+<button class="side-profile{{#active}} active{{/active}}" type="button">
+  <img src="components/Avatar/caio-goulart.jpg" alt="" />
+  <span class="person"><b>{{name}}</b><small>{{email}}</small></span>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(90 8 8)"><path d="M6 4.66667L2.66667 8L6 11.3333" stroke-width="0.666667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M10 4.66667L13.3333 8L10 11.3333" stroke-width="0.666667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></g></svg>
+</button>
+<script>
+  // Clicar alterna o estado ativo, para ver os dois estados.
+  document.querySelectorAll(".side-profile:not([data-ready])").forEach(function (b) {
+    b.dataset.ready = "";
+    b.addEventListener("click", function () { b.classList.toggle("active"); });
+  });
+</script>
