@@ -308,25 +308,27 @@
     font-size: 12px;
   }
 
-  /* Dropdown do perfil: abre acima do perfil */
+  /* Dropdown do perfil: abre ao lado do sidebar, 4px depois da borda direita,
+     com a base alinhada à base do botão do perfil */
   .side-nav .sn-menu-profile {
     position: absolute;
     z-index: 10;
-    bottom: calc(100% - 4px);
-    left: 8px;
+    bottom: 8px;
+    left: calc(100% + 4px);
     display: flex;
     width: 237px;
     flex-direction: column;
-    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 12px;
     background: #000;
+    /* Borda Outline por dentro (como no Figma), mais a sombra */
     box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.15),
       0 1px 3px rgba(0, 0, 0, 0.01),
       0 2px 4px rgba(0, 0, 0, 0.01);
     line-height: normal;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(4px);
+    transform: translateX(-4px);
     transition:
       opacity 0.15s,
       transform 0.15s,
@@ -449,8 +451,11 @@
     color: #0a181c;
   }
   [data-theme="light"] .side-nav .sn-menu-profile {
-    border-color: rgba(0, 0, 0, 0.15);
     background: #fff;
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.15),
+      0 1px 3px rgba(0, 0, 0, 0.01),
+      0 2px 4px rgba(0, 0, 0, 0.01);
   }
   [data-theme="light"] .side-nav .sn-menu-group + .sn-menu-group {
     border-top-color: rgba(0, 0, 0, 0.15);

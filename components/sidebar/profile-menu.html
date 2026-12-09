@@ -5,10 +5,11 @@
     width: 237px;
     flex-direction: column;
     box-sizing: border-box;
-    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 12px;
     background: #000;
+    /* Borda Outline por dentro (como no Figma), mais a sombra */
     box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.15),
       0 1px 3px rgba(0, 0, 0, 0.01),
       0 2px 4px rgba(0, 0, 0, 0.01);
     color: #fff;
@@ -128,8 +129,11 @@
 
   /* Light mode (provisório) */
   [data-theme="light"] .side-profile-menu {
-    border-color: rgba(0, 0, 0, 0.15);
     background: #fff;
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.15),
+      0 1px 3px rgba(0, 0, 0, 0.01),
+      0 2px 4px rgba(0, 0, 0, 0.01);
     color: #000;
   }
   [data-theme="light"] .side-profile-menu .group + .group {
