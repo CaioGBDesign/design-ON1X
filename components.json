@@ -4118,16 +4118,6 @@
         "label": "Dropdown do perfil aberto",
         "type": "toggle",
         "default": false
-      },
-      {
-        "name": "theme",
-        "label": "Tema selecionado",
-        "type": "select",
-        "options": [
-          "Dark",
-          "Light"
-        ],
-        "default": "Dark"
       }
     ],
     "grid": {
@@ -4330,7 +4320,7 @@
     "name": "Dropdown do perfil",
     "category": "Sidebar",
     "file": "components/sidebar/profile-menu.html",
-    "description": "Dropdown que abre pelo perfil do sidebar: cabeçalho com avatar, nome e e-mail, Ver perfil, Configurações, seletor de tema Dark/Light e Sair. O seletor só troca o destaque, não muda o tema.",
+    "description": "Dropdown que abre pelo perfil do sidebar: cabeçalho com avatar, nome, e-mail e o botão de tema (sol no tema escuro, lua no claro), Ver perfil, Configurações e Sair. Clicar no botão de tema troca o ícone, sem mudar o tema da página.",
     "knobs": [
       {
         "name": "name",
@@ -4343,16 +4333,6 @@
         "label": "E-mail",
         "type": "text",
         "default": "caio@w1.com.br"
-      },
-      {
-        "name": "theme",
-        "label": "Tema selecionado",
-        "type": "select",
-        "options": [
-          "Dark",
-          "Light"
-        ],
-        "default": "Dark"
       }
     ],
     "grid": {
