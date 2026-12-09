@@ -1,5 +1,5 @@
 <style>
-  /* Drawer: card flutuante com borda Outline, raio de 16px e fundo SurfaceContainerLowest.
+  /* Drawer: card com borda Outline, raio de 16px só nos cantos esquerdos e fundo SurfaceContainerLowest.
      Na tela, fica fixo a 8px das bordas (position: fixed; top/right/bottom: 8px). */
   .drawer-default {
     display: flex;
@@ -8,7 +8,7 @@
     flex-direction: column;
     overflow: hidden;
     box-sizing: border-box;
-    border-radius: 16px;
+    border-radius: 16px 0 0 16px;
     border: 1px solid rgba(255, 255, 255, 0.15);
     background: #000;
     box-shadow: -8px 0 24px 0 rgba(0, 0, 0, 0.06);
