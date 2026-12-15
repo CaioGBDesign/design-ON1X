@@ -7,6 +7,7 @@
     "neutral/50": "#FFFFFF",
     "neutral/200": "#E5E5E5",
     "neutral/500": "#717171",
+    "neutral/600": "#404040",
     "neutral/700": "#262626",
     "orange/100": "#FFEED2",
     "orange/500": "#FFA71C",
@@ -137,19 +138,19 @@
         {
           "name": "Surface",
           "dark": { "color": "neutral/50", "opacity": 3 },
-          "light": { "color": "#000000", "opacity": 3 },
+          "light": { "color": "neutral/600", "opacity": 3 },
           "description": "Fundo dos cards e blocos de conteúdo — camada elevada sobre o fundo geral."
         },
         {
           "name": "OnSurface",
           "dark": { "color": "neutral/50" },
-          "light": { "color": "#000000" },
+          "light": { "color": "neutral/600" },
           "description": "Cor de texto principal — usada sobre fundos de superfície (cards, telas) para o conteúdo de maior ênfase."
         },
         {
           "name": "SurfaceContainer",
           "dark": { "color": "neutral/50", "opacity": 2 },
-          "light": { "color": "#000000", "opacity": 2 },
+          "light": { "color": "neutral/600", "opacity": 2 },
           "description": "Fundo sutil de componentes interativos — usada em botões \"glass\"/secundários sobre a superfície."
         },
         {
