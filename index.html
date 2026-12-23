@@ -127,7 +127,7 @@
       /* Drawer no Light */
       body[data-theme="light"] .drawer {
         --line: rgba(0, 0, 0, 0.15);
-        border: 1px solid rgba(0, 0, 0, 0.15);
+        border-left: 1px solid rgba(0, 0, 0, 0.15);
         background: #fff;
         color: #000;
       }
@@ -894,21 +894,22 @@
       }
       .drawer {
         position: fixed;
-        /* Card flutuante: 8px de distância das bordas da tela */
-        top: 8px;
-        right: 8px;
-        bottom: 8px;
+        /* Igual ao componente Drawer: encostado no topo, na direita e no fundo,
+           com raio de 16px só nos cantos esquerdos. A borda fica só na esquerda,
+           porque os outros lados encostam na tela */
+        top: 0;
+        right: 0;
+        bottom: 0;
         z-index: 20;
         display: flex;
         width: 452px;
-        max-width: calc(100vw - 16px);
+        max-width: 100vw;
         flex-direction: column;
         overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: 16px;
+        border-left: 1px solid var(--line);
+        border-radius: 16px 0 0 16px;
         background: #000;
-        /* Fechado: sai também os 8px da margem, para nada aparecer na beira */
-        transform: translateX(calc(100% + 8px));
+        transform: translateX(100%);
         transition: transform 0.2s ease;
       }
       .drawer.open {
@@ -1820,18 +1821,32 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
       const optionsOf = (c) =>
         [...(c.grid.options || [])].sort((a, b) => byName(a.label, b.label));
 
+      // Um modelo pode agrupar outros em "children" (ex.: Card pendência › Com prazo).
+      // A lista plana tem só os modelos de verdade, com o nome do grupo junto.
+      const flatOptions = (c) =>
+        optionsOf(c).flatMap((o) =>
+          o.children
+            ? o.children.map((ch) => ({ ...ch, label: `${o.label} · ${ch.label}` }))
+            : [o],
+        );
+
       // Com "grid.state" (só na grade, withState), cada modelo abre um submenu com os
       // valores de um knob: um toggle (Habilitado/Desabilitado nos botões) ou um select
       // (as cores dos badges). O valor vale para todos os modelos da célula.
       const SUB_ICON =
         '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 12L10 8L6 4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg>';
 
+      // O modelo tem o knob? (o submenu de estado só aparece em quem tem)
+      const hasKnob = (id, name) =>
+        !!byId(id)?.knobs?.some((k) => k.name === name);
+
       // Valor do knob como as opções do "state" o descrevem (toggle vira true/false)
       const stateValue = (s, v) =>
         typeof s.options[0].value === "boolean" ? !!v : v;
 
       function cellSelect(c, shown, withState = false) {
-        const options = optionsOf(c);
+        // Na grade, os grupos abrem um submenu; no drawer, a lista fica plana
+        const options = withState ? optionsOf(c) : flatOptions(c);
         if (!options.length) return "";
         const s = withState && c.grid.state;
         const value = s && stateValue(s, state.applied[shown.id][s.knob]);
@@ -1855,7 +1870,19 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
         }
         const items = options
           .map((o) => {
-            if (!s)
+            // Grupo: o submenu lista os modelos dele, na ordem do components.json
+            if (o.children) {
+              const models = o.children
+                .map(
+                  (ch) =>
+                    `<li><button type="button" data-variant="${esc(ch.id)}" aria-current="${ch.id === shown.id}">${esc(ch.label)}</button></li>`,
+                )
+                .join("");
+              const inside = o.children.some((ch) => ch.id === shown.id);
+              return `<li class="cell-sub"><button type="button" aria-haspopup="menu" aria-current="${inside}"><span>${esc(o.label)}</span>${SUB_ICON}</button><ul class="cell-submenu">${models}</ul></li>`;
+            }
+            // Modelos sem o knob do estado (ex.: Card pendência não recolhe) ficam sem submenu
+            if (!s || !hasKnob(o.id, s.knob))
               return `<li><button type="button" data-variant="${esc(o.id)}" aria-current="${o.id === shown.id}">${esc(o.label)}</button></li>`;
             const states = s.options
               .map(
@@ -1866,9 +1893,12 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
             return `<li class="cell-sub"><button type="button" aria-haspopup="menu" aria-current="${o.id === shown.id}"><span>${esc(o.label)}</span>${SUB_ICON}</button><ul class="cell-submenu">${states}</ul></li>`;
           })
           .join("");
-        const current = options.find((o) => o.id === shown.id);
+        const current = flatOptions(c).find((o) => o.id === shown.id);
         // O select fechado mostra o valor junto do modelo, menos os marcados "hideInLabel"
-        const picked = s && s.options.find((st) => st.value === value);
+        const picked =
+          s &&
+          hasKnob(shown.id, s.knob) &&
+          s.options.find((st) => st.value === value);
         const stateLabel =
           picked && !picked.hideInLabel ? ` · ${picked.label}` : "";
         return `<div class="cell-select"><button class="cell-select-btn" type="button" aria-expanded="false" aria-label="Modelo de ${esc(c.grid.title)}"><span>${esc(current.label + stateLabel)}</span>${ARROW_ICON}</button><ul class="cell-select-menu">${items}</ul></div>`;
@@ -1876,11 +1906,13 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
 
       const cellIds = (c) => [
         c.id,
-        ...(c.grid.options || []).map((o) => o.id).filter((id) => id !== c.id),
+        ...flatOptions(c).map((o) => o.id).filter((id) => id !== c.id),
       ];
 
       function setState(c, value) {
-        cellIds(c).forEach((id) => (state.applied[id][c.grid.state.knob] = value));
+        cellIds(c)
+          .filter((id) => hasKnob(id, c.grid.state.knob))
+          .forEach((id) => (state.applied[id][c.grid.state.knob] = value));
       }
 
       function setCellSelect(box, open) {
@@ -1983,7 +2015,7 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
             .map((c) => {
               const search = plain(`${navLabel(c)} ${c.grid.title} ${group}`);
               // Sem "options", o componente tem só um modelo.
-              const count = optionsOf(c).length || 1;
+              const count = flatOptions(c).length || 1;
               return `<a class="nav-link" href="#cell-${esc(c.id)}" data-search="${esc(search)}" data-tip="${count} ${count > 1 ? "variações" : "variação"}"><span>${esc(navLabel(c))}</span><span>${count}</span></a>`;
             })
             .join("");
@@ -2376,6 +2408,18 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
             makeSwitch({ name: "show", label: title }, item),
           );
           box.appendChild(wrap);
+          // itemBadge: cada item ganha uma linha própria de badge (toggle e texto)
+          if (k.itemBadge) {
+            const badgeTitle = k.itemBadge.label.replace("{n}", item.n);
+            const row = document.createElement("label");
+            row.className = "knob knob-row";
+            row.innerHTML = `<span>${esc(badgeTitle)}</span>`;
+            row.append(
+              makeField({ name: "badgeText", label: `Texto: ${badgeTitle}` }, item),
+              makeSwitch({ name: "badge", label: badgeTitle }, item),
+            );
+            box.appendChild(row);
+          }
         });
         const add = document.createElement("button");
         add.type = "button";
@@ -2384,6 +2428,8 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
         add.onclick = () => {
           const n = k.start + items.length;
           items.push({ n, show: false, text: k.itemText.replace("{n}", n) });
+          if (k.itemBadge)
+            Object.assign(items[items.length - 1], { badge: false, badgeText: k.itemBadge.text });
           renderKnobs();
           update();
           box.querySelector(".add-item").focus();
@@ -2557,7 +2603,10 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
         state.applied[id] = { ...state.values };
         state.variant[state.cell.id] = id;
         // O estado do select da célula (ex.: Desabilitado) vale para todos os modelos
-        if (state.cell.grid.state)
+        if (
+          state.cell.grid.state &&
+          hasKnob(id, state.cell.grid.state.knob)
+        )
           setState(
             state.cell,
             stateValue(
@@ -2681,7 +2730,7 @@ body{display:flex;height:100%;margin:0;padding:16px;overflow:auto;box-sizing:bor
           await Promise.all(
             cells().flatMap((c) => [
               load(c, c.grid.values),
-              ...optionsOf(c)
+              ...flatOptions(c)
                 .filter((o) => o.id !== c.id)
                 .map((o) =>
                   load(byId(o.id), { ...c.grid.values, ...o.values }),

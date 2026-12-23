@@ -94,15 +94,26 @@
   .data-table .chk:checked {
     background: #5fddd3 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M10 3L4.5 8.5L2 6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.2%27 stroke=%27%230A181C%27/%3E%3C/svg%3E") no-repeat center;
   }
+  [data-theme="light"] .data-table .chk:checked {
+    background: #337a74 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M10 3L4.5 8.5L2 6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.2%27 stroke=%27%230A181C%27/%3E%3C/svg%3E") no-repeat center;
+  }
   /* Algumas linhas marcadas: o checkbox do cabeçalho fica com o traço (Checkbox minus) */
   .data-table .chk:indeterminate {
     background: #5fddd3 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M2.5 6H9.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.2%27 stroke=%27%230A181C%27/%3E%3C/svg%3E") no-repeat center;
+  }
+  [data-theme="light"] .data-table .chk:indeterminate {
+    background: #337a74 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%2710%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M2.5 6H9.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.2%27 stroke=%27%230A181C%27/%3E%3C/svg%3E") no-repeat center;
   }
   .data-table .chk:focus-visible,
   .data-table button:focus-visible,
   .data-table .badge:focus-visible {
     outline: 2px solid #5fddd3;
     outline-offset: 2px;
+  }
+  [data-theme="light"] .data-table .chk:focus-visible,
+  [data-theme="light"] .data-table button:focus-visible,
+  [data-theme="light"] .data-table .badge:focus-visible {
+    outline: 2px solid #337a74;
   }
 
   /* Cabeçalho: texto OnSurfaceVariant e ícone de ordenar */

@@ -91,12 +91,18 @@
     transform: scale(0);
     transition: transform 0.15s;
   }
+  [data-theme="light"] .alert-dialog-option input::before {
+    background: #337a74;
+  }
   .alert-dialog-option input:checked::before {
     transform: scale(1);
   }
   .alert-dialog-option input:focus-visible {
     outline: 2px solid #5fddd3;
     outline-offset: 2px;
+  }
+  [data-theme="light"] .alert-dialog-option input:focus-visible {
+    outline: 2px solid #337a74;
   }
   /* Botões à direita, nos estilos Glass Small e Glow Small */
   .alert-dialog-actions {
@@ -133,6 +139,9 @@
     border: none;
     background: #5fddd3;
     color: #0a181c;
+  }
+  [data-theme="light"] .alert-dialog-actions .primary {
+    background: #337a74;
   }
   .alert-dialog-actions .primary:hover {
     background: #7fe6de;

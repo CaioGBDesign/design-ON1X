@@ -41,6 +41,9 @@
     outline: 2px solid #5fddd3;
     outline-offset: 2px;
   }
+  [data-theme="light"] .radio-icon .option:has(input:focus-visible) {
+    outline: 2px solid #337a74;
+  }
   /* O radio fica invisível, mas segue funcionando com clique e teclado */
   .radio-icon input {
     position: absolute;
@@ -62,7 +65,7 @@
   }
   [data-theme="light"] .radio-icon .option:has(input:checked) {
     background: rgba(10, 24, 28, 0.05);
-    color: #5fddd3;
+    color: #337a74;
   }
 </style>
 <div class="radio-icon" role="radiogroup">

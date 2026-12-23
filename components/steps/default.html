@@ -1,0 +1,142 @@
+<style>
+  .steps-default {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  /* Etapa: bloco quadrado de 32px com ícone de 16px */
+  .steps-default .steps-item {
+    display: flex;
+    padding: 8px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    color: #fff;
+  }
+  /* Etapa selecionada: fundo PrimaryContainer */
+  .steps-default .steps-item.selected {
+    background: rgba(43, 100, 96, 0.15);
+  }
+  /* Etapa atual: ícone na cor Primary */
+  .steps-default .steps-item.current {
+    color: #5fddd3;
+  }
+  .steps-default svg {
+    display: block;
+    flex: none;
+  }
+  /* Reticências entre as etapas */
+  .steps-default .steps-sep {
+    color: #fff;
+  }
+
+  /* Light mode */
+  [data-theme="light"] .steps-default .steps-item {
+    background: rgba(64, 64, 64, 0.02);
+    color: #404040;
+  }
+  [data-theme="light"] .steps-default .steps-item.selected {
+    background: rgba(43, 100, 96, 0.05);
+  }
+  [data-theme="light"] .steps-default .steps-item.current {
+    color: #337a74;
+  }
+  [data-theme="light"] .steps-default .steps-sep {
+    color: #404040;
+  }
+</style>
+<div class="steps-default" role="group" aria-label="Etapas">
+  <span class="steps-item{{#selected_Etapa1}} selected{{/selected_Etapa1}}{{#current_Etapa1}} current{{/current_Etapa1}}" role="img" aria-label="Etapa 1">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M12 8C12 10.2091 10.2091 12 8 12C5.79086 12 4 10.2091 4 8C4 5.79086 5.79086 4 8 4C10.2091 4 12 5.79086 12 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M9.33333 8C9.33333 8.73638 8.73638 9.33333 8 9.33333C7.26362 9.33333 6.66667 8.73638 6.66667 8C6.66667 7.26362 7.26362 6.66667 8 6.66667C8.73638 6.66667 9.33333 7.26362 9.33333 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </svg>
+  </span>
+  <svg class="steps-sep" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M13.3333 8C13.3333 8.36819 13.0349 8.66667 12.6667 8.66667C12.2985 8.66667 12 8.36819 12 8C12 7.63181 12.2985 7.33333 12.6667 7.33333C13.0349 7.33333 13.3333 7.63181 13.3333 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M4 8C4 8.36819 3.70152 8.66667 3.33333 8.66667C2.96514 8.66667 2.66667 8.36819 2.66667 8C2.66667 7.63181 2.96514 7.33333 3.33333 7.33333C3.70152 7.33333 4 7.63181 4 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+  </svg>
+  <span class="steps-item{{#selected_Etapa2}} selected{{/selected_Etapa2}}{{#current_Etapa2}} current{{/current_Etapa2}}" role="img" aria-label="Etapa 2">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M5.33333 1.33333V3.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M10.6667 1.33333V3.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M3.33333 2H12.6667C13.403 2 14 2.59695 14 3.33333V12.6667C14 13.403 13.403 14 12.6667 14H3.33333C2.59695 14 2 13.403 2 12.6667V3.33333C2 2.59695 2.59695 2 3.33333 2Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M2 6H14" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M6 10L7.33333 11.3333L10 8.66667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </svg>
+  </span>
+  <svg class="steps-sep" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M13.3333 8C13.3333 8.36819 13.0349 8.66667 12.6667 8.66667C12.2985 8.66667 12 8.36819 12 8C12 7.63181 12.2985 7.33333 12.6667 7.33333C13.0349 7.33333 13.3333 7.63181 13.3333 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M4 8C4 8.36819 3.70152 8.66667 3.33333 8.66667C2.96514 8.66667 2.66667 8.36819 2.66667 8C2.66667 7.63181 2.96514 7.33333 3.33333 7.33333C3.70152 7.33333 4 7.63181 4 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+  </svg>
+  <span class="steps-item{{#selected_Etapa3}} selected{{/selected_Etapa3}}{{#current_Etapa3}} current{{/current_Etapa3}}" role="img" aria-label="Etapa 3">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M13.3 6.7C13.9741 7.37393 14.4256 8.23811 14.5939 9.17633C14.7622 10.1145 14.6392 11.0818 14.2413 11.948C14.1996 12.0283 14.1747 12.1162 14.1681 12.2064C14.1614 12.2966 14.1732 12.3872 14.2027 12.4727L14.6527 13.8653C14.6755 13.9766 14.6696 14.0918 14.6355 14.2001C14.6013 14.3084 14.5401 14.4062 14.4576 14.4842C14.375 14.5622 14.2739 14.6178 14.1639 14.6458C14.0538 14.6737 13.9384 14.6731 13.8287 14.644L12.392 14.2233C12.2275 14.172 12.0495 14.1863 11.8953 14.2633C11.0335 14.6466 10.0757 14.7598 9.14819 14.5878C8.22073 14.4158 7.36716 13.9668 6.7 13.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M1.79733 8.472C1.82663 8.38669 1.8383 8.29632 1.83166 8.20637C1.82501 8.11641 1.80018 8.02875 1.75867 7.94867C1.30234 6.95614 1.20866 5.83498 1.49396 4.78048C1.77926 3.72599 2.42545 2.805 3.31997 2.17795C4.21448 1.55091 5.30063 1.25754 6.38921 1.34896C7.47778 1.44038 8.49978 1.9108 9.27719 2.67825C10.0546 3.44571 10.5381 4.46158 10.6435 5.54888C10.749 6.63619 10.4696 7.72603 9.85414 8.62854C9.23865 9.53106 8.32606 10.1891 7.27533 10.4879C6.2246 10.7868 5.10232 10.7075 4.104 10.264C3.95011 10.1869 3.77238 10.1724 3.608 10.2233L2.17133 10.6433C2.06164 10.6724 1.94634 10.673 1.83634 10.6451C1.72635 10.6171 1.62531 10.5616 1.5428 10.4837C1.46028 10.4058 1.39902 10.3081 1.36481 10.1999C1.33061 10.0917 1.32459 9.97652 1.34733 9.86533L1.79733 8.472Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </svg>
+  </span>
+  <svg class="steps-sep" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M13.3333 8C13.3333 8.36819 13.0349 8.66667 12.6667 8.66667C12.2985 8.66667 12 8.36819 12 8C12 7.63181 12.2985 7.33333 12.6667 7.33333C13.0349 7.33333 13.3333 7.63181 13.3333 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M4 8C4 8.36819 3.70152 8.66667 3.33333 8.66667C2.96514 8.66667 2.66667 8.36819 2.66667 8C2.66667 7.63181 2.96514 7.33333 3.33333 7.33333C3.70152 7.33333 4 7.63181 4 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+  </svg>
+  <span class="steps-item{{#selected_Etapa4}} selected{{/selected_Etapa4}}{{#current_Etapa4}} current{{/current_Etapa4}}" role="img" aria-label="Etapa 4">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M13.3 6.7C13.9741 7.37393 14.4256 8.23811 14.5939 9.17633C14.7622 10.1145 14.6392 11.0818 14.2413 11.948C14.1996 12.0283 14.1747 12.1162 14.1681 12.2064C14.1614 12.2966 14.1732 12.3872 14.2027 12.4727L14.6527 13.8653C14.6755 13.9766 14.6696 14.0918 14.6355 14.2001C14.6013 14.3084 14.5401 14.4062 14.4576 14.4842C14.375 14.5622 14.2739 14.6178 14.1639 14.6458C14.0538 14.6737 13.9384 14.6731 13.8287 14.644L12.392 14.2233C12.2275 14.172 12.0495 14.1863 11.8953 14.2633C11.0335 14.6466 10.0757 14.7598 9.14819 14.5878C8.22073 14.4158 7.36716 13.9668 6.7 13.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M1.79733 8.472C1.82663 8.38669 1.8383 8.29632 1.83166 8.20637C1.82501 8.11641 1.80018 8.02875 1.75867 7.94867C1.30234 6.95614 1.20866 5.83498 1.49396 4.78048C1.77926 3.72599 2.42545 2.805 3.31997 2.17795C4.21448 1.55091 5.30063 1.25754 6.38921 1.34896C7.47778 1.44038 8.49978 1.9108 9.27719 2.67825C10.0546 3.44571 10.5381 4.46158 10.6435 5.54888C10.749 6.63619 10.4696 7.72603 9.85414 8.62854C9.23865 9.53106 8.32606 10.1891 7.27533 10.4879C6.2246 10.7868 5.10232 10.7075 4.104 10.264C3.95011 10.1869 3.77238 10.1724 3.608 10.2233L2.17133 10.6433C2.06164 10.6724 1.94634 10.673 1.83634 10.6451C1.72635 10.6171 1.62531 10.5616 1.5428 10.4837C1.46028 10.4058 1.39902 10.3081 1.36481 10.1999C1.33061 10.0917 1.32459 9.97652 1.34733 9.86533L1.79733 8.472Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </svg>
+  </span>
+  <svg class="steps-sep" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M13.3333 8C13.3333 8.36819 13.0349 8.66667 12.6667 8.66667C12.2985 8.66667 12 8.36819 12 8C12 7.63181 12.2985 7.33333 12.6667 7.33333C13.0349 7.33333 13.3333 7.63181 13.3333 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M4 8C4 8.36819 3.70152 8.66667 3.33333 8.66667C2.96514 8.66667 2.66667 8.36819 2.66667 8C2.66667 7.63181 2.96514 7.33333 3.33333 7.33333C3.70152 7.33333 4 7.63181 4 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+  </svg>
+  <span class="steps-item{{#selected_Etapa5}} selected{{/selected_Etapa5}}{{#current_Etapa5}} current{{/current_Etapa5}}" role="img" aria-label="Etapa 5">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M13.3 6.7C13.9741 7.37393 14.4256 8.23811 14.5939 9.17633C14.7622 10.1145 14.6392 11.0818 14.2413 11.948C14.1996 12.0283 14.1747 12.1162 14.1681 12.2064C14.1614 12.2966 14.1732 12.3872 14.2027 12.4727L14.6527 13.8653C14.6755 13.9766 14.6696 14.0918 14.6355 14.2001C14.6013 14.3084 14.5401 14.4062 14.4576 14.4842C14.375 14.5622 14.2739 14.6178 14.1639 14.6458C14.0538 14.6737 13.9384 14.6731 13.8287 14.644L12.392 14.2233C12.2275 14.172 12.0495 14.1863 11.8953 14.2633C11.0335 14.6466 10.0757 14.7598 9.14819 14.5878C8.22073 14.4158 7.36716 13.9668 6.7 13.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M1.79733 8.472C1.82663 8.38669 1.8383 8.29632 1.83166 8.20637C1.82501 8.11641 1.80018 8.02875 1.75867 7.94867C1.30234 6.95614 1.20866 5.83498 1.49396 4.78048C1.77926 3.72599 2.42545 2.805 3.31997 2.17795C4.21448 1.55091 5.30063 1.25754 6.38921 1.34896C7.47778 1.44038 8.49978 1.9108 9.27719 2.67825C10.0546 3.44571 10.5381 4.46158 10.6435 5.54888C10.749 6.63619 10.4696 7.72603 9.85414 8.62854C9.23865 9.53106 8.32606 10.1891 7.27533 10.4879C6.2246 10.7868 5.10232 10.7075 4.104 10.264C3.95011 10.1869 3.77238 10.1724 3.608 10.2233L2.17133 10.6433C2.06164 10.6724 1.94634 10.673 1.83634 10.6451C1.72635 10.6171 1.62531 10.5616 1.5428 10.4837C1.46028 10.4058 1.39902 10.3081 1.36481 10.1999C1.33061 10.0917 1.32459 9.97652 1.34733 9.86533L1.79733 8.472Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </svg>
+  </span>
+  <svg class="steps-sep" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M13.3333 8C13.3333 8.36819 13.0349 8.66667 12.6667 8.66667C12.2985 8.66667 12 8.36819 12 8C12 7.63181 12.2985 7.33333 12.6667 7.33333C13.0349 7.33333 13.3333 7.63181 13.3333 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M4 8C4 8.36819 3.70152 8.66667 3.33333 8.66667C2.96514 8.66667 2.66667 8.36819 2.66667 8C2.66667 7.63181 2.96514 7.33333 3.33333 7.33333C3.70152 7.33333 4 7.63181 4 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+  </svg>
+  <span class="steps-item{{#selected_Etapa6}} selected{{/selected_Etapa6}}{{#current_Etapa6}} current{{/current_Etapa6}}" role="img" aria-label="Etapa 6">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M14.534 6.66667C14.8385 8.16087 14.6215 9.71428 13.9192 11.0679C13.217 12.4214 12.0719 13.4934 10.675 14.1049C9.27809 14.7164 7.71375 14.8305 6.24287 14.4282C4.77198 14.026 3.48346 13.1316 2.59218 11.8943C1.70091 10.657 1.26075 9.15149 1.34511 7.62892C1.42947 6.10636 2.03325 4.65873 3.05577 3.52745C4.07828 2.39617 5.45772 1.64962 6.96404 1.4123C8.47037 1.17498 10.0125 1.46124 11.3333 2.22333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M6 7.33333L8 9.33333L14.6667 2.66667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </svg>
+  </span>
+  <svg class="steps-sep" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M13.3333 8C13.3333 8.36819 13.0349 8.66667 12.6667 8.66667C12.2985 8.66667 12 8.36819 12 8C12 7.63181 12.2985 7.33333 12.6667 7.33333C13.0349 7.33333 13.3333 7.63181 13.3333 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M4 8C4 8.36819 3.70152 8.66667 3.33333 8.66667C2.96514 8.66667 2.66667 8.36819 2.66667 8C2.66667 7.63181 2.96514 7.33333 3.33333 7.33333C3.70152 7.33333 4 7.63181 4 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+  </svg>
+  <span class="steps-item{{#selected_Etapa7}} selected{{/selected_Etapa7}}{{#current_Etapa7}} current{{/current_Etapa7}}" role="img" aria-label="Etapa 7">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M2.66667 14.6667V2.66667C2.66667 2.56317 2.69076 2.46109 2.73705 2.36852C2.78333 2.27595 2.85054 2.19543 2.93333 2.13333C3.62572 1.61404 4.46785 1.33333 5.33333 1.33333C7.33333 1.33333 8.66667 2.66667 10.222 2.66667C11.1109 2.66667 11.7924 2.48889 12.2667 2.13333C12.3657 2.05905 12.4835 2.01381 12.6068 2.00269C12.7301 1.99157 12.8541 2.01501 12.9648 2.07038C13.0755 2.12575 13.1687 2.21086 13.2338 2.31618C13.2989 2.4215 13.3333 2.54286 13.3333 2.66667V9.33333C13.3333 9.43683 13.3092 9.53891 13.263 9.63148C13.2167 9.72405 13.1495 9.80457 13.0667 9.86667C12.3743 10.386 11.5321 10.6667 10.6667 10.6667C8.66667 10.6667 7.33333 9.33333 5.33333 9.33333C4.34941 9.33336 3.40002 9.69603 2.66667 10.352" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </svg>
+  </span>
+  <svg class="steps-sep" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M8.66667 8C8.66667 8.36819 8.36819 8.66667 8 8.66667C7.63181 8.66667 7.33333 8.36819 7.33333 8C7.33333 7.63181 7.63181 7.33333 8 7.33333C8.36819 7.33333 8.66667 7.63181 8.66667 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M13.3333 8C13.3333 8.36819 13.0349 8.66667 12.6667 8.66667C12.2985 8.66667 12 8.36819 12 8C12 7.63181 12.2985 7.33333 12.6667 7.33333C13.0349 7.33333 13.3333 7.63181 13.3333 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    <path d="M4 8C4 8.36819 3.70152 8.66667 3.33333 8.66667C2.96514 8.66667 2.66667 8.36819 2.66667 8C2.66667 7.63181 2.96514 7.33333 3.33333 7.33333C3.70152 7.33333 4 7.63181 4 8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+  </svg>
+  <span class="steps-item{{#selected_Etapa8}} selected{{/selected_Etapa8}}{{#current_Etapa8}} current{{/current_Etapa8}}" role="img" aria-label="Etapa 8">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M7.33333 11.3333L8.66667 12.6667C8.79799 12.798 8.95389 12.9022 9.12547 12.9732C9.29705 13.0443 9.48095 13.0809 9.66667 13.0809C9.85238 13.0809 10.0363 13.0443 10.2079 12.9732C10.3794 12.9022 10.5353 12.798 10.6667 12.6667C10.798 12.5353 10.9022 12.3794 10.9732 12.2079C11.0443 12.0363 11.0809 11.8524 11.0809 11.6667C11.0809 11.4809 11.0443 11.2971 10.9732 11.1255C10.9022 10.9539 10.798 10.798 10.6667 10.6667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M9.33333 9.33333L11 11C11.2652 11.2652 11.6249 11.4142 12 11.4142C12.3751 11.4142 12.7348 11.2652 13 11C13.2652 10.7348 13.4142 10.3751 13.4142 10C13.4142 9.62493 13.2652 9.26522 13 9L10.4133 6.41333C10.0383 6.0388 9.53 5.82843 9 5.82843C8.47 5.82843 7.96167 6.0388 7.58667 6.41333L7 7C6.73478 7.26522 6.37507 7.41421 6 7.41421C5.62493 7.41421 5.26522 7.26522 5 7C4.73478 6.73478 4.58579 6.37507 4.58579 6C4.58579 5.62493 4.73478 5.26522 5 5L6.87333 3.12667C7.48149 2.5201 8.2746 2.1337 9.12709 2.02865C9.97959 1.9236 10.8428 2.10589 11.58 2.54667L11.8933 2.73333C12.1772 2.90466 12.5147 2.96408 12.84 2.9L14 2.66667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M14 2L14.6667 9.33333H13.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M2 2L1.33333 9.33333L5.66667 13.6667C5.93188 13.9319 6.29159 14.0809 6.66667 14.0809C7.04174 14.0809 7.40145 13.9319 7.66667 13.6667C7.93188 13.4015 8.08088 13.0417 8.08088 12.6667C8.08088 12.2916 7.93188 11.9319 7.66667 11.6667" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M2 2.66667H7.33333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </svg>
+  </span>
+</div>

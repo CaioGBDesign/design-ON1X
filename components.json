@@ -1077,7 +1077,7 @@
     "name": "Padrão",
     "category": "Alert",
     "file": "components/alert/default.html",
-    "description": "Alert Padrão: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone.",
+    "description": "Alert Padrão: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone. No tamanho Pequeno, fica tudo numa linha: o ícone sem fundo e, ao lado, o título com a descrição embaixo, que termina em reticências quando não cabe.",
     "knobs": [
       {
         "name": "type",
@@ -1098,6 +1098,16 @@
           "Info": "Info",
           "Error": "Error"
         }
+      },
+      {
+        "name": "size",
+        "label": "Tamanho",
+        "type": "select",
+        "options": [
+          "Grande",
+          "Pequeno"
+        ],
+        "default": "Grande"
       },
       {
         "name": "icon",
@@ -1162,7 +1172,21 @@
           "id": "alert-error",
           "label": "Error"
         }
-      ]
+      ],
+      "state": {
+        "knob": "size",
+        "label": "Tamanho",
+        "options": [
+          {
+            "value": "Grande",
+            "label": "Grande"
+          },
+          {
+            "value": "Pequeno",
+            "label": "Pequeno"
+          }
+        ]
+      }
     }
   },
   {
@@ -1170,7 +1194,7 @@
     "name": "Sucesso",
     "category": "Alert",
     "file": "components/alert/default.html",
-    "description": "Alert Sucesso: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone.",
+    "description": "Alert Sucesso: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone. No tamanho Pequeno, fica tudo numa linha: o ícone sem fundo e, ao lado, o título com a descrição embaixo, que termina em reticências quando não cabe.",
     "knobs": [
       {
         "name": "type",
@@ -1191,6 +1215,16 @@
           "Info": "Info",
           "Error": "Error"
         }
+      },
+      {
+        "name": "size",
+        "label": "Tamanho",
+        "type": "select",
+        "options": [
+          "Grande",
+          "Pequeno"
+        ],
+        "default": "Grande"
       },
       {
         "name": "icon",
@@ -1237,7 +1271,7 @@
     "name": "Alerta",
     "category": "Alert",
     "file": "components/alert/default.html",
-    "description": "Alert Alerta: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone.",
+    "description": "Alert Alerta: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone. No tamanho Pequeno, fica tudo numa linha: o ícone sem fundo e, ao lado, o título com a descrição embaixo, que termina em reticências quando não cabe.",
     "knobs": [
       {
         "name": "type",
@@ -1258,6 +1292,16 @@
           "Info": "Info",
           "Error": "Error"
         }
+      },
+      {
+        "name": "size",
+        "label": "Tamanho",
+        "type": "select",
+        "options": [
+          "Grande",
+          "Pequeno"
+        ],
+        "default": "Grande"
       },
       {
         "name": "icon",
@@ -1304,7 +1348,7 @@
     "name": "Info",
     "category": "Alert",
     "file": "components/alert/default.html",
-    "description": "Alert Info: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone.",
+    "description": "Alert Info: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone. No tamanho Pequeno, fica tudo numa linha: o ícone sem fundo e, ao lado, o título com a descrição embaixo, que termina em reticências quando não cabe.",
     "knobs": [
       {
         "name": "type",
@@ -1325,6 +1369,16 @@
           "Info": "Info",
           "Error": "Error"
         }
+      },
+      {
+        "name": "size",
+        "label": "Tamanho",
+        "type": "select",
+        "options": [
+          "Grande",
+          "Pequeno"
+        ],
+        "default": "Grande"
       },
       {
         "name": "icon",
@@ -1371,7 +1425,7 @@
     "name": "Error",
     "category": "Alert",
     "file": "components/alert/default.html",
-    "description": "Alert Error: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone.",
+    "description": "Alert Error: fundo e ícone na cor do tipo, título com o ícone na primeira linha e a descrição embaixo, na largura toda. O fechar é um botão Outline só com ícone. No tamanho Pequeno, fica tudo numa linha: o ícone sem fundo e, ao lado, o título com a descrição embaixo, que termina em reticências quando não cabe.",
     "knobs": [
       {
         "name": "type",
@@ -1392,6 +1446,16 @@
           "Info": "Info",
           "Error": "Error"
         }
+      },
+      {
+        "name": "size",
+        "label": "Tamanho",
+        "type": "select",
+        "options": [
+          "Grande",
+          "Pequeno"
+        ],
+        "default": "Grande"
       },
       {
         "name": "icon",
@@ -3406,8 +3470,8 @@
   },
   {
     "id": "box-default",
-    "name": "Expandido",
-    "category": "Box",
+    "name": "Card Funil",
+    "category": "Card",
     "file": "components/box/default.html",
     "description": "Card de um lead, em grupos separados por bordas, com todas as informações à mostra. Clicar no chevron recolhe o card, deixando só nome e valor. O botão ⋮ abre o menu de ações, no estilo do Dropdown Mini. Cada informação dos grupos de dados tem seu toggle, e o grupo some quando todas as dele estão desligadas.",
     "knobs": [
@@ -3641,261 +3705,55 @@
       }
     ],
     "grid": {
-      "title": "Box",
+      "title": "Card",
       "group": "Exibição",
       "wide": true,
       "options": [
         {
           "id": "box-default",
-          "label": "Expandido"
+          "label": "Card Funil"
         },
         {
-          "id": "box-collapsed",
-          "label": "Recolhido"
+          "id": "card-default",
+          "label": "Card metas"
+        },
+        {
+          "label": "Card pendência",
+          "children": [
+            {
+              "id": "card-pendencia-prazo",
+              "label": "Com prazo"
+            },
+            {
+              "id": "card-pendencia-sucesso",
+              "label": "Sucesso"
+            },
+            {
+              "id": "card-pendencia-bloqueado",
+              "label": "Bloqueado"
+            }
+          ]
         }
-      ]
+      ],
+      "state": {
+        "knob": "collapsed",
+        "label": "Estado",
+        "options": [
+          {
+            "value": false,
+            "label": "Expandido"
+          },
+          {
+            "value": true,
+            "label": "Recolhido"
+          }
+        ]
+      }
     }
   },
   {
-    "id": "box-collapsed",
-    "name": "Recolhido",
-    "category": "Box",
-    "file": "components/box/default.html",
-    "description": "Card do lead recolhido: mostra só as informações obrigatórias (nome e valor), e o chevron aponta para cima. Clicar no chevron expande e recolhe o card. O botão ⋮ abre o menu de ações, no estilo do Dropdown Mini. Cada informação tem seu toggle, e o grupo some quando todas as dele estão desligadas.",
-    "knobs": [
-      {
-        "name": "top",
-        "label": "Topo",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "badge",
-        "label": "Badge",
-        "type": "toggle",
-        "default": true,
-        "when": "top"
-      },
-      {
-        "name": "days",
-        "label": "Dias",
-        "type": "select",
-        "options": [
-          "+1 dias",
-          "+2 dias",
-          "+3 dias",
-          "+4 dias",
-          "+5 dias",
-          "+6 dias",
-          "+7 dias",
-          "+8 dias"
-        ],
-        "default": "+4 dias",
-        "hideLabel": true,
-        "when": "top",
-        "dots": {
-          "+1 dias": "Info",
-          "+2 dias": "Info",
-          "+3 dias": "Success",
-          "+4 dias": "Tertiary",
-          "+5 dias": "Tertiary",
-          "+6 dias": "Error",
-          "+7 dias": "Error",
-          "+8 dias": "Error"
-        }
-      },
-      {
-        "name": "favorite",
-        "label": "Dream Team",
-        "type": "toggle",
-        "default": false,
-        "when": "top"
-      },
-      {
-        "name": "saved",
-        "label": "Favoritos",
-        "type": "toggle",
-        "default": false,
-        "when": "top"
-      },
-      {
-        "name": "collapsed",
-        "label": "Recolhido",
-        "type": "toggle",
-        "default": true,
-        "when": "top"
-      },
-      {
-        "name": "showName",
-        "label": "Nome",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "name",
-        "label": "Nome",
-        "type": "text",
-        "default": "Rui Viana Pereira",
-        "hideLabel": true
-      },
-      {
-        "name": "temperature",
-        "label": "Temperatura",
-        "type": "select",
-        "options": [
-          "Quente",
-          "Frio"
-        ],
-        "default": "Quente",
-        "when": "showName",
-        "dots": {
-          "Quente": "Error",
-          "Frio": "Info"
-        }
-      },
-      {
-        "name": "showAmount",
-        "label": "Valor",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "amount",
-        "label": "Valor",
-        "type": "text",
-        "default": "R$ 18.300,00",
-        "hideLabel": true
-      },
-      {
-        "name": "showEmail",
-        "label": "E-mail",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "email",
-        "label": "E-mail",
-        "type": "text",
-        "default": "aarão@gmail.com",
-        "hideLabel": true
-      },
-      {
-        "name": "showPhone",
-        "label": "Telefone",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "phone",
-        "label": "Telefone",
-        "type": "text",
-        "default": "+55 (11) 95451-1231",
-        "hideLabel": true
-      },
-      {
-        "name": "showDate",
-        "label": "Data",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "date",
-        "label": "Data",
-        "type": "text",
-        "default": "15/11/2025",
-        "hideLabel": true
-      },
-      {
-        "name": "showJob",
-        "label": "Profissão",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "job",
-        "label": "Profissão",
-        "type": "text",
-        "default": "Advogado",
-        "hideLabel": true
-      },
-      {
-        "name": "showLeader",
-        "label": "Primeiro líder",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "leader",
-        "label": "Primeiro líder",
-        "type": "text",
-        "default": "Caio Goulart",
-        "hideLabel": true
-      },
-      {
-        "name": "leaderInitials",
-        "label": "Iniciais do líder",
-        "type": "text",
-        "default": "MG",
-        "when": "showLeader"
-      },
-      {
-        "name": "showReferrer",
-        "label": "Indicado por",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "referrer",
-        "label": "Indicado por",
-        "type": "text",
-        "default": "Caio Goulart",
-        "hideLabel": true
-      },
-      {
-        "name": "referrerInitials",
-        "label": "Iniciais de quem indicou",
-        "type": "text",
-        "default": "BP",
-        "when": "showReferrer"
-      },
-      {
-        "name": "showClient",
-        "label": "É cliente?",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "client",
-        "label": "É cliente?",
-        "type": "text",
-        "default": "Sim",
-        "hideLabel": true
-      },
-      {
-        "name": "footer",
-        "label": "Próxima tarefa",
-        "type": "toggle",
-        "default": true
-      },
-      {
-        "name": "task",
-        "label": "Tarefa",
-        "type": "text",
-        "default": "Realizar entrevista",
-        "when": "footer"
-      },
-      {
-        "name": "taskDate",
-        "label": "Data da tarefa",
-        "type": "text",
-        "default": "30/07/2026",
-        "when": "footer"
-      }
-    ]
-  },
-  {
     "id": "card-default",
-    "name": "Expandido",
+    "name": "Card metas",
     "category": "Card",
     "file": "components/card/default.html",
     "description": "Card de etapa do funil: título com ícone, quantidade sobre a meta, as metas em verde e a barra de progresso em Primary. A seta dupla recolhe e expande o card, sem fundo nem no hover. Cada meta tem seu toggle, e a barra acompanha a porcentagem.",
@@ -3974,102 +3832,287 @@
         "unit": "%",
         "default": 33
       }
-    ],
-    "grid": {
-      "title": "Card",
-      "group": "Exibição",
-      "options": [
-        {
-          "id": "card-default",
-          "label": "Expandido"
-        },
-        {
-          "id": "card-collapsed",
-          "label": "Recolhido"
-        }
-      ]
-    }
+    ]
   },
   {
-    "id": "card-collapsed",
-    "name": "Recolhido",
+    "id": "card-pendencia-prazo",
+    "name": "Card pendência · Com prazo",
     "category": "Card",
-    "file": "components/card/default.html",
-    "description": "Card de etapa do funil recolhido: fica só o topo, com o título e a quantidade sobre a meta, e a seta dupla aponta para baixo. Clicar na seta expande e recolhe o card.",
+    "file": "components/card/pendencia.html",
+    "description": "Card de uma pendência com prazo, na cor Tertiary. Os dias restantes mudam o fim do texto (amanhã, em 2, 3 ou 4 dias) e as barras: cada barra é um dia, e as acesas mostram quanto do prazo já passou. Com 3 ou 4 dias, o prazo tem folga: ampulheta e texto neutros e a barra em Primary. A ação é um botão Glass com seta.",
     "knobs": [
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "select",
+        "options": [
+          "Com prazo",
+          "Sucesso",
+          "Bloqueado"
+        ],
+        "default": "Com prazo",
+        "dots": {
+          "Com prazo": "Tertiary",
+          "Sucesso": "Success",
+          "Bloqueado": "Error"
+        }
+      },
       {
         "name": "title",
         "label": "Título",
         "type": "text",
-        "default": "Cadastrados"
+        "default": "Termo Aditivo não assinado"
       },
       {
-        "name": "current",
-        "label": "Quantidade",
-        "type": "text",
-        "default": "3"
-      },
-      {
-        "name": "total",
-        "label": "Meta",
-        "type": "text",
-        "default": "9"
-      },
-      {
-        "name": "collapsed",
-        "label": "Recolhido",
+        "name": "badge",
+        "label": "Badge",
         "type": "toggle",
         "default": true
       },
       {
-        "name": "goal1",
-        "label": "1ª meta",
+        "name": "badgeText",
+        "label": "Texto da badge",
+        "type": "text",
+        "default": "Último dia",
+        "when": "badge"
+      },
+      {
+        "name": "showDescription",
+        "label": "Descrição",
         "type": "toggle",
         "default": true
       },
       {
-        "name": "goal1Value",
-        "label": "Valor da 1ª meta",
+        "name": "description",
+        "label": "Texto da descrição",
         "type": "text",
-        "default": "1/30",
-        "when": "goal1"
+        "default": "O Termo Aditivo ao Contrato de Parceria Comercial está disponível para assinatura dentro do W1nner.",
+        "when": "showDescription"
       },
       {
-        "name": "goal1Label",
-        "label": "Nome da 1ª meta",
+        "name": "deadline",
+        "label": "Texto do prazo",
         "type": "text",
-        "default": "Expansão",
-        "when": "goal1"
+        "default": "Bloqueia o W1nner"
       },
       {
-        "name": "goal2",
-        "label": "2ª meta",
+        "name": "date",
+        "label": "Data",
+        "type": "text",
+        "default": "até 23/12"
+      },
+      {
+        "name": "days",
+        "label": "Dias restantes (Com prazo)",
+        "type": "select",
+        "options": [
+          "4 dias",
+          "3 dias",
+          "2 dias",
+          "1 dia"
+        ],
+        "default": "1 dia"
+      },
+      {
+        "name": "action",
+        "label": "Botão",
         "type": "toggle",
         "default": true
       },
       {
-        "name": "goal2Value",
-        "label": "Valor da 2ª meta",
+        "name": "actionText",
+        "label": "Texto do botão",
         "type": "text",
-        "default": "2/10",
-        "when": "goal2"
+        "default": "Assinar",
+        "when": "action"
+      }
+    ]
+  },
+  {
+    "id": "card-pendencia-sucesso",
+    "name": "Card pendência · Sucesso",
+    "category": "Card",
+    "file": "components/card/pendencia.html",
+    "description": "Card de uma pendência resolvida: ícone de check preenchido, badge e barras na cor Success, e o texto do prazo neutro. A ação é um botão Ghost com seta.",
+    "knobs": [
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "select",
+        "options": [
+          "Com prazo",
+          "Sucesso",
+          "Bloqueado"
+        ],
+        "default": "Sucesso",
+        "dots": {
+          "Com prazo": "Tertiary",
+          "Sucesso": "Success",
+          "Bloqueado": "Error"
+        }
       },
       {
-        "name": "goal2Label",
-        "label": "Nome da 2ª meta",
+        "name": "title",
+        "label": "Título",
         "type": "text",
-        "default": "Dream Team",
-        "when": "goal2"
+        "default": "Cadastro do perfil"
       },
       {
-        "name": "progress",
-        "label": "Progresso",
-        "type": "range",
-        "min": 0,
-        "max": 100,
-        "step": 1,
-        "unit": "%",
-        "default": 33
+        "name": "badge",
+        "label": "Badge",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "badgeText",
+        "label": "Texto da badge",
+        "type": "text",
+        "default": "Resolvido",
+        "when": "badge"
+      },
+      {
+        "name": "showDescription",
+        "label": "Descrição",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "description",
+        "label": "Texto da descrição",
+        "type": "text",
+        "default": "Dados pessoais, endereço e dados bancários preenchidos.",
+        "when": "showDescription"
+      },
+      {
+        "name": "deadline",
+        "label": "Texto do prazo",
+        "type": "text",
+        "default": "Resolvido dentro do prazo"
+      },
+      {
+        "name": "date",
+        "label": "Data",
+        "type": "text",
+        "default": "em 19/12"
+      },
+      {
+        "name": "days",
+        "label": "Dias restantes (Com prazo)",
+        "type": "select",
+        "options": [
+          "4 dias",
+          "3 dias",
+          "2 dias",
+          "1 dia"
+        ],
+        "default": "1 dia"
+      },
+      {
+        "name": "action",
+        "label": "Botão",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "actionText",
+        "label": "Texto do botão",
+        "type": "text",
+        "default": "Ver perfil",
+        "when": "action"
+      }
+    ]
+  },
+  {
+    "id": "card-pendencia-bloqueado",
+    "name": "Card pendência · Bloqueado",
+    "category": "Card",
+    "file": "components/card/pendencia.html",
+    "description": "Card de uma pendência com o prazo encerrado: borda, ícone, badge, cadeado e barras na cor Error. A ação é um botão Glass com seta.",
+    "knobs": [
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "select",
+        "options": [
+          "Com prazo",
+          "Sucesso",
+          "Bloqueado"
+        ],
+        "default": "Bloqueado",
+        "dots": {
+          "Com prazo": "Tertiary",
+          "Sucesso": "Success",
+          "Bloqueado": "Error"
+        }
+      },
+      {
+        "name": "title",
+        "label": "Título",
+        "type": "text",
+        "default": "Contrato de parceria"
+      },
+      {
+        "name": "badge",
+        "label": "Badge",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "badgeText",
+        "label": "Texto da badge",
+        "type": "text",
+        "default": "Bloqueado",
+        "when": "badge"
+      },
+      {
+        "name": "showDescription",
+        "label": "Descrição",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "description",
+        "label": "Texto da descrição",
+        "type": "text",
+        "default": "Seu contrato de parceria ainda não foi assinado. Assine para voltar a usar o W1nner.",
+        "when": "showDescription"
+      },
+      {
+        "name": "deadline",
+        "label": "Texto do prazo",
+        "type": "text",
+        "default": "Prazo encerrado · W1nner bloqueado"
+      },
+      {
+        "name": "date",
+        "label": "Data",
+        "type": "text",
+        "default": "até 23/12"
+      },
+      {
+        "name": "days",
+        "label": "Dias restantes (Com prazo)",
+        "type": "select",
+        "options": [
+          "4 dias",
+          "3 dias",
+          "2 dias",
+          "1 dia"
+        ],
+        "default": "1 dia"
+      },
+      {
+        "name": "action",
+        "label": "Botão",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "name": "actionText",
+        "label": "Texto do botão",
+        "type": "text",
+        "default": "Assinar",
+        "when": "action"
       }
     ]
   },
@@ -4109,6 +4152,123 @@
     ],
     "grid": {
       "title": "Breadcrumb",
+      "group": "Navegação",
+      "wide": true
+    }
+  },
+  {
+    "id": "steps-default",
+    "name": "Etapas",
+    "category": "Etapas",
+    "file": "components/steps/default.html",
+    "description": "Sequência de etapas do funil com ícones separados por reticências. A etapa selecionada ganha o fundo PrimaryContainer e a etapa atual fica com o ícone na cor Primary.",
+    "knobs": [
+      {
+        "name": "selected",
+        "label": "Etapa selecionada",
+        "type": "select",
+        "options": [
+          "Etapa 1",
+          "Etapa 2",
+          "Etapa 3",
+          "Etapa 4",
+          "Etapa 5",
+          "Etapa 6",
+          "Etapa 7",
+          "Etapa 8"
+        ],
+        "default": "Etapa 1"
+      },
+      {
+        "name": "current",
+        "label": "Etapa atual (ícone em destaque)",
+        "type": "select",
+        "options": [
+          "Etapa 1",
+          "Etapa 2",
+          "Etapa 3",
+          "Etapa 4",
+          "Etapa 5",
+          "Etapa 6",
+          "Etapa 7",
+          "Etapa 8"
+        ],
+        "default": "Etapa 2"
+      }
+    ],
+    "grid": {
+      "title": "Etapas",
+      "group": "Navegação",
+      "wide": true
+    }
+  },
+  {
+    "id": "tabs-default",
+    "name": "Tabs",
+    "category": "Tabs",
+    "file": "components/tabs/default.html",
+    "description": "Abas de navegação lado a lado. A aba ativa fica em bold com um traço Primary embaixo; as inativas ficam em cinza e clareiam no hover. Clicar numa aba a ativa. O ícone vale para todas as abas; a badge é ligada em cada aba.",
+    "knobs": [
+      {
+        "name": "tabs",
+        "label": "Adicionar aba",
+        "type": "list",
+        "default": [
+          {
+            "n": 1,
+            "show": true,
+            "text": "Aba 1",
+            "badge": false,
+            "badgeText": "Badge"
+          },
+          {
+            "n": 2,
+            "show": true,
+            "text": "Aba 2",
+            "badge": false,
+            "badgeText": "Badge"
+          },
+          {
+            "n": 3,
+            "show": true,
+            "text": "Aba 3",
+            "badge": false,
+            "badgeText": "Badge"
+          }
+        ],
+        "start": 1,
+        "itemLabel": "{n}ª aba",
+        "itemText": "Aba {n}",
+        "itemBadge": {
+          "label": "Badge da {n}ª aba",
+          "text": "Badge"
+        }
+      },
+      {
+        "name": "active",
+        "label": "Aba ativa",
+        "type": "select",
+        "options": [
+          "1ª aba",
+          "2ª aba",
+          "3ª aba",
+          "4ª aba",
+          "5ª aba",
+          "6ª aba",
+          "7ª aba",
+          "8ª aba"
+        ],
+        "default": "1ª aba"
+      },
+      {
+        "name": "icon",
+        "label": "Ícone",
+        "type": "toggle",
+        "default": false
+      }
+    ],
+    "grid": {
+      "title": "Tabs",
       "group": "Navegação",
       "wide": true
     }

@@ -36,9 +36,15 @@
     background: #5fddd3;
     color: #0a181c;
   }
+  [data-theme="light"] .segmented label:has(input:checked) {
+    background: #337a74;
+  }
   .segmented label:has(input:focus-visible) {
     outline: 2px solid #5fddd3;
     outline-offset: 2px;
+  }
+  [data-theme="light"] .segmented label:has(input:focus-visible) {
+    outline: 2px solid #337a74;
   }
   /* O radio fica invisível, mas segue funcionando com clique e teclado */
   .segmented input {

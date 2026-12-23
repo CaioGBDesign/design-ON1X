@@ -1,0 +1,121 @@
+<style>
+  .tabs-default {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    font-family: "Public Sans";
+  }
+  /* Aba inativa */
+  .tabs-default .tabs-item {
+    position: relative;
+    display: flex;
+    padding: 8px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    background: none;
+    color: #717171;
+    font-family: inherit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .tabs-default .tabs-item:hover {
+    color: #fff;
+  }
+  .tabs-default .tabs-item:focus-visible {
+    outline: 2px solid #5fddd3;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  /* Aba ativa: texto em bold e traço Primary embaixo */
+  .tabs-default .tabs-item.active {
+    color: #fff;
+    font-weight: 700;
+    cursor: default;
+  }
+  .tabs-default .tabs-item.active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 24px;
+    height: 1px;
+    border-radius: 1px;
+    background: #5fddd3;
+    transform: translateX(-50%);
+  }
+  .tabs-default svg {
+    display: block;
+    flex: none;
+  }
+  /* Badge (Tertiary) */
+  .tabs-default .tabs-badge {
+    display: flex;
+    flex: none;
+    padding: 4px 8px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    background: rgba(255, 167, 28, 0.15);
+    color: #ffa71c;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  /* Light mode */
+  [data-theme="light"] .tabs-default .tabs-item:hover,
+  [data-theme="light"] .tabs-default .tabs-item.active {
+    color: #404040;
+  }
+  [data-theme="light"] .tabs-default .tabs-item:focus-visible {
+    outline: 2px solid #337a74;
+  }
+  [data-theme="light"] .tabs-default .tabs-item.active::after {
+    background: #337a74;
+  }
+  [data-theme="light"] .tabs-default .tabs-badge {
+    background: #ffeed2;
+    color: #b27515;
+  }
+</style>
+<div class="tabs-default" role="tablist" aria-label="Abas" data-active="{{active}}">
+  {{@tabs}}
+  {{#show}}
+  <button class="tabs-item" type="button" role="tab" data-n="{{n}}">
+    {{#icon}}
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M4 14.6667C3.64638 14.6667 3.30724 14.5262 3.05719 14.2761C2.80714 14.0261 2.66667 13.687 2.66667 13.3333V2.66667C2.66667 2.31304 2.80714 1.97391 3.05719 1.72386C3.30724 1.47381 3.64638 1.33333 4 1.33333H9.33333C9.54437 1.33299 9.75339 1.3744 9.94835 1.45518C10.1433 1.53596 10.3204 1.65451 10.4693 1.804L12.8613 4.196C13.0112 4.345 13.1301 4.52223 13.2111 4.71744C13.2921 4.91265 13.3337 5.12198 13.3333 5.33333V13.3333C13.3333 13.687 13.1929 14.0261 12.9428 14.2761C12.6928 14.5262 12.3536 14.6667 12 14.6667H4Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M9.33333 1.33333V4.66667C9.33333 4.84348 9.40357 5.01305 9.5286 5.13807C9.65362 5.2631 9.82319 5.33333 10 5.33333H13.3333" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+      <path d="M6 10H10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
+    </svg>
+    {{/icon}}
+    {{text}}
+    {{#badge}}<span class="tabs-badge">{{badgeText}}</span>{{/badge}}
+  </button>
+  {{/show}}
+  {{/tabs}}
+</div>
+<script>
+  // Marca a aba escolhida em "Aba ativa" (ou a primeira visível) e troca ao clicar.
+  document.querySelectorAll(".tabs-default:not([data-ready])").forEach((list) => {
+    list.dataset.ready = "";
+    const tabs = [...list.querySelectorAll(".tabs-item")];
+    const select = (tab) =>
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-selected", on);
+      });
+    const n = (list.dataset.active.match(/\d+/) || [])[0];
+    select(tabs.find((t) => t.dataset.n === n) || tabs[0]);
+    tabs.forEach((t) => t.addEventListener("click", () => select(t)));
+  });
+</script>

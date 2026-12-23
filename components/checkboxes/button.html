@@ -49,9 +49,15 @@
   .checkbox-button input:checked {
     background: #5fddd3 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M10 3L4.5 8.5L2 6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke=%27%230A181C%27/%3E%3C/svg%3E") no-repeat center;
   }
+  [data-theme="light"] .checkbox-button input:checked {
+    background: #337a74 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 12 12%27 fill=%27none%27%3E%3Cpath d=%27M10 3L4.5 8.5L2 6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke=%27%230A181C%27/%3E%3C/svg%3E") no-repeat center;
+  }
   .checkbox-button input:focus-visible {
     outline: 2px solid #5fddd3;
     outline-offset: 2px;
+  }
+  [data-theme="light"] .checkbox-button input:focus-visible {
+    outline: 2px solid #337a74;
   }
 
   /* Light mode */
@@ -62,7 +68,7 @@
   }
   [data-theme="light"] .checkbox-button:has(input:checked) {
     background: rgba(10, 24, 28, 0.05);
-    color: #5fddd3;
+    color: #337a74;
   }
   [data-theme="light"] .checkbox-button input {
     border: 1px solid rgba(0, 0, 0, 0.04);

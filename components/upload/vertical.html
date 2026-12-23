@@ -36,9 +36,15 @@
   .upload-vertical .zone.dragging {
     border-color: #5fddd3;
   }
+  [data-theme="light"] .upload-vertical .zone.dragging {
+    border-color: #337a74;
+  }
   .upload-vertical .zone:focus-within {
     outline: 2px solid #5fddd3;
     outline-offset: 2px;
+  }
+  [data-theme="light"] .upload-vertical .zone:focus-within {
+    outline: 2px solid #337a74;
   }
   .upload-vertical .zone input {
     position: absolute;
@@ -140,6 +146,9 @@
   .upload-vertical .ghost:focus-visible {
     outline: 2px solid #5fddd3;
     outline-offset: 2px;
+  }
+  [data-theme="light"] .upload-vertical .ghost:focus-visible {
+    outline: 2px solid #337a74;
   }
   /* Light mode (provisório) */
   [data-theme="light"] .upload-vertical {

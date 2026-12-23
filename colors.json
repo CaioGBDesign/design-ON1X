@@ -2,6 +2,7 @@
   "palette": {
     "turquoise/500": "#5FDDD3",
     "turquoise/700": "#429B94",
+    "turquoise/800": "#337A74",
     "turquoise/900": "#2B6460",
     "petroleo/975": "#0A181C",
     "neutral/50": "#FFFFFF",
@@ -34,7 +35,7 @@
         {
           "name": "Primary",
           "dark": { "color": "turquoise/500" },
-          "light": { "color": "turquoise/500" },
+          "light": { "color": "turquoise/800" },
           "description": "Cor de destaque — usada em botões de ação principal, barra de progresso e elementos ativos (ex: linha do gráfico)."
         },
         {

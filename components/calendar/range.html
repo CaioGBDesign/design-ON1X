@@ -60,6 +60,11 @@
     outline: 2px solid #5fddd3;
     outline-offset: 1px;
   }
+  [data-theme="light"] .calendar-range .arrow:focus-visible,
+  [data-theme="light"] .calendar-range .pick:focus-visible,
+  [data-theme="light"] .calendar-range .day:focus-visible {
+    outline: 2px solid #337a74;
+  }
   /* Lista de meses e anos: mesmo estilo do Dropdown Mini (components/dropdown/mini.html) */
   .calendar-range .list {
     display: none;
@@ -134,6 +139,9 @@
   /* Hoje */
   .calendar-range .day.today {
     border-color: #5fddd3;
+  }
+  [data-theme="light"] .calendar-range .day.today {
+    border-color: #337a74;
   }
   /* Dias dentro do período: faixa contínua, arredondada nas pontas de cada linha */
   .calendar-range .day.in-range {
@@ -225,7 +233,7 @@
     background: rgba(10, 24, 28, 0.05);
   }
   [data-theme="light"] .calendar-range .day.selected {
-    background: #5fddd3;
+    background: #337a74;
     color: #0a181c;
   }
 </style>
