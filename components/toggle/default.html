@@ -70,6 +70,9 @@
   [data-theme="light"] .toggle:checked {
     background: #337a74;
   }
+  [data-theme="light"] .toggle:checked::before {
+    background: #fff;
+  }
 </style>
 <label class="toggle-label">
   <input class="toggle" type="checkbox" role="switch"{{#checked}} checked{{/checked}}{{^showLabel}} aria-label="{{label}}"{{/showLabel}} />

@@ -41,7 +41,7 @@
         {
           "name": "OnPrimary",
           "dark": { "color": "petroleo/975" },
-          "light": { "color": "petroleo/975" },
+          "light": { "color": "neutral/50" },
           "description": "Cor que vem sobre a Primary — usada em textos e ícones que ficam por cima dela (ex: o texto do botão \"Adicionar transação\")."
         },
         {
